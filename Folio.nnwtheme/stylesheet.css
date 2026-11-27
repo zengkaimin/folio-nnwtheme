@@ -1,0 +1,4886 @@
+/* ==== Folio 双语翻译配置：开始 ==== */
+/*
+ * 在双引号里填写，保存后重新打开文章即可生效，换文章、重启都不会丢。
+ * 留空则用默认值：接口 https://api.openai.com/v1，模型 gpt-4o-mini，目标语言 简体中文（支持 简体中文 / 日本語 / English 或任意语言）。
+ * 界面语言：--calm-ui-lang 可填 zh（简体中文，默认）、en（English）或 auto（跟随系统语言）。
+ * 高亮同步：--calm-raindrop-token 填 Raindrop 的 Test token（Raindrop 设置 → Integrations → 新建应用），留空则不开启。
+ * 图解风格：--calm-diagram-style 可填 concise（结构，默认）、causal（因果拆解）、action（行动清单）、compare（对比权衡），也可直接写一句自定义要求。
+ * 也可以在文章右上角的翻译设置里填好后点“复制配置”，用复制的内容替换从“开始”到“结束”的整段。
+ * 注意：API Key 明文保存在这个文件里，不要分享填了 Key 的主题；更新主题后需要重新填写或粘贴。
+ */
+:root {
+	--calm-translate-endpoint: "";
+	--calm-translate-key: "";
+	--calm-translate-model: "";
+	--calm-translate-target: "";
+	--calm-raindrop-token: "";
+	--calm-diagram-style: "";
+	--calm-ui-lang: "";
+}
+/* ==== Folio 双语翻译配置：结束 ==== */
+
+/*
+ * Folio — A Kami-inspired NetNewsWire theme for macOS and iOS.
+ * Built on Calm (MIT) and Kami (紙) editorial aesthetics: warm parchment paper
+ * (#f5f4ed), single ink-blue accent (#1B365D), restrained serif typography,
+ * warm olive-charcoal dark mode (#141413), and quiet bilingual study tools.
+ */
+
+:root {
+	color-scheme: light dark;
+
+	/* Kami · 紙 12-step warm paper + ink-blue design tokens */
+	--kami-brand: #1B365D;
+	--kami-brand-light: #2D5A8A;
+	--kami-brand-fill: #1B365D;
+	--kami-brand-fill-hover: #2D5A8A;
+	--kami-brand-on-fill: #faf9f5;
+	--kami-brand-tint: #EEF2F7;
+	--kami-tag-bg: #E4ECF5;
+
+	--reader-bg: #f5f4ed;
+	--reader-text: #141413;
+	--reader-heading: #141413;
+	--reader-muted: #6b6a64;
+	--reader-faint: #9a988e;
+	--reader-rule: #e5e3d8;
+	--reader-code-bg: #f0eee6;
+	--reader-progress: rgba(27, 54, 93, 0.22);
+	--reader-selection: rgba(27, 54, 93, 0.14);
+	--reader-popover-bg: #faf9f5;
+	--reader-popover-hover: #e8e6dc;
+	--reader-popover-shadow: 0 2px 8px rgba(20, 20, 19, 0.06), 0 10px 24px -6px rgba(20, 20, 19, 0.1);
+	--reader-translation: #504e49;
+
+	/* Layered warm paper surfaces, structural hairlines, and whisper overlay shadows */
+	--calm-surface-1: #faf9f5;
+	--calm-surface-2: #f0eee6;
+	--calm-surface-3: #e8e6dc;
+	--calm-surface-glass: rgba(250, 249, 245, 0.92);
+	--calm-hairline: #e5e3d8;
+	--calm-hairline-strong: #d8d5c8;
+	--calm-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+	--calm-shadow-float: 0 2px 8px rgba(20, 20, 19, 0.05), 0 10px 26px -6px rgba(20, 20, 19, 0.1), 0 0 0 1px var(--calm-hairline-strong);
+	--calm-shadow-dialog: 0 4px 12px rgba(20, 20, 19, 0.07), 0 24px 56px -12px rgba(20, 20, 19, 0.16), 0 0 0 1px var(--calm-hairline-strong);
+	--calm-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+	/* Kami typography: single warm serif for prose & titles, system UI sans only for chrome */
+	--reader-serif-display: "TsangerJinKai02", Charter, "Source Han Serif SC", "Source Han Serif CN", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "Iowan Old Style", Georgia, serif;
+	--reader-serif-body: "TsangerJinKai02", Charter, "Source Han Serif SC", "Source Han Serif CN", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "Iowan Old Style", Georgia, serif;
+	--reader-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+	--reader-mono: "JetBrains Mono", "SF Mono", "Fira Code", Menlo, Consolas, "TsangerJinKai02", "Source Han Serif SC", monospace;
+	--reader-translation-font: var(--reader-serif-body);
+
+	--reader-base-size: 17.5px;
+	--reader-measure: 41.5625rem;
+	--reader-half-measure: 20.78125rem;
+	--reader-page-pad-x: clamp(20px, 7vw, 88px);
+	--reader-page-pad-y: clamp(64px, 7vw, 104px);
+	--reader-radius: 8px;
+
+	--article-title-color: var(--reader-heading);
+	--article-date-color: var(--reader-muted);
+	--body-code-color: #3d3d3a;
+	--code-background-color: var(--reader-code-bg);
+	--feedlink-color: var(--reader-muted);
+	--header-color: var(--reader-muted);
+	--header-table-border-color: var(--reader-rule);
+	--system-message-color: var(--reader-faint);
+	--table-cell-border-color: var(--reader-rule);
+	--block-quote-border-color: var(--reader-rule);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--kami-brand: #82addb;
+		--kami-brand-light: #a2c3e7;
+		--kami-brand-fill: #2D5A8A;
+		--kami-brand-fill-hover: #386ca3;
+		--kami-brand-on-fill: #faf9f5;
+		--kami-brand-tint: #1b2430;
+		--kami-tag-bg: #1e2a3a;
+
+		--reader-bg: #141413;
+		--reader-text: #e6e4db;
+		--reader-heading: #faf9f5;
+		--reader-muted: #9a988f;
+		--reader-faint: #63625b;
+		--reader-rule: #2d2c29;
+		--reader-code-bg: #1e1e1c;
+		--reader-progress: rgba(130, 173, 219, 0.28);
+		--reader-selection: rgba(130, 173, 219, 0.24);
+		--reader-popover-bg: #1f1f1d;
+		--reader-popover-hover: #30302e;
+		--reader-popover-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), 0 12px 32px -6px rgba(0, 0, 0, 0.56);
+		--reader-translation: #bab7ac;
+
+		--calm-surface-1: #1b1b19;
+		--calm-surface-2: #242321;
+		--calm-surface-3: #30302e;
+		--calm-surface-glass: rgba(31, 31, 29, 0.88);
+		--calm-hairline: rgba(250, 249, 245, 0.09);
+		--calm-hairline-strong: rgba(250, 249, 245, 0.16);
+		--calm-inset-highlight: inset 0 1px 0 rgba(250, 249, 245, 0.06);
+		--calm-shadow-float: 0 2px 8px rgba(0, 0, 0, 0.42), 0 12px 30px -6px rgba(0, 0, 0, 0.58), 0 0 0 1px var(--calm-hairline), var(--calm-inset-highlight);
+		--calm-shadow-dialog: 0 4px 12px rgba(0, 0, 0, 0.48), 0 28px 72px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px var(--calm-hairline), var(--calm-inset-highlight);
+
+		--body-code-color: #d8d5c8;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--reader-bg);
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	padding: var(--reader-page-pad-y) var(--reader-page-pad-x) calc(var(--reader-page-pad-y) + 24px);
+	background: var(--reader-bg);
+	color: var(--reader-text);
+	font-family: var(--reader-sans);
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+
+::selection {
+	background: var(--reader-selection);
+	color: inherit;
+}
+
+a,
+a:visited {
+	color: var(--kami-brand);
+	text-decoration: none;
+	transition: color 0.14s var(--calm-ease);
+}
+
+a:hover {
+	color: var(--kami-brand-light);
+}
+
+.articleHeader,
+article {
+	width: min(100%, var(--reader-measure));
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.articleHeader {
+	margin-bottom: 2.15rem;
+	padding-bottom: 1.45rem;
+	border-bottom: 1px solid var(--reader-rule);
+}
+
+.articleTitle h1 {
+	margin: 0;
+	color: var(--reader-heading);
+	font-family: var(--reader-serif-display);
+	font-size: calc(var(--reader-base-size) * 1.82);
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: 0;
+}
+
+.articleTitle a,
+.articleTitle a:visited {
+	color: var(--reader-heading);
+	text-decoration: none;
+}
+
+.articleTitle a:hover {
+	color: var(--kami-brand);
+}
+
+.articleMeta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	margin-top: 0.9rem;
+	color: var(--reader-muted);
+	font-family: var(--reader-sans);
+	font-size: 0.88rem;
+	font-weight: 400;
+	font-variant-numeric: lining-nums tabular-nums;
+	line-height: 1.38;
+	letter-spacing: 0.01em;
+}
+
+.articleMeta > span:not([hidden]) ~ span:not([hidden])::before {
+	content: "·";
+	margin-right: 0.35rem;
+	color: var(--reader-faint);
+}
+
+.articleMeta > span.is-line-start::before {
+	display: none;
+}
+
+.articleMeta a,
+.articleMeta a:visited,
+.byline a,
+.byline a:visited {
+	color: inherit;
+	text-decoration: none;
+}
+
+.articleMeta[hidden],
+.byline:empty,
+.feedName:empty,
+.metaDate:empty,
+.readingTime:empty,
+.articleMeta > span[hidden] {
+	display: none;
+}
+
+.externalLink {
+	max-width: 100%;
+	margin-top: 0.75rem;
+	overflow: hidden;
+	color: var(--reader-muted);
+	font-family: var(--reader-sans);
+	font-size: 0.86rem;
+	line-height: 1.35;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.externalLink[hidden] {
+	display: none;
+}
+
+.externalLink a,
+.externalLink a:visited {
+	color: inherit;
+	text-decoration: none;
+}
+
+.articleBody {
+	max-width: var(--reader-measure);
+	color: var(--reader-text);
+	font-family: var(--reader-serif-body);
+	font-size: var(--reader-font-size, var(--reader-base-size));
+	line-height: 1.62;
+	font-variant-numeric: lining-nums tabular-nums;
+	hanging-punctuation: allow-end;
+}
+
+.articleBody.smallText {
+	--reader-font-size: 15.75px;
+}
+
+.articleBody.mediumText {
+	--reader-font-size: 17.5px;
+}
+
+.articleBody.largeText {
+	--reader-font-size: 19.25px;
+}
+
+.articleBody.xlargeText {
+	--reader-font-size: 21.25px;
+}
+
+.articleBody.xxlargeText {
+	--reader-font-size: 23.25px;
+}
+
+.articleBody > :first-child {
+	margin-top: 0;
+}
+
+/*
+ * Feed cleanup. The template script marks blocks with no text and no media
+ * (an editor's blank line, Blogger's separators) so they add no gap.
+ */
+.articleBody [data-calm-blank] {
+	display: none;
+}
+
+.articleBody [data-calm-blank="clear"] {
+	display: block;
+	height: 0;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+}
+
+/*
+ * Some feeds give a block a fixed width inline. WordPress's classic captions
+ * do (style="width: 1034px"), which pushed the image past the column and off
+ * an iPhone screen. Keep every block inside the measure. NetNewsWire's
+ * footnote popover sizes itself, so it is left alone.
+ */
+.articleBody :is(div, figure, section, p, blockquote):not([class*="newsfoot"]) {
+	max-width: 100%;
+}
+
+/* Substack's restack and expand buttons under each image only work on Substack. */
+.articleBody .image-link-expand,
+.articleBody [data-sanitized-class~="image-link-expand"],
+.articleBody a:has(img) button {
+	display: none;
+}
+
+.articleBody p,
+.articleBody li,
+.articleBody td,
+.articleBody th,
+.articleBody blockquote {
+	font-family: var(--reader-serif-body);
+}
+
+.articleBody p {
+	margin: 1rem 0;
+}
+
+.articleBody p,
+.articleBody li {
+	text-wrap: wrap;
+}
+
+.articleBody strong,
+.articleBody b {
+	color: var(--reader-heading);
+	font-weight: 600;
+}
+
+.articleBody em,
+.articleBody i {
+	font-style: italic;
+}
+
+.articleBody.is-cjk em,
+.articleBody.is-cjk i {
+	font-style: normal;
+	-webkit-text-emphasis: filled dot;
+	text-emphasis: filled dot;
+	-webkit-text-emphasis-position: under right;
+	text-emphasis-position: under right;
+	-webkit-text-emphasis-color: var(--reader-muted);
+	text-emphasis-color: var(--reader-muted);
+}
+
+.articleBody h1,
+.articleBody h2,
+.articleBody h3,
+.articleBody h4,
+.articleBody h5,
+.articleBody h6 {
+	color: var(--reader-heading);
+	font-family: var(--reader-serif-display);
+	font-weight: 600;
+	letter-spacing: 0;
+}
+
+.articleBody h1 {
+	margin: 2.2em 0 0.55em;
+	font-size: 1.52em;
+	line-height: 1.22;
+}
+
+.articleBody h2 {
+	margin: 2.05em 0 0.52em;
+	font-size: 1.28em;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.articleBody h3 {
+	margin: 1.75em 0 0.48em;
+	font-size: 1.12em;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.articleBody h4,
+.articleBody h5,
+.articleBody h6 {
+	margin: 1.65em 0 0.5em;
+	font-family: var(--reader-sans);
+	font-size: 0.82em;
+	font-weight: 500;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--reader-muted);
+}
+
+.articleBody a,
+.articleBody a:visited {
+	color: var(--kami-brand);
+	text-decoration: none;
+	text-underline-offset: 0.2em;
+}
+
+.articleBody a:hover {
+	color: var(--kami-brand-light);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+}
+
+.articleBody ul,
+.articleBody ol {
+	margin: 1.1em 0;
+	padding-left: 1.35em;
+}
+
+.articleBody li {
+	margin: 0.35em 0;
+	padding-left: 0.1em;
+}
+
+.articleBody li::marker {
+	color: var(--kami-brand);
+	font-weight: 500;
+}
+
+.articleBody dl {
+	margin: 1.1em 0;
+}
+
+.articleBody dt {
+	color: var(--reader-heading);
+	font-weight: 600;
+}
+
+.articleBody dd {
+	margin: 0.2em 0 0.8em 1.35em;
+}
+
+.articleBody blockquote {
+	margin: 1.55em 0;
+	padding: 0.2em 1.25em;
+	border-left: 0;
+	color: var(--reader-translation);
+	font-style: normal;
+	line-height: 1.62;
+}
+
+.articleBody blockquote > :first-child {
+	margin-top: 0;
+}
+
+.articleBody blockquote > :last-child {
+	margin-bottom: 0;
+}
+
+.articleBody mark {
+	padding: 0.05em 0.18em;
+	border-radius: 3px;
+	background: var(--kami-tag-bg);
+	color: var(--kami-brand);
+}
+
+.articleBody details {
+	margin: 1.6em 0;
+	padding: 0.75em 1.05em;
+	border: 1px solid var(--calm-hairline);
+	border-radius: var(--reader-radius);
+	background: var(--calm-surface-1);
+}
+
+.articleBody summary {
+	color: var(--reader-heading);
+	font-family: var(--reader-sans);
+	font-size: 0.9em;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.articleBody details[open] summary {
+	margin-bottom: 0.6em;
+}
+
+.articleBody hr {
+	width: 100%;
+	height: 1px;
+	margin: 3.4em 0;
+	border: 0;
+	background: var(--reader-rule);
+}
+
+.articleBody img,
+.articleBody figure,
+.articleBody video,
+.articleBody object {
+	max-width: 100%;
+	height: auto !important;
+}
+
+.articleBody img,
+.articleBody video {
+	display: block;
+	margin: 2.15em auto;
+	border-radius: var(--reader-radius);
+	background: var(--reader-bg);
+}
+
+@media (prefers-color-scheme: dark) {
+	.articleBody img,
+	.nnw-primary-media img,
+	.nnw-enclosure img {
+		filter: brightness(0.92) contrast(1.02);
+		transition: filter 0.16s var(--calm-ease);
+	}
+
+	@media (hover: hover) {
+		.articleBody img:hover,
+		.nnw-primary-media img:hover,
+		.nnw-enclosure img:hover {
+			filter: none;
+		}
+	}
+}
+
+.articleBody a:has(img),
+.articleBody a:has(img):visited,
+.articleBody a:has(img):hover {
+	text-decoration: none;
+}
+
+.articleBody figure {
+	margin: 2.15em 0;
+}
+
+.articleBody figure img {
+	width: 100%;
+	margin: 0 auto;
+}
+
+.articleBody audio {
+	display: block;
+	width: 100%;
+	margin: 2.15em 0;
+}
+
+.articleBody figcaption {
+	margin-top: 0.7em;
+	color: var(--reader-muted);
+	font-family: var(--reader-sans);
+	font-size: 0.78em;
+	line-height: 1.35;
+	text-align: center;
+}
+
+.articleBody iframe {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	margin: 2.15em auto;
+	border: 0;
+	border-radius: var(--reader-radius);
+}
+
+.iframeWrap {
+	position: relative;
+	display: block;
+	padding-top: 56.25%;
+}
+
+.iframeWrap iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100% !important;
+	height: 100% !important;
+}
+
+/*
+ * NetNewsWire 7.3 article media (template7.3.html). The primary image, audio,
+ * or video sits above the body and other enclosures follow it, all inside the
+ * reading measure.
+ */
+.nnw-primary-media {
+	margin: 0 0 2.15rem;
+}
+
+.nnw-enclosures {
+	margin-top: 2.5rem;
+}
+
+.nnw-enclosure {
+	margin: 1.5rem 0;
+}
+
+.nnw-primary-media img,
+.nnw-primary-media video,
+.nnw-enclosure img,
+.nnw-enclosure video {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 0 auto;
+	border-radius: var(--reader-radius);
+}
+
+.nnw-primary-media iframe,
+.nnw-enclosure iframe {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	border: 0;
+	border-radius: var(--reader-radius);
+}
+
+.nnw-primary-media audio,
+.nnw-enclosure audio {
+	display: block;
+	width: 100%;
+}
+
+.nnw-primary-image-caption,
+.nnw-enclosure-caption {
+	margin-top: 0.6rem;
+	color: var(--reader-muted);
+	font-family: var(--reader-sans);
+	font-size: 0.82rem;
+	font-weight: 500;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+
+.nnw-primary-image-caption {
+	text-align: center;
+}
+
+.nnw-primary-image-caption a,
+.nnw-enclosure-caption a {
+	color: inherit;
+}
+
+code,
+pre {
+	background: var(--reader-code-bg);
+	color: var(--body-code-color);
+	font-family: var(--reader-mono);
+	-webkit-hyphens: none;
+	hyphens: none;
+}
+
+code {
+	padding: 0.12em 0.3em;
+	border-radius: 3px;
+	font-size: 0.86em;
+}
+
+pre {
+	max-width: 100%;
+	margin: 1.7em 0;
+	padding: 1.05rem 1.2rem;
+	overflow: auto;
+	border: 1px solid var(--calm-hairline);
+	border-radius: var(--reader-radius);
+	background: var(--calm-surface-1);
+	font-size: 0.82em;
+	font-variant-numeric: lining-nums tabular-nums;
+	line-height: 1.55;
+	word-break: normal;
+	word-wrap: normal;
+}
+
+pre code {
+	padding: 0;
+	background: transparent;
+	font-size: inherit;
+}
+
+kbd {
+	padding: 0.12em 0.42em;
+	border: 1px solid var(--calm-hairline-strong);
+	border-bottom-width: 2px;
+	border-radius: 4px;
+	background: var(--calm-surface-1);
+	font-family: var(--reader-mono);
+	font-size: 0.82em;
+}
+
+.nnw-overflow {
+	overflow-x: auto;
+}
+
+.nnw-overflow table {
+	width: 100%;
+	margin: 1.8em 0;
+	border-collapse: collapse;
+	font-size: 0.9em;
+	font-variant-numeric: lining-nums tabular-nums;
+}
+
+.nnw-overflow th,
+.nnw-overflow td {
+	padding: 0.58em 0.72em;
+	border-bottom: 1px solid var(--table-cell-border-color);
+	text-align: left;
+	vertical-align: top;
+	-webkit-hyphens: none;
+	word-break: normal;
+}
+
+.nnw-overflow th:first-child,
+.nnw-overflow td:first-child {
+	padding-left: 0;
+}
+
+.nnw-overflow th:last-child,
+.nnw-overflow td:last-child {
+	padding-right: 0;
+}
+
+.nnw-overflow th {
+	color: var(--reader-translation);
+	border-bottom-color: var(--calm-hairline-strong);
+	font-family: var(--reader-sans);
+	font-size: 0.78em;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+sup,
+sub {
+	position: relative;
+	font-size: 0.68em;
+	line-height: 0;
+}
+
+sup {
+	top: -0.45em;
+}
+
+sub {
+	bottom: -0.2em;
+}
+
+/*
+ * NetNewsWire footnotes. newsfoot.js inserts the popover inside the reference's
+ * <sup>, so it would inherit the superscript's size and zero line height.
+ * Reset both, then give the popover Calm's surface, rule, and text colors.
+ */
+.articleBody a.footnote,
+.articleBody a.footnote:visited {
+	margin-left: 0.12em;
+	padding: 0 0.34em;
+	border-radius: 4px;
+	background: var(--kami-tag-bg);
+	color: var(--kami-brand);
+	font-family: var(--reader-sans);
+	font-variant-numeric: lining-nums tabular-nums;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color 120ms ease, color 120ms ease;
+}
+
+.articleBody a.footnote:hover,
+.articleBody .newsfoot-footnote-popover + a.footnote {
+	background: var(--kami-brand-fill);
+	color: var(--kami-brand-on-fill);
+}
+
+.newsfoot-footnote-popover {
+	padding: 1px;
+	background: var(--calm-hairline-strong);
+	box-shadow: var(--calm-shadow-float);
+	color: var(--reader-text);
+	font-family: var(--reader-serif-body);
+	font-size: calc(var(--reader-font-size, var(--reader-base-size)) * 0.9);
+	font-style: normal;
+	font-weight: 400;
+	line-height: 1.55;
+	letter-spacing: 0;
+	text-align: start;
+	text-transform: none;
+	white-space: normal;
+}
+
+.newsfoot-footnote-popover-inner {
+	background: var(--reader-popover-bg);
+}
+
+.newsfoot-footnote-popover-arrow {
+	border: 1px solid var(--calm-hairline-strong);
+	background: var(--reader-popover-bg);
+}
+
+.newsfoot-footnote-popover-inner p {
+	margin: 0.6em 0;
+}
+
+.newsfoot-footnote-popover-inner sup {
+	line-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.articleBody a.footnote {
+		transition: none;
+	}
+}
+
+.systemMessage {
+	position: absolute;
+	top: 45%;
+	left: 50%;
+	transform: translateX(-55%) translateY(-50%);
+	color: var(--system-message-color);
+	font-family: var(--reader-sans);
+	-webkit-user-select: none;
+	cursor: default;
+}
+
+.readerToc {
+	display: none;
+	position: fixed;
+	z-index: 1;
+	top: 0;
+	right: calc(50% + var(--reader-half-measure) + 0.75rem);
+	left: auto;
+	width: 1.9rem;
+	height: 100vh;
+	margin: 0;
+	padding: 0;
+	align-items: center;
+	justify-content: flex-start;
+	overflow-x: hidden;
+	overflow-y: hidden;
+	color: var(--reader-muted);
+	font-family: var(--reader-sans);
+	font-size: 0;
+	line-height: 1;
+	-webkit-overflow-scrolling: touch;
+	touch-action: none;
+	cursor: default;
+}
+
+@supports (height: 100dvh) {
+	.readerToc {
+		height: 100dvh;
+	}
+}
+
+.readerToc:not([hidden]) {
+	display: flex;
+}
+
+.readerToc::before {
+	display: none;
+}
+
+.readerToc[hidden] {
+	display: none !important;
+}
+
+.readerToc ol {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 0.36rem;
+	margin: auto 0;
+	padding: 0.12rem 0;
+	max-height: calc(100vh - 4rem);
+	overflow-x: hidden;
+	overflow-y: auto;
+	list-style: none;
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+}
+
+@supports (height: 100dvh) {
+	.readerToc ol {
+		max-height: calc(100dvh - 4rem);
+	}
+}
+
+.readerToc ol::-webkit-scrollbar {
+	display: none;
+}
+
+.readerToc li {
+	flex: 0 0 auto;
+	margin: 0;
+}
+
+.readerToc button {
+	appearance: none;
+	-webkit-appearance: none;
+	display: block;
+	position: relative;
+	width: 1.55rem;
+	height: 1rem;
+	margin: 0;
+	padding: 0;
+	overflow: visible;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: transparent;
+	cursor: pointer;
+	font-size: 0;
+	font-family: inherit;
+	line-height: 1;
+	text-decoration: none;
+	text-indent: 0;
+	touch-action: manipulation;
+	white-space: nowrap;
+	transition: opacity 0.12s ease;
+}
+
+.readerTocTitle {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.readerTocContext {
+	display: none;
+}
+
+.readerToc button::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 0.56rem;
+	width: 5px;
+	height: 2px;
+	border-radius: 999px;
+	background: var(--reader-heading);
+	opacity: 0.2;
+	transform: translateY(-50%);
+	transition: width 0.12s ease, background 0.12s ease, opacity 0.12s ease;
+}
+
+.readerToc li.article button::before,
+.readerToc li.h1 button::before,
+.readerToc li.h2 button::before {
+	width: 6px;
+}
+
+.readerToc li.h4 button::before,
+.readerToc li.h5 button::before,
+.readerToc li.h6 button::before {
+	width: 4px;
+}
+
+.readerToc li.is-before button::before {
+	opacity: 0.26;
+}
+
+.readerToc button:hover,
+.readerToc button.active {
+	color: var(--reader-heading);
+	opacity: 1;
+}
+
+.readerToc li button.active::before {
+	width: 8px;
+	background: var(--kami-brand);
+	opacity: 1;
+}
+
+.readerToc button:hover::before {
+	background: var(--kami-brand-light);
+	opacity: 0.78;
+}
+
+.readerToc button:focus:not(:focus-visible) {
+	outline: 0;
+	box-shadow: none;
+}
+
+.readerToc button:focus-visible {
+	outline: 2px solid -webkit-focus-ring-color;
+	outline-offset: -2px;
+	border-radius: 4px;
+}
+
+.readerToc button:focus-visible::before {
+	background: var(--reader-heading);
+	opacity: 1;
+}
+
+.readerToc.isScrubbing button::before {
+	opacity: 0.46;
+}
+
+@media (min-width: 1180px) {
+	.readerToc {
+		font-size: 0.82rem;
+	}
+
+	.readerTocTitle {
+		position: absolute;
+	}
+
+	.readerToc li {
+		display: flex;
+	}
+
+	.readerToc button:hover,
+	.readerToc button.active {
+		color: transparent;
+	}
+}
+
+@media (min-width: 1080px) and (hover: hover) and (pointer: fine) {
+	.readerToc.is-heading-based {
+		overflow: visible;
+	}
+
+	.readerToc.is-heading-based .readerTocContext {
+		display: block;
+		position: absolute;
+		right: calc(100% + 0.75rem);
+		width: min(12rem, calc(50vw - var(--reader-half-measure) - 3.75rem));
+		overflow: hidden;
+		color: var(--reader-muted);
+		font-family: var(--reader-sans);
+		font-size: 0.78rem;
+		font-weight: 500;
+		line-height: 1.25;
+		letter-spacing: 0.01em;
+		opacity: 0;
+		pointer-events: none;
+		text-align: right;
+		text-overflow: ellipsis;
+		transform: translateY(-50%);
+		transition: opacity 120ms ease;
+		white-space: nowrap;
+	}
+
+	.readerToc.is-heading-based:hover .readerTocContext,
+	.readerToc.is-heading-based:focus-within .readerTocContext,
+	.readerToc.is-heading-based.isScrubbing .readerTocContext {
+		opacity: 1;
+	}
+}
+
+@media (any-pointer: coarse) {
+	.readerTocContext {
+		display: none !important;
+	}
+}
+
+@media (any-pointer: coarse) and (min-width: 821px) {
+	.readerToc {
+		width: 44px;
+	}
+
+	.readerToc ol {
+		gap: 0;
+	}
+
+	.readerToc button {
+		width: 44px;
+		height: 44px;
+	}
+
+	.readerToc button::before {
+		left: 19px;
+	}
+}
+
+@media (max-width: 820px), (pointer: coarse) and (max-height: 500px) {
+	body {
+		padding: 34px 16px 56px;
+	}
+
+	.readerToc,
+	.readerToc:not([hidden]) {
+		display: none !important;
+	}
+
+	.articleHeader {
+		margin-bottom: 2rem;
+	}
+
+	.articleTitle h1 {
+		font-size: calc(var(--reader-base-size) * 1.6);
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+	}
+
+	.articleTitle a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-block: -5px;
+	}
+
+	.articleMeta {
+		font-size: 0.92rem;
+		margin-top: calc(0.95rem + 2px);
+	}
+
+	.articleMeta a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-block: -12px;
+	}
+
+	.articleBody {
+		font-size: calc(var(--reader-font-size, var(--reader-base-size)) + 1px);
+		max-width: 100%;
+		line-height: 1.48;
+	}
+
+	.articleBody p,
+	.articleBody li {
+		text-wrap: wrap;
+	}
+
+	.articleBody details {
+		padding-top: 0;
+		padding-bottom: 0;
+	}
+
+	.articleBody details[open] {
+		padding-bottom: 0.7em;
+	}
+
+	.articleBody summary {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+	}
+
+	.articleBody img,
+	.articleBody video,
+	.articleBody figure,
+	.articleBody iframe {
+		margin-top: 2rem;
+		margin-bottom: 2rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.readerTocContext {
+		transition: none;
+	}
+}
+
+@supports (-webkit-touch-callout: none) {
+	body {
+		padding: 30px 20px 56px;
+		word-break: break-word;
+		-webkit-hyphens: auto;
+	}
+
+	.articleBody {
+		line-height: 1.6;
+	}
+
+	@media (max-width: 820px), (pointer: coarse) and (max-height: 500px) {
+		body {
+			padding: 30px 16px 56px;
+		}
+
+		.articleBody {
+			line-height: 1.48;
+		}
+	}
+}
+
+@media print {
+	:root {
+		--reader-bg: #ffffff;
+		--reader-text: #111111;
+		--reader-heading: #000000;
+		--reader-muted: #666666;
+		--reader-rule: #d9d9d9;
+	}
+
+	body {
+		padding: 0;
+	}
+
+	.readerToc {
+		display: none !important;
+	}
+}
+
+/* iPhone and iPad follow the system text size (Dynamic Type), the way
+   NetNewsWire's own theme does. On iOS, NetNewsWire replaces the font-size
+   macro below with the system body size (17px at the default setting).
+   Anywhere else the declaration stays invalid and is ignored, so the Mac
+   keeps NetNewsWire's text size setting. The multipliers keep Calm's
+   default sizes: 17.5px on iPad and 18.5px on iPhone. */
+@supports (-webkit-touch-callout: none) {
+	.articleBody {
+		font-size: calc([[font-size]]px * 1.03);
+	}
+
+	@media (max-width: 820px), (pointer: coarse) and (max-height: 500px) {
+		.articleBody {
+			font-size: calc([[font-size]]px * 1.09);
+		}
+	}
+}
+
+/* Update line: after a long article, in the week after a Calm release. */
+.calmUpdate {
+	width: min(100%, var(--reader-measure));
+	margin: 3.5rem auto 0;
+	color: var(--reader-faint);
+	font-family: var(--reader-sans);
+	font-size: 0.86rem;
+	line-height: 1.4;
+}
+
+.calmUpdate[hidden] {
+	display: none;
+}
+
+.calmUpdate a,
+.calmUpdate a:visited {
+	color: var(--reader-muted);
+	text-decoration: underline;
+	text-decoration-color: var(--reader-rule);
+	text-underline-offset: 0.25em;
+}
+
+.calmUpdate a:hover {
+	text-decoration-color: currentColor;
+}
+/*
+ * Bilingual reading. Wide windows keep a small pill fixed in the top right
+ * corner: 译 starts, stops, and shows or hides translations, the highlighter
+ * loads saved Raindrop highlights, and the sliders open settings. Narrower
+ * windows and phones let the title start right at the top: 译 and the
+ * highlighter sit borderless beside the metadata row, settings move to a
+ * quiet footer button that opens a centered sheet, and status stays pinned
+ * near the bottom. Each translation sits under its paragraph in a sans face,
+ * a shade softer than the original.
+ */
+.calmTranslate {
+	position: relative;
+	z-index: 3;
+	flex: 0 0 auto;
+	margin: 0 0 0 auto;
+	color: var(--reader-muted);
+	font-family: var(--reader-sans);
+	font-size: 0.86rem;
+	line-height: 1.35;
+}
+
+.calmTranslate[hidden],
+.calmTranslate [hidden] {
+	display: none !important;
+}
+
+.calmTranslateBackdrop {
+	display: none;
+}
+
+.calmTranslate button {
+	appearance: none;
+	-webkit-appearance: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--reader-muted);
+	font: inherit;
+	cursor: pointer;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.calmTranslate button:focus:not(:focus-visible) {
+	outline: 0;
+}
+
+.calmTranslate button:focus-visible {
+	outline: 2px solid -webkit-focus-ring-color;
+	outline-offset: 2px;
+}
+
+.calmTranslate svg {
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.calmTranslateControls {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: 3px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--calm-surface-glass);
+	box-shadow: var(--calm-shadow-float);
+	backdrop-filter: blur(16px) saturate(160%);
+	-webkit-backdrop-filter: blur(16px) saturate(160%);
+	transition: opacity 0.16s var(--calm-ease);
+}
+
+html.calmDiagramOpen .calmTranslateControls,
+html.calmHighlightsOpen .calmTranslateControls,
+html.calmDiagramOpen .calmTranslateStatus,
+html.calmHighlightsOpen .calmTranslateStatus {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.calmTranslate .calmTranslateToggle,
+.calmTranslate .calmTranslateMode,
+.calmTranslateControls .calmTranslateIcon {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 999px;
+	transition: background-color 0.14s var(--calm-ease), color 0.14s var(--calm-ease), transform 0.1s var(--calm-ease);
+}
+
+.calmTranslate .calmTranslateToggle:active,
+.calmTranslate .calmTranslateMode:active,
+.calmTranslateControls .calmTranslateIcon:active {
+	transform: scale(0.93);
+}
+
+.calmTranslateControls svg {
+	position: relative;
+	z-index: 1;
+}
+
+.calmTranslateControls .calmTranslateIcon[aria-expanded="true"] {
+	background: var(--calm-surface-3);
+	color: var(--reader-heading);
+}
+
+@media (hover: hover) {
+	.calmTranslate .calmTranslateToggle:hover,
+	.calmTranslate .calmTranslateMode:hover,
+	.calmTranslateControls .calmTranslateIcon:hover {
+		background: var(--calm-surface-3);
+		color: var(--reader-heading);
+	}
+}
+
+.calmTranslateGlyph,
+.calmTranslateModeGlyph {
+	display: grid;
+	place-items: center;
+	line-height: 1;
+}
+
+.calmTranslate .calmTranslateMode.is-on,
+.calmTranslate .calmTranslateMode.is-on:hover {
+	background: var(--kami-brand-fill);
+	color: var(--kami-brand-on-fill);
+}
+
+.calmHighlightBadge {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 5px;
+	border-radius: 999px;
+	background: var(--kami-tag-bg);
+	color: var(--kami-brand);
+	font-family: var(--reader-sans);
+	font-size: 11.5px;
+	font-weight: 500;
+	font-variant-numeric: lining-nums tabular-nums;
+	line-height: 1;
+}
+
+.calmTranslateLabel {
+	display: none;
+}
+
+.calmTranslate .calmTranslateToggle.is-on,
+.calmTranslate .calmTranslateToggle.is-on:hover {
+	background: var(--kami-brand-fill);
+	color: var(--kami-brand-on-fill);
+}
+
+/* While translating or summarizing, 译 / 摘 turns into a stop square inside a turning ring. */
+.calmTranslate .calmTranslateToggle.is-running,
+.calmTranslate .calmTranslateMode.is-running {
+	color: var(--kami-brand);
+}
+
+.calmTranslateToggle.is-running .calmTranslateGlyph,
+.calmTranslateMode.is-running .calmTranslateModeGlyph {
+	opacity: 0;
+}
+
+.calmTranslateToggle.is-running::before,
+.calmTranslateToggle.is-running::after,
+.calmTranslateMode.is-running::before,
+.calmTranslateMode.is-running::after {
+	content: "";
+	position: absolute;
+}
+
+.calmTranslateToggle.is-running::before,
+.calmTranslateMode.is-running::before {
+	width: 8px;
+	height: 8px;
+	border-radius: 2px;
+	background: currentColor;
+}
+
+.calmTranslateToggle.is-running::after,
+.calmTranslateMode.is-running::after {
+	inset: 4px;
+	border: 1.5px solid var(--reader-rule);
+	border-top-color: currentColor;
+	border-radius: 50%;
+	animation: calmTranslateSpin 0.9s linear infinite;
+}
+
+@keyframes calmTranslateSpin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes calmTranslateIn {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+}
+
+@keyframes calmDialogIn {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+
+/* Status and settings hang below the pill, so they never push the text. */
+.calmTranslateTray {
+	position: absolute;
+	top: calc(100% + 8px);
+	right: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 8px;
+}
+
+.calmTranslateStatus {
+	width: max-content;
+	max-width: min(20rem, calc(100vw - 32px));
+	margin: 0;
+	padding: 0.42rem 0.78rem;
+	border: 0;
+	border-radius: 999px;
+	background: var(--calm-surface-glass);
+	box-shadow: var(--calm-shadow-float);
+	backdrop-filter: blur(16px) saturate(160%);
+	-webkit-backdrop-filter: blur(16px) saturate(160%);
+	color: var(--reader-text);
+	font-size: 0.78rem;
+	font-weight: 500;
+	line-height: 1.45;
+	cursor: pointer;
+	animation: calmTranslateIn 0.16s var(--calm-ease);
+	transition: color 0.14s var(--calm-ease), transform 0.1s var(--calm-ease);
+}
+
+.calmTranslateStatus:active {
+	transform: scale(0.98);
+}
+
+.calmTranslateStatus:empty {
+	display: none;
+}
+
+.calmFooter {
+	width: min(100%, var(--reader-measure));
+	margin: 2.5rem auto 0;
+	padding-top: 1.15rem;
+	border-top: 1px solid var(--reader-rule);
+	font-family: var(--reader-sans);
+}
+
+.calmFooter[hidden] {
+	display: none;
+}
+
+.calmFooterSettings {
+	appearance: none;
+	-webkit-appearance: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	min-height: 44px;
+	margin: -8px 0;
+	padding: 0 0.25rem 0 0;
+	border: 0;
+	background: transparent;
+	color: var(--reader-muted);
+	font: 500 0.86rem/1.35 var(--reader-sans);
+	cursor: pointer;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	transition: color 0.15s ease;
+}
+
+.calmFooterSettings:hover,
+.calmFooterSettings:active,
+.calmFooterSettings[aria-expanded="true"] {
+	color: var(--reader-heading);
+}
+
+.calmFooterSettings:focus:not(:focus-visible) {
+	outline: 0;
+}
+
+.calmFooterSettings:focus-visible {
+	outline: 2px solid -webkit-focus-ring-color;
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+
+.calmFooterSettings svg {
+	width: 16px;
+	height: 16px;
+	flex: 0 0 auto;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.calmFooter:not([hidden]) + .calmUpdate {
+	margin-top: 1rem;
+}
+
+/* On narrow windows, the title comes first, controls sit inline beside the
+   metadata without a capsule border, settings live in the footer and open
+   as a centered sheet, and status stays in view near the bottom. */
+@media (max-width: 999px) {
+	.articleMetaRow {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		column-gap: 0.75rem;
+		row-gap: 0.65rem;
+		margin-top: 0.95rem;
+	}
+
+	.articleMetaRow .articleMeta {
+		flex: 1 0 auto;
+		max-width: 100%;
+		min-width: 0;
+		margin-top: 0;
+	}
+
+	.calmTranslate {
+		z-index: auto;
+		margin: 0;
+	}
+
+	.calmTranslateControls {
+		gap: 0;
+		margin-inline: -4px;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		box-shadow: none;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	#calmTranslateSettings {
+		display: none;
+	}
+
+	.calmTranslate .calmTranslateToggle,
+	.calmTranslate .calmTranslateMode,
+	.calmTranslateControls .calmTranslateIcon {
+		margin-block: -5px;
+	}
+
+	.calmTranslate .calmTranslateToggle:hover,
+	.calmTranslate .calmTranslateMode:hover,
+	.calmTranslate .calmTranslateMode.is-on,
+	.calmTranslate .calmTranslateMode.is-on:hover,
+	.calmTranslateControls .calmTranslateIcon:hover,
+	.calmTranslate .calmTranslateToggle.is-on,
+	.calmTranslate .calmTranslateToggle.is-on:hover {
+		background: transparent;
+	}
+
+	.calmTranslateGlyph,
+	.calmTranslateModeGlyph {
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		border-radius: 999px;
+		transition: background-color 0.15s ease, color 0.15s ease;
+	}
+
+	.calmTranslateToggle:active .calmTranslateGlyph,
+	.calmTranslateMode:active .calmTranslateModeGlyph {
+		background: var(--calm-surface-3);
+		color: var(--reader-heading);
+	}
+
+	@media (hover: hover) {
+		.calmTranslateToggle:hover .calmTranslateGlyph,
+		.calmTranslateMode:hover .calmTranslateModeGlyph {
+			background: var(--calm-surface-3);
+			color: var(--reader-heading);
+		}
+	}
+
+	.calmTranslateToggle.is-on .calmTranslateGlyph,
+	.calmTranslateToggle.is-on:hover .calmTranslateGlyph,
+	.calmTranslateMode.is-on .calmTranslateModeGlyph,
+	.calmTranslateMode.is-on:hover .calmTranslateModeGlyph {
+		background: var(--kami-brand-fill);
+		color: var(--kami-brand-on-fill);
+	}
+
+	.calmTranslateControls .calmTranslateIcon::before {
+		content: "";
+		position: absolute;
+		z-index: 0;
+		width: 28px;
+		height: 28px;
+		border-radius: 999px;
+		transition: background-color 0.15s ease;
+	}
+
+	.calmTranslateControls .calmTranslateIcon:active::before {
+		background: var(--calm-surface-3);
+	}
+
+	@media (hover: hover) {
+		.calmTranslateControls .calmTranslateIcon:hover::before {
+			background: var(--calm-surface-3);
+		}
+	}
+
+	.calmTranslateBackdrop:not([hidden]) {
+		display: block;
+		position: fixed;
+		inset: 0;
+		z-index: 19;
+		background: rgba(23, 21, 20, 0.28);
+		touch-action: none;
+	}
+
+	.calmTranslateStatus {
+		position: fixed;
+		z-index: 21;
+		bottom: max(16px, env(safe-area-inset-bottom));
+		left: 50%;
+		max-width: calc(100vw - 32px);
+		text-align: center;
+		translate: -50% 0;
+	}
+
+	/* Translation progress and a highlight message can show at once. */
+	.calmTranslateStatus:not(:empty) ~ .calmTranslateStatus {
+		bottom: calc(max(16px, env(safe-area-inset-bottom)) + 3.5rem);
+	}
+}
+
+@media (prefers-color-scheme: dark) and (max-width: 999px) {
+	.calmTranslateBackdrop:not([hidden]) {
+		background: rgba(0, 0, 0, 0.56);
+	}
+}
+
+@media (max-width: 820px), (pointer: coarse) and (max-height: 500px) {
+	.articleMetaRow {
+		margin-top: calc(0.95rem + 2px);
+	}
+}
+
+.calmTranslatePanel {
+	display: grid;
+	gap: 0.85rem;
+	width: min(21.5rem, calc(100vw - 32px));
+	max-height: calc(100vh - 96px);
+	margin: 0;
+	padding: 1.05rem 1.05rem 0.95rem;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border: 0;
+	border-radius: 10px;
+	background: var(--calm-surface-1);
+	box-shadow: var(--calm-shadow-dialog);
+	color: var(--reader-text);
+	scrollbar-width: thin;
+	scrollbar-color: var(--calm-hairline-strong) transparent;
+	animation: calmDialogIn 0.18s var(--calm-ease);
+}
+
+.calmTranslatePanel:focus {
+	outline: 0;
+}
+
+.calmTranslatePanelTitle {
+	color: var(--reader-heading);
+	font-family: var(--reader-serif-display);
+	font-size: 1.08rem;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+.calmTranslateField {
+	display: grid;
+	gap: 0.35rem;
+	color: var(--reader-muted);
+	font-size: 0.76rem;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+}
+
+.calmTranslatePanel input,
+.calmTranslatePanel select {
+	width: 100%;
+	min-width: 0;
+	height: 34px;
+	margin: 0;
+	padding: 0 0.65rem;
+	border: 1px solid var(--calm-hairline-strong);
+	border-radius: 8px;
+	background: var(--reader-bg);
+	color: var(--reader-text);
+	font: 400 0.88rem/1.3 var(--reader-sans);
+	letter-spacing: 0;
+	transition: border-color 0.14s var(--calm-ease), background-color 0.14s var(--calm-ease), box-shadow 0.14s var(--calm-ease);
+}
+
+.calmTranslatePanel input::placeholder {
+	color: var(--reader-faint);
+}
+
+.calmTranslatePanel input:focus,
+.calmTranslatePanel select:focus {
+	border-color: var(--kami-brand);
+	background: var(--calm-surface-1);
+	outline: 0;
+	box-shadow: 0 0 0 3px var(--reader-selection);
+}
+
+/* Kami segmented preset chips for quick target-language switching (中文 / 日本語 / English). */
+.calmTargetPresets {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 3px;
+	padding: 2px;
+	border: 1px solid var(--calm-hairline);
+	border-radius: 8px;
+	background: var(--calm-surface-2);
+}
+
+.calmTranslate .calmTargetPresets button {
+	height: 26px;
+	padding: 0 0.5rem;
+	border-radius: 6px;
+	color: var(--reader-muted);
+	font-size: 0.76rem;
+	font-weight: 400;
+	white-space: nowrap;
+	transition: background-color 0.14s var(--calm-ease), color 0.14s var(--calm-ease), transform 0.1s var(--calm-ease);
+}
+
+.calmTranslate .calmTargetPresets button:active {
+	transform: scale(0.96);
+	color: var(--reader-heading);
+}
+
+@media (hover: hover) {
+	.calmTranslate .calmTargetPresets button:hover {
+		color: var(--reader-heading);
+	}
+}
+
+.calmTranslate .calmTargetPresets button[aria-pressed="true"] {
+	background: var(--kami-tag-bg);
+	color: var(--kami-brand);
+	font-weight: 500;
+}
+
+@media (prefers-color-scheme: dark) {
+	.calmTargetPresets {
+		background: var(--reader-bg);
+	}
+
+	.calmTranslate .calmTargetPresets button[aria-pressed="true"] {
+		background: var(--kami-tag-bg);
+		color: var(--kami-brand-light);
+	}
+}
+
+@media (any-pointer: coarse) {
+	.calmTranslate .calmTargetPresets button {
+		height: 34px;
+		font-size: 0.8rem;
+	}
+}
+
+.calmTranslateCombo {
+	position: relative;
+}
+
+.calmTranslateCombo input {
+	padding-right: 38px;
+}
+
+.calmTranslateCombo .calmTranslateIcon {
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 6px;
+}
+
+.calmTranslateCombo .calmTranslateIcon:hover,
+.calmTranslateCombo .calmTranslateIcon:active {
+	background: var(--reader-popover-hover);
+	color: var(--reader-heading);
+}
+
+.calmTranslateCombo .calmTranslateIcon svg {
+	width: 16px;
+	height: 16px;
+}
+
+.calmTranslateIcon.is-loading svg {
+	animation: calmTranslateSpin 0.8s linear infinite;
+}
+
+/* Loading highlights: the highlighter breathes instead of spinning. */
+.calmTranslateControls #calmHighlightLoad.is-loading svg {
+	animation: calmHighlightPulse 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes calmHighlightPulse {
+	to {
+		opacity: 0.35;
+	}
+}
+
+.calmTranslateModels {
+	max-height: 12.5rem;
+	margin: 6px 0 0;
+	padding: 4px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border: 1px solid var(--reader-rule);
+	border-radius: 8px;
+	background: var(--reader-bg);
+	list-style: none;
+}
+
+.calmTranslateModels [role="option"] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding: 0.4rem 0.55rem;
+	border-radius: 6px;
+	color: var(--reader-text);
+	font-size: 0.84rem;
+	font-weight: 400;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.calmTranslateModels [role="option"]:hover,
+.calmTranslateModels [role="option"]:active,
+.calmTranslateModels [role="option"].is-active {
+	background: var(--reader-popover-hover);
+	color: var(--reader-heading);
+}
+
+.calmTranslateModels [aria-selected="true"] {
+	color: var(--kami-brand);
+	font-weight: 500;
+}
+
+.calmTranslateModels [aria-selected="true"]::after {
+	content: "✓";
+	color: var(--kami-brand);
+}
+
+.calmTranslateHint,
+.calmTranslateNote {
+	margin: 0;
+	color: var(--reader-muted);
+	font-size: 0.74rem;
+	font-weight: 400;
+	line-height: 1.5;
+	letter-spacing: 0;
+}
+
+.calmTranslateHint:empty {
+	display: none;
+}
+
+.calmTranslateNote {
+	padding-top: 0.75rem;
+	border-top: 1px solid var(--reader-rule);
+}
+
+.calmTranslateConfig {
+	width: 100%;
+	min-height: 9rem;
+	margin: 0;
+	padding: 0.5rem 0.6rem;
+	border: 1px solid var(--reader-rule);
+	border-radius: 8px;
+	background: var(--reader-code-bg);
+	color: var(--reader-text);
+	font: 400 0.72rem/1.45 var(--reader-mono);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	resize: vertical;
+}
+
+.calmTranslateConfig:focus {
+	border-color: var(--reader-muted);
+	outline: 0;
+	box-shadow: 0 0 0 3px var(--reader-selection);
+}
+
+.calmTranslateActions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.5rem;
+}
+
+.calmTranslate .calmTranslateActions .calmTranslateCopy {
+	margin-right: auto;
+}
+
+.calmTranslate .calmTranslateActions button {
+	height: 32px;
+	padding: 0 0.85rem;
+	border-radius: 8px;
+	font-size: 0.82rem;
+	font-weight: 500;
+	transition: background-color 0.14s var(--calm-ease), color 0.14s var(--calm-ease), opacity 0.14s var(--calm-ease), transform 0.1s var(--calm-ease);
+}
+
+.calmTranslate .calmTranslateActions button:active {
+	transform: scale(0.97);
+}
+
+.calmTranslate .calmTranslateActions button:hover,
+.calmTranslate .calmTranslateActions button:active {
+	background: var(--calm-surface-3);
+	color: var(--reader-heading);
+}
+
+.calmTranslate .calmTranslateActions .is-primary,
+.calmTranslate .calmTranslateActions .is-primary:hover,
+.calmTranslate .calmTranslateActions .is-primary:active {
+	background: var(--kami-brand-fill);
+	color: var(--kami-brand-on-fill);
+	font-weight: 500;
+}
+
+.calmTranslate .calmTranslateActions .is-primary:hover,
+.calmTranslate .calmTranslateActions .is-primary:active {
+	background: var(--kami-brand-fill-hover);
+	opacity: 1;
+}
+
+@media (max-width: 999px) {
+	.calmTranslatePanel {
+		position: fixed;
+		top: 50%;
+		left: 50%;
+		z-index: 20;
+		max-height: calc(100vh - 136px);
+		translate: -50% -50%;
+	}
+}
+
+@supports (height: 100dvh) {
+	@media (max-width: 999px) {
+		.calmTranslatePanel {
+			max-height: calc(100dvh - 136px);
+		}
+	}
+}
+
+@media (max-width: 999px) and (max-height: 560px) {
+	.calmTranslatePanel {
+		max-height: calc(100vh - 24px);
+	}
+}
+
+@supports (height: 100dvh) {
+	@media (max-width: 999px) and (max-height: 560px) {
+		.calmTranslatePanel {
+			max-height: calc(100dvh - 24px);
+		}
+	}
+}
+
+@media (min-width: 1000px) {
+	.calmTranslate {
+		position: fixed;
+		top: max(16px, env(safe-area-inset-top));
+		right: max(16px, env(safe-area-inset-right));
+		margin: 0;
+	}
+
+	.calmFooter {
+		display: none !important;
+	}
+}
+
+/* A label slides in to the left of the pill on hover, and while running. */
+@media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
+	.calmTranslateLabel {
+		display: block;
+		position: absolute;
+		top: 50%;
+		right: calc(100% + 12px);
+		color: var(--reader-muted);
+		font-family: var(--reader-sans);
+		font-size: 0.78rem;
+		font-weight: 500;
+		white-space: nowrap;
+		opacity: 0;
+		pointer-events: none;
+		transform: translateY(-50%);
+		transition: opacity 0.15s ease;
+	}
+
+	.calmTranslateToggle:hover .calmTranslateLabel,
+	.calmTranslateToggle:focus-visible .calmTranslateLabel,
+	.calmTranslateToggle.is-running .calmTranslateLabel {
+		opacity: 1;
+	}
+}
+
+@media (max-width: 820px), (any-pointer: coarse) {
+	.calmTranslatePanel input,
+	.calmTranslateConfig {
+		font-size: 16px;
+	}
+}
+
+@media (any-pointer: coarse) {
+	.calmTranslateControls {
+		padding: 1px;
+	}
+
+	.calmTranslate .calmTranslateToggle,
+	.calmTranslate .calmTranslateMode,
+	.calmTranslateControls .calmTranslateIcon {
+		width: 44px;
+		height: 44px;
+	}
+
+	.calmTranslateToggle.is-running::after,
+	.calmTranslateMode.is-running::after {
+		inset: 8px;
+	}
+
+	.calmTranslateControls svg {
+		width: 20px;
+		height: 20px;
+	}
+
+	.calmTranslatePanel input,
+	.calmTranslatePanel select {
+		height: 44px;
+	}
+
+	.calmTranslateCombo input {
+		padding-right: 48px;
+	}
+
+	.calmTranslateCombo .calmTranslateIcon {
+		width: 40px;
+		height: 40px;
+	}
+
+	.calmTranslateModels [role="option"] {
+		min-height: 44px;
+	}
+
+	.calmTranslate .calmTranslateActions button {
+		height: 44px;
+		padding: 0 1.15rem;
+	}
+}
+
+@media (max-width: 999px) and (any-pointer: coarse) {
+	.calmTranslateControls {
+		margin-inline: -8px;
+		padding: 0;
+	}
+
+	.calmTranslate .calmTranslateToggle,
+	.calmTranslate .calmTranslateMode,
+	.calmTranslateControls .calmTranslateIcon {
+		margin-block: -8px;
+	}
+
+	.calmTranslateControls svg {
+		width: 19px;
+		height: 19px;
+	}
+
+	.calmTranslateToggle.is-running::after,
+	.calmTranslateMode.is-running::after {
+		inset: 9px;
+	}
+}
+
+/* iPhone / iPad NetNewsWire floats native navigation chrome over the WebView:
+   tighten top padding so the headline leads, reserve bottom scroll room for
+   the footer button, and lift narrow status toasts above the bottom bar. */
+@supports (-webkit-touch-callout: none) {
+	@media (max-width: 820px) and (any-pointer: coarse), (pointer: coarse) and (max-height: 500px) {
+		body {
+			padding-top: 14px;
+			padding-bottom: max(88px, calc(56px + env(safe-area-inset-bottom)));
+		}
+	}
+
+	@media (max-width: 999px) and (any-pointer: coarse) {
+		.calmTranslateStatus {
+			bottom: max(92px, calc(env(safe-area-inset-bottom) + 72px));
+		}
+
+		.calmTranslateStatus:not(:empty) ~ .calmTranslateStatus {
+			bottom: calc(max(92px, calc(env(safe-area-inset-bottom) + 72px)) + 3.5rem);
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.calmTranslateStatus,
+	.calmTranslatePanel,
+	.calmHighlightBar,
+	.calmTranslateToggle.is-running::after,
+	.calmTranslateIcon.is-loading svg,
+	.calmTranslateControls #calmHighlightLoad.is-loading svg {
+		animation: none;
+	}
+
+	.calmTranslate button,
+	.calmTranslateGlyph,
+	.calmTranslateModeGlyph,
+	.calmTranslateControls .calmTranslateIcon::before,
+	.calmFooterSettings,
+	.calmTranslateLabel,
+	.calmTranslatePanel input {
+		transition: none;
+	}
+}
+
+@media print {
+	.calmTranslate,
+	.calmFooter,
+	.calmHighlightBar,
+	.calmHighlightMap,
+	.calmNoteMargin,
+	.calmNoteCard {
+		display: none !important;
+	}
+}
+
+.calmTranslation {
+	margin: -0.35em 0 1.15em;
+	color: var(--reader-translation);
+	font-family: var(--reader-translation-font);
+	font-size: 0.94em;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 1.72;
+	letter-spacing: 0.015em;
+	text-align: start;
+	text-transform: none;
+}
+
+.calmTranslation:empty,
+.calmTranslationsHidden .calmTranslation {
+	display: none;
+}
+
+/* Kami Japanese Mincho serif stack when translating or summarizing into Japanese. */
+.calmTranslation[lang="ja"],
+.calmSummary[lang="ja"] {
+	font-family: "YuMincho", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", "Source Han Serif JP", var(--reader-serif-body);
+}
+
+/* Translation-only reading mode: hide translated source blocks and elevate
+   translations into primary reading typography while keeping untranslated
+   media, code, tables, and native-language blocks intact. Tapping any
+   translation peeks its original source block in place. */
+.calmTranslationOnly [data-calm-translated="block"]:not(.is-peeking) {
+	display: none;
+}
+
+.calmTranslationOnly [data-calm-translated="block"].is-peeking {
+	margin: 1rem 0 0.45rem;
+	padding: 0.48rem 0.8rem;
+	border: 1px solid var(--calm-hairline);
+	border-radius: 6px;
+	background: var(--calm-surface-1);
+	color: var(--reader-muted);
+	font-size: 0.9em;
+	line-height: 1.55;
+	cursor: pointer;
+	animation: calmTranslateIn 0.14s ease-out;
+}
+
+.calmTranslationOnly .articleTitle [data-calm-translated="block"].is-peeking {
+	margin: 0 0 0.5rem;
+	padding: 0.35rem 0.65rem;
+	font-size: calc(var(--reader-base-size) * 0.96);
+	font-weight: 500;
+	line-height: 1.35;
+}
+
+.calmTranslationOnly [data-calm-translated="inline"]:not(.is-peeking) {
+	font-size: 0;
+	line-height: 0;
+}
+
+.calmTranslationOnly [data-calm-translated="inline"]::marker {
+	font-size: var(--reader-font-size, var(--reader-base-size));
+}
+
+.calmTranslationOnly [data-calm-translated="inline"]:not(.is-peeking) > :not(.calmTranslation):not(ul):not(ol):not(dl) {
+	display: none;
+}
+
+.calmTranslationOnly [data-calm-translated="inline"].is-peeking {
+	color: var(--reader-muted);
+	cursor: pointer;
+}
+
+.calmTranslationOnly [data-calm-translated="inline"].is-peeking > .calmTranslation {
+	margin-top: 0.3rem;
+}
+
+.calmTranslationOnly [data-calm-translated="inline"] > :is(ul, ol, dl) {
+	font-size: var(--reader-font-size, var(--reader-base-size));
+	line-height: 1.6;
+}
+
+.calmTranslationOnly .calmTranslation {
+	margin: 1rem 0;
+	color: var(--reader-text);
+	font-size: var(--reader-font-size, var(--reader-base-size));
+	line-height: 1.74;
+	cursor: pointer;
+}
+
+.calmTranslationOnly .calmTranslation.is-peeking {
+	margin-top: 0.35rem;
+}
+
+.calmTranslationOnly .articleTitle .calmTranslation {
+	margin: 0;
+	color: var(--reader-heading);
+	font-family: var(--reader-translation-font);
+	font-size: calc(var(--reader-base-size) * 1.56);
+	font-weight: 600;
+	line-height: 1.24;
+	letter-spacing: 0;
+}
+
+.calmTranslationOnly .articleBody .calmTranslation:is([data-kind="h1"], [data-kind="h2"], [data-kind="h3"], [data-kind="h4"], [data-kind="h5"], [data-kind="h6"]) {
+	margin: 1.8em 0 0.55em;
+	color: var(--reader-heading);
+	font-size: 1.26em;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.calmTranslationOnly .articleBody .calmTranslation:is([data-kind="li"], [data-kind="dt"], [data-kind="dd"]) {
+	margin: 0;
+}
+
+.calmTranslationOnly .articleBody .calmTranslation[data-kind="blockquote"] {
+	margin: 1.4em 0;
+	color: var(--reader-muted);
+}
+
+.calmTranslationOnly .articleBody .calmTranslation[data-kind="figcaption"] {
+	margin: 0.7em 0 0;
+	color: var(--reader-muted);
+	font-size: 0.78em;
+}
+
+.calmTranslation.is-streaming::after {
+	content: "▍";
+	margin-left: 0.1em;
+	color: var(--reader-faint);
+}
+
+.articleTitle .calmTranslation {
+	margin: 0.55rem 0 0;
+	color: var(--reader-muted);
+	font-size: calc(var(--reader-base-size) * 1.12);
+	font-weight: 500;
+	line-height: 1.45;
+}
+
+.articleBody .calmTranslation:is([data-kind="h1"], [data-kind="h2"], [data-kind="h3"], [data-kind="h4"], [data-kind="h5"], [data-kind="h6"]) {
+	margin-top: -0.2em;
+	color: var(--reader-heading);
+	font-weight: 600;
+}
+
+.articleBody .calmTranslation:is([data-kind="li"], [data-kind="dt"], [data-kind="dd"]) {
+	margin: 0.2em 0 0.35em;
+}
+
+.articleBody .calmTranslation[data-kind="blockquote"] {
+	margin-top: -0.9em;
+	padding: 0 1.25em;
+	border-left: 0;
+}
+
+.articleBody .calmTranslation[data-kind="figcaption"] {
+	margin: 0.3em 0 0;
+	font-size: 0.78em;
+	line-height: 1.45;
+	text-align: center;
+}
+
+/*
+ * Highlights. A mark tints the text's background and keeps its color. It
+ * fades in at full color at once, while Raindrop saves it in the background;
+ * only a failed one changes, with a wavy red underline. A note adds a small dot after the highlight. The bar offers the
+ * four colors, a note, and delete, above the text with a mouse and below it
+ * on touch screens.
+ */
+.articleBody .calmHighlight {
+	padding: 0;
+	border-radius: 2px;
+	background: var(--calm-highlight);
+	color: inherit;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	cursor: pointer;
+	transition: background-color 0.15s ease, box-shadow 0.2s ease;
+	animation: calmHighlightIn 0.2s ease-out;
+}
+
+@keyframes calmHighlightIn {
+	from {
+		background-color: transparent;
+	}
+}
+
+/*
+ * Highlight colors come from Flexoki, the palette behind Calm's dark mode:
+ * muted inks that sit on warm paper instead of fluorescent marker colors.
+ * --calm-swatch is the ink, for dots, ticks, and note rules; --calm-highlight
+ * is the wash behind highlighted text.
+ */
+.articleBody .calmHighlight,
+.calmHighlightSwatch,
+.calmHighlightTick,
+.calmHighlightExcerpt,
+.calmSheetItem,
+.calmMarginNote,
+.calmNoteCard {
+	--calm-swatch: #d0a215;
+	--calm-highlight: rgba(208, 162, 21, 0.26);
+}
+
+:is(.articleBody .calmHighlight, .calmHighlightSwatch, .calmHighlightTick, .calmHighlightExcerpt, .calmSheetItem, .calmMarginNote, .calmNoteCard)[data-color="green"] { --calm-swatch: #879a39; --calm-highlight: rgba(135, 154, 57, 0.26); }
+:is(.articleBody .calmHighlight, .calmHighlightSwatch, .calmHighlightTick, .calmHighlightExcerpt, .calmSheetItem, .calmMarginNote, .calmNoteCard)[data-color="blue"] { --calm-swatch: #2D5A8A; --calm-highlight: rgba(45, 90, 138, 0.18); }
+:is(.articleBody .calmHighlight, .calmHighlightSwatch, .calmHighlightTick, .calmHighlightExcerpt, .calmSheetItem, .calmMarginNote, .calmNoteCard)[data-color="red"] { --calm-swatch: #d14d41; --calm-highlight: rgba(209, 77, 65, 0.17); }
+:is(.articleBody .calmHighlight, .calmHighlightSwatch, .calmHighlightTick, .calmHighlightExcerpt, .calmSheetItem, .calmMarginNote, .calmNoteCard)[data-color="orange"] { --calm-swatch: #da702c; --calm-highlight: rgba(218, 112, 44, 0.2); }
+:is(.articleBody .calmHighlight, .calmHighlightSwatch, .calmHighlightTick, .calmHighlightExcerpt, .calmSheetItem, .calmMarginNote, .calmNoteCard)[data-color="pink"] { --calm-swatch: #ce5d97; --calm-highlight: rgba(206, 93, 151, 0.17); }
+:is(.articleBody .calmHighlight, .calmHighlightSwatch, .calmHighlightTick, .calmHighlightExcerpt, .calmSheetItem, .calmMarginNote, .calmNoteCard)[data-color="purple"] { --calm-swatch: #8b7ec8; --calm-highlight: rgba(139, 126, 200, 0.2); }
+:is(.articleBody .calmHighlight, .calmHighlightSwatch, .calmHighlightTick, .calmHighlightExcerpt, .calmSheetItem, .calmMarginNote, .calmNoteCard)[data-color="brown"] { --calm-swatch: #a0764a; --calm-highlight: rgba(160, 118, 74, 0.2); }
+:is(.articleBody .calmHighlight, .calmHighlightSwatch, .calmHighlightTick, .calmHighlightExcerpt, .calmSheetItem, .calmMarginNote, .calmNoteCard)[data-color="cyan"] { --calm-swatch: #3aa99f; --calm-highlight: rgba(58, 169, 159, 0.2); }
+:is(.articleBody .calmHighlight, .calmHighlightSwatch, .calmHighlightTick, .calmHighlightExcerpt, .calmSheetItem, .calmMarginNote, .calmNoteCard)[data-color="teal"] { --calm-swatch: #24837b; --calm-highlight: rgba(36, 131, 123, 0.2); }
+:is(.articleBody .calmHighlight, .calmHighlightSwatch, .calmHighlightTick, .calmHighlightExcerpt, .calmSheetItem, .calmMarginNote, .calmNoteCard)[data-color="indigo"] { --calm-swatch: #6b6fc8; --calm-highlight: rgba(107, 111, 200, 0.2); }
+:is(.articleBody .calmHighlight, .calmHighlightSwatch, .calmHighlightTick, .calmHighlightExcerpt, .calmSheetItem, .calmMarginNote, .calmNoteCard)[data-color="gray"] { --calm-swatch: #878580; --calm-highlight: rgba(135, 133, 128, 0.22); }
+
+@media (prefers-color-scheme: dark) {
+	.articleBody .calmHighlight { --calm-highlight: rgba(208, 162, 21, 0.24); }
+	.articleBody .calmHighlight[data-color="green"] { --calm-highlight: rgba(135, 154, 57, 0.28); }
+	.articleBody .calmHighlight[data-color="blue"] { --calm-highlight: rgba(130, 173, 219, 0.24); }
+	.articleBody .calmHighlight[data-color="red"] { --calm-highlight: rgba(209, 77, 65, 0.28); }
+	.articleBody .calmHighlight[data-color="orange"] { --calm-highlight: rgba(218, 112, 44, 0.28); }
+	.articleBody .calmHighlight[data-color="pink"] { --calm-highlight: rgba(206, 93, 151, 0.26); }
+	.articleBody .calmHighlight[data-color="purple"] { --calm-highlight: rgba(139, 126, 200, 0.3); }
+	.articleBody .calmHighlight[data-color="brown"] { --calm-highlight: rgba(160, 118, 74, 0.3); }
+	.articleBody .calmHighlight[data-color="cyan"] { --calm-highlight: rgba(58, 169, 159, 0.26); }
+	.articleBody .calmHighlight[data-color="teal"] { --calm-highlight: rgba(36, 131, 123, 0.32); }
+	.articleBody .calmHighlight[data-color="indigo"] { --calm-highlight: rgba(107, 111, 200, 0.3); }
+	.articleBody .calmHighlight[data-color="gray"] { --calm-highlight: rgba(135, 133, 128, 0.3); }
+}
+
+.articleBody .calmHighlight.is-failed {
+	text-decoration: underline wavy rgba(220, 60, 60, 0.85);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.22em;
+}
+
+.articleBody .calmHighlight.has-note::after {
+	content: "";
+	display: inline-block;
+	width: 0.3em;
+	height: 0.3em;
+	margin: 0 0.08em 0 0.18em;
+	border-radius: 50%;
+	background: var(--calm-swatch);
+	vertical-align: 0.55em;
+}
+
+.calmHighlightBar {
+	position: absolute;
+	z-index: 6;
+	display: grid;
+	gap: 6px;
+	padding: 4px 6px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--calm-surface-glass);
+	box-shadow: var(--calm-shadow-float);
+	backdrop-filter: blur(18px) saturate(165%);
+	-webkit-backdrop-filter: blur(18px) saturate(165%);
+	color: var(--reader-muted);
+	font-family: var(--reader-sans);
+	font-size: 0.86rem;
+	line-height: 1.35;
+	animation: calmTranslateIn 0.14s var(--calm-ease);
+}
+
+.calmHighlightBar[hidden],
+.calmHighlightBar [hidden] {
+	display: none !important;
+}
+
+.calmHighlightBar.is-noting {
+	padding: 8px;
+	border-radius: 10px;
+	background: var(--calm-surface-1);
+	box-shadow: var(--calm-shadow-dialog);
+}
+
+/* Fallback bottom dock on touch screens when a viewport-filling selection
+   leaves no room to float 74px below or above the selected text. */
+.calmHighlightBar.is-docked {
+	position: fixed;
+	left: 50%;
+	z-index: 18;
+	max-width: calc(100vw - 24px);
+	translate: -50% 0;
+}
+
+.calmHighlightBar.is-dock-bottom {
+	bottom: max(16px, env(safe-area-inset-bottom));
+	animation: calmDockUp 0.16s ease-out;
+}
+
+/* Keep the iOS clearance block after the base dock rule so identical
+   specificity lifts the fallback dock cleanly above iOS 26's floating
+   Liquid Glass bottom toolbar (~77pt). */
+@supports (-webkit-touch-callout: none) {
+	@media (any-pointer: coarse) {
+		.calmHighlightBar.is-dock-bottom {
+			bottom: max(92px, calc(env(safe-area-inset-bottom) + 72px));
+		}
+	}
+}
+
+@keyframes calmDockUp {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
+.calmHighlightBar.is-sheet {
+	position: fixed;
+	left: 50%;
+	z-index: 20;
+	width: min(22rem, calc(100vw - 32px));
+	padding: 10px 12px 12px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border-radius: 16px;
+	translate: -50% -50%;
+}
+
+.calmHighlightBar.is-sheet .calmHighlightNote {
+	width: 100%;
+	gap: 8px;
+}
+
+.calmHighlightExcerpt {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	margin: 2px 0 0;
+	padding-left: 0.65rem;
+	border-left: 2px solid var(--calm-swatch);
+	color: var(--reader-muted);
+	font-family: var(--reader-serif-body);
+	font-size: 0.82rem;
+	line-height: 1.45;
+}
+
+.calmHighlightTools {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+}
+
+.calmHighlightBar button {
+	appearance: none;
+	-webkit-appearance: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.calmHighlightBar button:focus:not(:focus-visible) {
+	outline: 0;
+}
+
+.calmHighlightBar button:focus-visible {
+	outline: 2px solid -webkit-focus-ring-color;
+	outline-offset: 2px;
+}
+
+.calmHighlightBar .calmHighlightSwatch,
+.calmHighlightBar .calmHighlightAction {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 999px;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.calmHighlightBar .calmHighlightSwatch:active,
+.calmHighlightBar .calmHighlightAction:active,
+.calmHighlightBar .calmHighlightAction[aria-expanded="true"] {
+	background: var(--reader-popover-hover);
+	color: var(--reader-heading);
+}
+
+@media (hover: hover) {
+	.calmHighlightBar .calmHighlightSwatch:hover,
+	.calmHighlightBar .calmHighlightAction:hover {
+		background: var(--reader-popover-hover);
+		color: var(--reader-heading);
+	}
+}
+
+.calmHighlightSwatch::before {
+	content: "";
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--calm-swatch);
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+	transition: box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.calmHighlightSwatch:active::before {
+	transform: scale(0.9);
+}
+
+.calmHighlightSwatch[aria-pressed="true"]::before {
+	box-shadow: 0 0 0 2px var(--reader-popover-bg), 0 0 0 3.5px var(--calm-swatch);
+}
+
+.calmHighlightBar .calmHighlightAction[data-action="note"] {
+	margin-left: 7px;
+}
+
+.calmHighlightAction[data-action="note"]::before {
+	content: "";
+	position: absolute;
+	top: 9px;
+	bottom: 9px;
+	left: -5px;
+	width: 1px;
+	background: var(--reader-rule);
+}
+
+.calmHighlightBar svg {
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.calmHighlightNote {
+	display: grid;
+	gap: 6px;
+	width: min(17rem, calc(100vw - 40px));
+	margin: 0;
+}
+
+.calmHighlightNote textarea {
+	width: 100%;
+	min-height: 4.5rem;
+	margin: 0;
+	padding: 0.5rem 0.6rem;
+	border: 1px solid var(--calm-hairline-strong);
+	border-radius: 8px;
+	background: var(--reader-bg);
+	color: var(--reader-text);
+	font: 400 0.86rem/1.5 var(--reader-sans);
+	resize: vertical;
+	transition: border-color 0.14s var(--calm-ease), background-color 0.14s var(--calm-ease), box-shadow 0.14s var(--calm-ease);
+}
+
+.calmHighlightNote textarea::placeholder {
+	color: var(--reader-faint);
+}
+
+.calmHighlightNote textarea:focus {
+	border-color: var(--kami-brand);
+	background: var(--calm-surface-1);
+	outline: 0;
+	box-shadow: 0 0 0 3px var(--reader-selection);
+}
+
+.calmHighlightNoteActions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.45rem;
+}
+
+.calmHighlightBar .calmHighlightNoteActions button {
+	height: 30px;
+	padding: 0 0.85rem;
+	border-radius: 8px;
+	font-size: 0.8rem;
+	font-weight: 500;
+	transition: background-color 0.14s var(--calm-ease), color 0.14s var(--calm-ease), opacity 0.14s var(--calm-ease), transform 0.1s var(--calm-ease);
+}
+
+.calmHighlightBar .calmHighlightNoteActions button:active {
+	transform: scale(0.97);
+}
+
+.calmHighlightBar .calmHighlightNoteActions .calmHighlightNoteCancel {
+	background: transparent;
+	color: var(--reader-muted);
+}
+
+.calmHighlightBar .calmHighlightNoteActions .calmHighlightNoteCancel:hover,
+.calmHighlightBar .calmHighlightNoteActions .calmHighlightNoteCancel:active {
+	background: var(--calm-surface-3);
+	color: var(--reader-heading);
+}
+
+.calmHighlightBar .calmHighlightNoteActions .is-primary {
+	background: var(--kami-brand-fill);
+	color: var(--kami-brand-on-fill);
+	font-weight: 500;
+}
+
+.calmHighlightBar .calmHighlightNoteActions .is-primary:hover,
+.calmHighlightBar .calmHighlightNoteActions .is-primary:active {
+	background: var(--kami-brand-fill-hover);
+	opacity: 1;
+}
+
+@media (any-pointer: coarse) {
+	.calmHighlightBar .calmHighlightSwatch,
+	.calmHighlightBar .calmHighlightAction {
+		width: 44px;
+		height: 44px;
+	}
+
+	.calmHighlightSwatch::before {
+		width: 20px;
+		height: 20px;
+	}
+
+	.calmHighlightAction[data-action="note"]::before {
+		top: 13px;
+		bottom: 13px;
+	}
+
+	.calmHighlightBar svg {
+		width: 20px;
+		height: 20px;
+	}
+
+	.calmHighlightNote textarea {
+		min-height: 6rem;
+		font-size: 16px;
+	}
+
+	.calmHighlightBar .calmHighlightNoteActions button {
+		height: 44px;
+		padding: 0 1.15rem;
+	}
+}
+
+/*
+ * Highlight map. A tick beside the scroll bar for each highlight, placed
+ * where it sits in the whole article; clicking one scrolls to it. On touch
+ * screens the ticks only show where highlights are.
+ */
+.calmHighlightMap {
+	position: fixed;
+	z-index: 4;
+	top: 6px;
+	right: 0;
+	bottom: 6px;
+	width: 16px;
+	pointer-events: none;
+}
+
+.calmHighlightMap[hidden] {
+	display: none;
+}
+
+.calmHighlightMap.is-overlay {
+	right: 9px;
+}
+
+.calmHighlightMap .calmHighlightTick {
+	appearance: none;
+	-webkit-appearance: none;
+	position: absolute;
+	right: 0;
+	width: 16px;
+	height: 9px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	transform: translateY(-50%);
+	pointer-events: auto;
+	cursor: pointer;
+}
+
+.calmHighlightTick::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	right: 3px;
+	width: 10px;
+	height: 3px;
+	border-radius: 2px;
+	background: var(--calm-swatch);
+	transition: width 0.15s ease;
+}
+
+.calmHighlightTick:hover::before {
+	width: 13px;
+}
+
+
+@media (pointer: coarse) and (max-width: 820px) {
+	.calmHighlightMap,
+	.calmHighlightMap.is-overlay {
+		top: max(120px, calc(env(safe-area-inset-top) + 60px));
+		right: 2px;
+		bottom: max(92px, calc(env(safe-area-inset-bottom) + 72px));
+		width: 8px;
+	}
+
+	.calmHighlightMap .calmHighlightTick {
+		width: 8px;
+		pointer-events: none;
+	}
+
+	.calmHighlightTick::before {
+		right: 1px;
+		width: 5px;
+	}
+}
+
+/* On iPad wide layouts, keep the right-edge highlight map tappable for
+   fingers and hoverable for Apple Pencil, below the fixed corner pill. */
+@media (pointer: coarse) and (min-width: 821px) {
+	.calmHighlightMap,
+	.calmHighlightMap.is-overlay {
+		top: max(72px, calc(env(safe-area-inset-top) + 56px));
+		right: 4px;
+		bottom: max(72px, calc(env(safe-area-inset-bottom) + 56px));
+		width: 24px;
+	}
+
+	.calmHighlightMap .calmHighlightTick {
+		width: 24px;
+		height: 22px;
+		pointer-events: auto;
+	}
+
+	.calmHighlightTick::before {
+		top: 50%;
+		right: 4px;
+		width: 10px;
+		transform: translateY(-50%);
+	}
+
+	.calmHighlightTick:hover::before,
+	.calmHighlightTick:active::before {
+		width: 14px;
+	}
+}
+
+.articleBody .calmHighlight.is-flash,
+.articleBody .calmHighlight.is-linked {
+	box-shadow: 0 0 0 3px var(--calm-highlight);
+}
+
+/*
+ * Notes. With room beside the article, each note sits in the right margin
+ * level with its highlight, behind a thin line in the highlight's color.
+ * Otherwise a card shows the highlighted text and its note: on hover with a
+ * mouse, on tap on touch screens, and beside a tick on the highlight map.
+ */
+.calmNoteMargin {
+	position: absolute;
+	z-index: 2;
+	top: 0;
+	height: 0;
+}
+
+.calmNoteMargin[hidden],
+.calmNoteCard[hidden],
+.calmNoteCard [hidden] {
+	display: none !important;
+}
+
+.calmMarginNote {
+	position: absolute;
+	right: 0;
+	left: 0;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 8;
+	overflow: hidden;
+	padding: 0.1rem 0 0.1rem 0.75rem;
+	border-left: 2px solid var(--calm-swatch);
+	color: var(--reader-muted);
+	font-family: var(--reader-sans);
+	font-size: 0.78rem;
+	line-height: 1.55;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+	transition: color 0.15s ease;
+	animation: calmNoteIn 0.2s ease-out;
+}
+
+.calmMarginNote:hover,
+.calmMarginNote.is-linked {
+	color: var(--reader-text);
+}
+
+@keyframes calmNoteIn {
+	from {
+		opacity: 0;
+	}
+}
+
+.calmNoteCard {
+	position: absolute;
+	z-index: 7;
+	box-sizing: border-box;
+	width: max-content;
+	max-width: min(300px, calc(100vw - 16px));
+	padding: 0.72rem 0.85rem 0.65rem;
+	border: 0;
+	border-radius: 12px;
+	background: var(--calm-surface-glass);
+	box-shadow: var(--calm-shadow-float);
+	backdrop-filter: blur(16px) saturate(160%);
+	-webkit-backdrop-filter: blur(16px) saturate(160%);
+	color: var(--reader-text);
+	font-family: var(--reader-sans);
+	font-size: 0.84rem;
+	line-height: 1.5;
+	animation: calmTranslateIn 0.14s var(--calm-ease);
+}
+
+.calmNoteCard .calmNoteQuote {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	overflow: hidden;
+	margin: 0;
+	padding-left: 0.65rem;
+	border-left: 2px solid var(--calm-swatch);
+	color: var(--reader-muted);
+	font-family: var(--reader-serif-body);
+	font-size: 0.82rem;
+	line-height: 1.45;
+}
+
+.calmNoteCard .calmNoteText {
+	max-height: 12.5em;
+	overflow: auto;
+	margin: 0.5rem 0 0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.calmNoteCard .calmNoteActions {
+	display: flex;
+	justify-content: flex-end;
+	margin: 0.35rem -0.4rem -0.3rem 0;
+}
+
+.calmNoteCard .calmNoteActions button {
+	appearance: none;
+	-webkit-appearance: none;
+	height: 28px;
+	margin: 0;
+	padding: 0 0.7rem;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--reader-muted);
+	font: inherit;
+	font-size: 0.78rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.calmNoteCard .calmNoteActions button:hover,
+.calmNoteCard .calmNoteActions button:active {
+	background: var(--reader-popover-hover);
+	color: var(--reader-heading);
+}
+
+.calmNoteCard .calmNoteActions button:focus:not(:focus-visible) {
+	outline: 0;
+}
+
+@media (any-pointer: coarse) {
+	.calmNoteCard .calmNoteActions button {
+		height: 44px;
+		padding: 0 1rem;
+	}
+}
+
+/* Floating chapter label on iPad while scrubbing the rail or hovering with Apple Pencil. */
+.calmTocPill {
+	display: none;
+	position: fixed;
+	z-index: 12;
+	max-width: min(15rem, calc(100vw - 96px));
+	padding: 0.35rem 0.65rem;
+	overflow: hidden;
+	border: 1px solid var(--reader-rule);
+	border-radius: 999px;
+	background: var(--reader-popover-bg);
+	box-shadow: var(--reader-popover-shadow);
+	color: var(--reader-heading);
+	font-family: var(--reader-sans);
+	font-size: 0.78rem;
+	font-weight: 500;
+	line-height: 1.3;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	pointer-events: none;
+	transform: translateY(-50%);
+}
+
+@media (any-pointer: coarse) and (min-width: 821px) {
+	.calmTocPill:not([hidden]) {
+		display: block;
+	}
+}
+
+@media print {
+	.calmTocPill,
+	.calmSummary,
+	.calmCodeCopy,
+	.calmHighlightsSheet,
+	.calmHighlightsBackdrop,
+	.calmDiagramModal,
+	.calmDiagramBackdrop,
+	.calmLightbox {
+		display: none !important;
+	}
+}
+
+/* AI quick summary card above the article body (Kami ivory callout surface). */
+.calmSummary {
+	margin: 0 0 1.85rem;
+	padding: 0.95rem 1.2rem 1.05rem;
+	border: 1px solid var(--calm-hairline);
+	border-radius: 8px;
+	background: var(--calm-surface-1);
+	color: var(--reader-text);
+	font-family: var(--reader-serif-body);
+	font-size: 0.93rem;
+	line-height: 1.68;
+	letter-spacing: 0.015em;
+	animation: calmTranslateIn 0.16s var(--calm-ease);
+}
+
+.calmSummary[hidden],
+.calmSummary [hidden] {
+	display: none !important;
+}
+
+.calmSummaryHeader {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin-bottom: 0.65rem;
+	padding-bottom: 0.5rem;
+	border-bottom: 1px solid var(--calm-hairline);
+}
+
+.calmSummaryLabel {
+	margin-right: auto;
+	color: var(--kami-brand);
+	font-family: var(--reader-sans);
+	font-size: 0.74rem;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+}
+
+.calmSummary .calmSummaryAction {
+	appearance: none;
+	-webkit-appearance: none;
+	height: 24px;
+	margin: 0;
+	padding: 0 0.55rem;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--reader-muted);
+	font-family: var(--reader-sans);
+	font-size: 0.75rem;
+	font-weight: 500;
+	cursor: pointer;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	transition: background-color 0.14s var(--calm-ease), color 0.14s var(--calm-ease), transform 0.1s var(--calm-ease);
+}
+
+.calmSummary .calmSummaryAction:active {
+	transform: scale(0.96);
+	background: var(--calm-surface-3);
+	color: var(--kami-brand);
+}
+
+@media (hover: hover) {
+	.calmSummary .calmSummaryAction:hover {
+		background: var(--calm-surface-3);
+		color: var(--kami-brand);
+	}
+}
+
+.calmSummary .calmSummaryAction:focus:not(:focus-visible) {
+	outline: 0;
+}
+
+.calmSummary .calmSummaryAction:focus-visible {
+	outline: 2px solid -webkit-focus-ring-color;
+	outline-offset: 2px;
+}
+
+.calmSummaryLead,
+.calmSummaryLine {
+	margin: 0;
+}
+
+.calmSummaryLead {
+	color: var(--reader-heading);
+	font-weight: 600;
+}
+
+.calmSummaryLine {
+	margin-top: 0.45rem;
+	color: var(--reader-translation);
+}
+
+.calmSummaryList {
+	margin: 0.55rem 0 0;
+	padding-left: 1.15rem;
+	color: var(--reader-translation);
+}
+
+.calmSummaryList li {
+	margin: 0.28rem 0;
+}
+
+.calmSummaryList li::marker {
+	color: var(--kami-brand);
+}
+
+.calmSummary.is-streaming .calmSummaryBody > :last-child:not(ul)::after,
+.calmSummary.is-streaming .calmSummaryList li:last-child::after {
+	content: "▍";
+	margin-left: 0.12em;
+	color: var(--kami-brand);
+}
+
+/* Verifiable paragraph citation badge [1] — solid Kami ink-blue tag chip. */
+.calmCite,
+.calmDiagramModal .calmCite {
+	appearance: none;
+	-webkit-appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 1.4em;
+	height: 1.4em;
+	margin: 0 0.16em;
+	padding: 0 0.34em;
+	border: 0;
+	border-radius: 999px;
+	background: var(--kami-tag-bg);
+	color: var(--kami-brand);
+	font-family: var(--reader-sans);
+	font-size: 0.72em;
+	font-weight: 500;
+	font-variant-numeric: lining-nums tabular-nums;
+	line-height: 1;
+	vertical-align: 0.12em;
+	cursor: pointer;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	transition: background-color 0.14s var(--calm-ease), color 0.14s var(--calm-ease), transform 0.1s var(--calm-ease);
+}
+
+.calmCite:active,
+.calmDiagramModal .calmCite:active {
+	transform: scale(0.92);
+	background: var(--kami-brand-fill);
+	color: var(--kami-brand-on-fill);
+}
+
+@media (hover: hover) {
+	.calmCite:hover,
+	.calmDiagramModal .calmCite:hover {
+		background: var(--kami-brand-fill);
+		color: var(--kami-brand-on-fill);
+	}
+}
+
+.calmCite:focus:not(:focus-visible),
+.calmDiagramModal .calmCite:focus:not(:focus-visible) {
+	outline: 0;
+}
+
+.calmCite:focus-visible,
+.calmDiagramModal .calmCite:focus-visible {
+	outline: 2px solid -webkit-focus-ring-color;
+	outline-offset: 2px;
+}
+
+.articleBody .calmCiteTarget {
+	border-radius: 6px;
+	background: rgba(27, 54, 93, 0.1);
+	box-shadow: 0 0 0 6px rgba(27, 54, 93, 0.1);
+	transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+	.articleBody .calmCiteTarget {
+		background: rgba(130, 173, 219, 0.18);
+		box-shadow: 0 0 0 6px rgba(130, 173, 219, 0.18);
+	}
+}
+
+@media (any-pointer: coarse) {
+	.calmSummary .calmSummaryAction {
+		height: 36px;
+		padding: 0 0.75rem;
+		margin-block: -5px;
+	}
+}
+
+/* Predominantly CJK articles benefit from Kami serif tracking and vertical air. */
+.articleBody.is-cjk {
+	line-height: 1.74;
+	letter-spacing: 0.02em;
+}
+
+.articleBody.is-cjk p {
+	margin: 1.08em 0;
+}
+
+@media (max-width: 820px), (pointer: coarse) and (max-height: 500px) {
+	.articleBody.is-cjk {
+		line-height: 1.66;
+	}
+}
+
+/* Code / Prompt copy button pinned outside the scrolling <pre> box. */
+.calmCodeWrap {
+	position: relative;
+	margin: 1.7em 0;
+}
+
+.articleBody > .calmCodeWrap:first-child {
+	margin-top: 0;
+}
+
+.calmCodeWrap > pre {
+	margin: 0;
+	padding-right: 3rem;
+}
+
+.calmCodeCopy {
+	appearance: none;
+	-webkit-appearance: none;
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: var(--calm-surface-glass);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 0 0 1px var(--calm-hairline-strong);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	color: var(--reader-muted);
+	cursor: pointer;
+	opacity: 0;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	transition: opacity 0.14s var(--calm-ease), background-color 0.14s var(--calm-ease), color 0.14s var(--calm-ease), transform 0.1s var(--calm-ease);
+}
+
+.calmCodeCopy:active {
+	transform: scale(0.94);
+}
+
+.calmCodeWrap:hover .calmCodeCopy,
+.calmCodeWrap:focus-within .calmCodeCopy,
+.calmCodeCopy.is-copied {
+	opacity: 1;
+}
+
+.calmCodeCopy:active {
+	background: var(--calm-surface-3);
+	color: var(--reader-heading);
+}
+
+@media (hover: hover) {
+	.calmCodeCopy:hover {
+		background: var(--calm-surface-3);
+		color: var(--reader-heading);
+	}
+}
+
+.calmCodeCopy.is-copied {
+	background: var(--kami-tag-bg);
+	color: var(--kami-brand);
+}
+
+.calmCodeCopy:focus:not(:focus-visible) {
+	outline: 0;
+}
+
+.calmCodeCopy:focus-visible {
+	outline: 2px solid -webkit-focus-ring-color;
+	outline-offset: 2px;
+}
+
+.calmCodeCopy svg {
+	width: 15px;
+	height: 15px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+@media (any-pointer: coarse) {
+	.calmCodeCopy {
+		top: 4px;
+		right: 4px;
+		width: 44px;
+		height: 44px;
+		border: 0;
+		background: transparent;
+		opacity: 1;
+	}
+
+	.calmCodeCopy::before {
+		content: "";
+		position: absolute;
+		inset: 6px;
+		z-index: 0;
+		border: 1px solid var(--reader-rule);
+		border-radius: 8px;
+		background: var(--reader-popover-bg);
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+		transition: background-color 0.15s ease;
+	}
+
+	.calmCodeCopy:hover,
+	.calmCodeCopy:active,
+	.calmCodeCopy.is-copied {
+		background: transparent;
+	}
+
+	.calmCodeCopy:active::before,
+	.calmCodeCopy.is-copied::before {
+		background: var(--reader-popover-hover);
+	}
+
+	.calmCodeCopy svg {
+		position: relative;
+		z-index: 1;
+		width: 16px;
+		height: 16px;
+	}
+}
+
+/* Highlights overview & Markdown export sheet. */
+.calmHighlightsBackdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 24;
+	background: rgba(23, 21, 20, 0.24);
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+	touch-action: none;
+}
+
+@media (prefers-color-scheme: dark) {
+	.calmHighlightsBackdrop {
+		background: rgba(0, 0, 0, 0.52);
+	}
+}
+
+.calmHighlightsBackdrop[hidden],
+.calmHighlightsSheet[hidden] {
+	display: none !important;
+}
+
+.calmHighlightsSheet {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	z-index: 25;
+	display: flex;
+	flex-direction: column;
+	width: min(26rem, calc(100vw - 32px));
+	max-height: min(76vh, 36rem);
+	padding: 0.95rem 1.05rem 1rem;
+	border: 0;
+	border-radius: 10px;
+	background: var(--calm-surface-1);
+	box-shadow: var(--calm-shadow-dialog);
+	color: var(--reader-text);
+	font-family: var(--reader-sans);
+	translate: -50% -50%;
+	animation: calmDialogIn 0.18s var(--calm-ease);
+}
+
+@supports (height: 100dvh) {
+	.calmHighlightsSheet {
+		max-height: min(76dvh, 36rem);
+	}
+}
+
+.calmHighlightsSheet:focus {
+	outline: 0;
+}
+
+.calmHighlightsHeader {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding-bottom: 0.7rem;
+	border-bottom: 1px solid var(--calm-hairline);
+}
+
+.calmHighlightsTitle {
+	margin-right: auto;
+	color: var(--reader-heading);
+	font-family: var(--reader-serif-display);
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	white-space: nowrap;
+}
+
+.calmHighlightsSheet button {
+	appearance: none;
+	-webkit-appearance: none;
+	margin: 0;
+	border: 0;
+	background: transparent;
+	color: var(--reader-muted);
+	font: inherit;
+	cursor: pointer;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.calmHighlightsSheet button:focus:not(:focus-visible) {
+	outline: 0;
+}
+
+.calmHighlightsSheet button:focus-visible {
+	outline: 2px solid -webkit-focus-ring-color;
+	outline-offset: 2px;
+}
+
+.calmHighlightsActions {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.65rem 0 0.5rem;
+}
+
+.calmHighlightsSheet .calmHighlightsDiagram {
+	flex: 1 1 auto;
+	height: 32px;
+	padding: 0 0.85rem;
+	border: 1px solid var(--calm-hairline-strong);
+	border-radius: 8px;
+	background: var(--calm-surface-2);
+	color: var(--reader-heading);
+	font-size: 0.8rem;
+	font-weight: 500;
+	white-space: nowrap;
+	transition: background-color 0.14s var(--calm-ease), border-color 0.14s var(--calm-ease), transform 0.1s var(--calm-ease);
+}
+
+.calmHighlightsSheet .calmHighlightsDiagram:active,
+.calmHighlightsSheet .calmHighlightsExport:active {
+	transform: scale(0.97);
+}
+
+.calmHighlightsSheet .calmHighlightsDiagram:active {
+	background: var(--calm-surface-3);
+}
+
+.calmHighlightsSheet .calmHighlightsExport {
+	flex: 1 1 auto;
+	height: 32px;
+	padding: 0 0.85rem;
+	border-radius: 8px;
+	background: var(--kami-brand-fill);
+	color: var(--kami-brand-on-fill);
+	font-size: 0.8rem;
+	font-weight: 500;
+	white-space: nowrap;
+	transition: background-color 0.14s var(--calm-ease), transform 0.1s var(--calm-ease);
+}
+
+.calmHighlightsSheet .calmHighlightsExport:active {
+	background: var(--kami-brand-fill-hover);
+}
+
+.calmHighlightsSheet .calmHighlightsClose {
+	flex: 0 0 auto;
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border-radius: 6px;
+	transition: background-color 0.14s var(--calm-ease), color 0.14s var(--calm-ease);
+}
+
+.calmHighlightsSheet .calmHighlightsClose:active {
+	background: var(--calm-surface-3);
+	color: var(--reader-heading);
+}
+
+@media (hover: hover) {
+	.calmHighlightsSheet .calmHighlightsDiagram:hover {
+		background: var(--calm-surface-3);
+	}
+
+	.calmHighlightsSheet .calmHighlightsExport:hover {
+		background: var(--kami-brand-fill-hover);
+	}
+
+	.calmHighlightsSheet .calmHighlightsClose:hover {
+		background: var(--calm-surface-3);
+		color: var(--reader-heading);
+	}
+}
+
+.calmHighlightsClose svg {
+	width: 16px;
+	height: 16px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+}
+
+.calmHighlightsBody {
+	display: grid;
+	gap: 0.35rem;
+	margin-top: 0.45rem;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+	scrollbar-color: var(--calm-hairline-strong) transparent;
+}
+
+.calmSheetItem {
+	display: block;
+	width: 100%;
+	padding: 0.55rem 0.65rem;
+	border-radius: 8px;
+	text-align: left;
+	transition: background-color 0.14s var(--calm-ease);
+}
+
+.calmSheetItem:active {
+	background: var(--reader-bg);
+}
+
+@media (hover: hover) {
+	.calmSheetItem:hover {
+		background: var(--reader-bg);
+	}
+}
+
+.calmSheetQuote {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	overflow: hidden;
+	margin: 0;
+	padding-left: 0.65rem;
+	border-left: 2px solid var(--calm-swatch);
+	color: var(--reader-text);
+	font-family: var(--reader-serif-body);
+	font-size: 0.86rem;
+	line-height: 1.5;
+}
+
+.calmSheetNote {
+	margin: 0.35rem 0 0 0.75rem;
+	color: var(--reader-muted);
+	font-size: 0.8rem;
+	line-height: 1.45;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+@media (any-pointer: coarse) {
+	.calmHighlightsSheet .calmHighlightsDiagram,
+	.calmHighlightsSheet .calmHighlightsExport {
+		height: 44px;
+		padding: 0 0.9rem;
+	}
+
+	.calmHighlightsSheet .calmHighlightsClose {
+		width: 44px;
+		height: 44px;
+	}
+
+	.calmSheetItem {
+		min-height: 44px;
+		padding: 0.65rem;
+	}
+}
+
+/* AI knowledge diagram modal powered by Obsidian Pele (Mermaid -> SVG). */
+html.calmDiagramOpen,
+html.calmDiagramOpen body {
+	overflow: hidden;
+	overscroll-behavior: none;
+}
+
+.calmDiagramBackdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 26;
+	background: rgba(20, 20, 19, 0.24);
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+	touch-action: none;
+}
+
+@media (prefers-color-scheme: dark) {
+	.calmDiagramBackdrop {
+		background: rgba(10, 10, 9, 0.6);
+	}
+}
+
+.calmDiagramBackdrop[hidden],
+.calmDiagramModal[hidden],
+.calmDiagramModal [hidden] {
+	display: none !important;
+}
+
+.calmDiagramModal {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	z-index: 27;
+	display: flex;
+	flex-direction: column;
+	width: min(64rem, calc(100vw - 48px));
+	height: min(84vh, 48rem);
+	max-height: min(84vh, 48rem);
+	padding: 0;
+	overflow: hidden;
+	border-radius: 10px;
+	background: var(--calm-surface-1);
+	box-shadow: var(--calm-shadow-dialog);
+	color: var(--reader-text);
+	font-family: var(--reader-sans);
+	translate: -50% -50%;
+	animation: calmDialogIn 0.2s var(--calm-ease);
+}
+
+@supports (height: 100dvh) {
+	.calmDiagramModal {
+		height: min(84dvh, 48rem);
+		max-height: min(84dvh, 48rem);
+	}
+}
+
+.calmDiagramModal:focus {
+	outline: 0;
+}
+
+/* Single unified top bar on Mac: title | Scope + Angle tabs | Copy Note + Close. */
+.calmDiagramHeader {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.62rem 1rem;
+	border-bottom: 1px solid var(--calm-hairline);
+	background: var(--calm-surface-1);
+}
+
+.calmDiagramTitle {
+	flex: 0 0 auto;
+	color: var(--reader-heading);
+	font-family: var(--reader-serif-display);
+	font-size: 1.04rem;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	white-space: nowrap;
+}
+
+.calmDiagramControls {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	margin-right: auto;
+	min-width: 0;
+}
+
+.calmDiagramHeadActions {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.calmDiagramModal button {
+	appearance: none;
+	-webkit-appearance: none;
+	margin: 0;
+	border: 0;
+	background: transparent;
+	color: var(--reader-muted);
+	font: inherit;
+	cursor: pointer;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	transition: background-color 0.14s var(--calm-ease), color 0.14s var(--calm-ease), opacity 0.14s var(--calm-ease), box-shadow 0.14s var(--calm-ease), transform 0.1s var(--calm-ease);
+}
+
+.calmDiagramModal button:disabled {
+	opacity: 0.35;
+	pointer-events: none;
+}
+
+.calmDiagramModal button:focus:not(:focus-visible) {
+	outline: 0;
+}
+
+.calmDiagramModal button:focus-visible {
+	outline: 2px solid -webkit-focus-ring-color;
+	outline-offset: 2px;
+}
+
+.calmDiagramModal .calmDiagramSave {
+	height: 28px;
+	padding: 0 0.78rem;
+	border: 1px solid var(--calm-hairline-strong);
+	border-radius: 8px;
+	background: var(--calm-surface-1);
+	color: var(--reader-heading);
+	font-size: 0.76rem;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.calmDiagramModal .calmDiagramSave:active,
+.calmDiagramModal .calmDiagramAskSubmit:active,
+.calmDiagramModal .calmDiagramTools button:active {
+	transform: scale(0.96);
+}
+
+.calmDiagramModal .calmDiagramSave:active {
+	background: var(--calm-surface-3);
+}
+
+.calmDiagramModal .calmDiagramClose {
+	flex: 0 0 auto;
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border-radius: 6px;
+}
+
+.calmDiagramModal .calmDiagramClose:active {
+	background: var(--calm-surface-3);
+	color: var(--reader-heading);
+}
+
+@media (hover: hover) {
+	.calmDiagramModal .calmDiagramSave:hover {
+		background: var(--calm-surface-3);
+	}
+
+	.calmDiagramModal .calmDiagramClose:hover {
+		background: var(--calm-surface-3);
+		color: var(--reader-heading);
+	}
+}
+
+.calmDiagramClose svg {
+	width: 15px;
+	height: 15px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+}
+
+/* Kami segmented controls: warm recessed track with solid ink-blue tint active tab. */
+.calmDiagramSeg {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	padding: 2px;
+	border: 1px solid var(--calm-hairline);
+	border-radius: 8px;
+	background: var(--calm-surface-2);
+}
+
+.calmDiagramModal .calmDiagramSeg button {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.28rem;
+	height: 24px;
+	padding: 0 0.65rem;
+	border-radius: 6px;
+	font-size: 0.75rem;
+	font-weight: 400;
+	white-space: nowrap;
+}
+
+.calmDiagramModal .calmDiagramSeg button:active {
+	color: var(--reader-heading);
+}
+
+@media (hover: hover) {
+	.calmDiagramModal .calmDiagramSeg button:hover {
+		color: var(--reader-heading);
+	}
+}
+
+.calmDiagramModal .calmDiagramSeg button[aria-checked="true"] {
+	background: var(--kami-tag-bg);
+	color: var(--kami-brand);
+	font-weight: 500;
+}
+
+/* Subtle dot indicates a cached or background-generating tab without visual clutter. */
+.calmDiagramModal .calmDiagramSeg button[aria-checked="false"][data-state="ready"]::after,
+.calmDiagramModal .calmDiagramSeg button[aria-checked="false"][data-state="loading"]::after {
+	content: "";
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: var(--reader-faint);
+}
+
+.calmDiagramModal .calmDiagramSeg button[aria-checked="false"][data-state="loading"]::after {
+	background: var(--kami-brand);
+	animation: calmHighlightPulse 0.7s ease-in-out infinite alternate;
+}
+
+@media (prefers-color-scheme: dark) {
+	.calmDiagramModal .calmDiagramSave {
+		background: var(--calm-surface-2);
+	}
+
+	.calmDiagramModal .calmDiagramSave:hover,
+	.calmDiagramModal .calmDiagramSave:active {
+		background: var(--calm-surface-3);
+	}
+
+	.calmDiagramSeg {
+		background: var(--reader-bg);
+	}
+
+	.calmDiagramModal .calmDiagramSeg button[aria-checked="true"] {
+		background: var(--kami-tag-bg);
+		color: var(--kami-brand-light);
+	}
+}
+
+.calmDiagramModal .calmDiagramStop,
+.calmDiagramModal .calmDiagramRetry {
+	height: 30px;
+	padding: 0 0.85rem;
+	border: 1px solid var(--calm-hairline-strong);
+	border-radius: 8px;
+	background: var(--calm-surface-2);
+	color: var(--reader-heading);
+	font-size: 0.78rem;
+	font-weight: 500;
+}
+
+.calmDiagramModal .calmDiagramStop:hover,
+.calmDiagramModal .calmDiagramStop:active,
+.calmDiagramModal .calmDiagramRetry:hover,
+.calmDiagramModal .calmDiagramRetry:active {
+	background: var(--calm-surface-3);
+}
+
+.calmDiagramBody {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.calmDiagramState {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	padding: 2rem;
+	color: var(--reader-muted);
+	font-size: 0.85rem;
+	text-align: center;
+}
+
+/* Mac split studio: left diagram canvas + right reading/insights/inquiry pane. */
+.calmDiagramWorkspace {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1.14fr) minmax(20rem, 0.86fr);
+}
+
+.calmDiagramVisual {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+	border-right: 1px solid var(--calm-hairline);
+	background: var(--reader-bg);
+}
+
+.calmDiagramStage {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	padding: 1.25rem;
+	overflow: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+	scrollbar-color: var(--calm-hairline-strong) transparent;
+	-webkit-overflow-scrolling: touch;
+}
+
+/* Custom sleek thin scrollbars across all Calm panels and diagram panes. */
+.calmDiagramStage::-webkit-scrollbar,
+.calmDiagramNotes::-webkit-scrollbar,
+.calmHighlightsBody::-webkit-scrollbar,
+.calmTranslatePanel::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+
+.calmDiagramStage::-webkit-scrollbar-track,
+.calmDiagramNotes::-webkit-scrollbar-track,
+.calmHighlightsBody::-webkit-scrollbar-track,
+.calmTranslatePanel::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.calmDiagramStage::-webkit-scrollbar-thumb,
+.calmDiagramNotes::-webkit-scrollbar-thumb,
+.calmHighlightsBody::-webkit-scrollbar-thumb,
+.calmTranslatePanel::-webkit-scrollbar-thumb {
+	border-radius: 999px;
+	background: var(--calm-hairline-strong);
+}
+
+/* Map Obsidian Pele CSS variables directly to Kami parchment, ivory, ink-blue, and serif. */
+.calmDiagramCanvas {
+	display: grid;
+	place-items: center;
+	margin: auto;
+	min-width: 100%;
+	--pele-bg: var(--reader-bg);
+	--pele-fg: var(--reader-heading);
+	--pele-fg-on-light: #141413;
+	--pele-fg-on-dark: #faf9f5;
+	--pele-muted: var(--reader-muted);
+	--pele-line: #6b6a64;
+	--pele-surface: var(--calm-surface-1);
+	--pele-surface-alt: var(--calm-surface-2);
+	--pele-border: #d8d5c8;
+	--pele-accent: var(--kami-brand);
+	--pele-critical: #8b4513;
+	--pele-font: var(--reader-serif-body);
+	--pele-font-mono: var(--reader-mono);
+	--pele-radius: 6px;
+	--pele-series-1: #1B365D;
+	--pele-series-2: #2D5A8A;
+	--pele-series-3: #504e49;
+	--pele-series-4: #8b4513;
+	--pele-series-5: #6b6a64;
+	--pele-series-6: #3d3d3a;
+	--pele-series-7: #4a6b8c;
+	--pele-series-8: #7d6b52;
+}
+
+@media (prefers-color-scheme: dark) {
+	.calmDiagramCanvas {
+		--pele-fg: var(--reader-heading);
+		--pele-line: #8c8a81;
+		--pele-surface: #20201e;
+		--pele-surface-alt: #2b2a27;
+		--pele-border: #3d3c38;
+		--pele-accent: var(--kami-brand);
+	}
+}
+
+.calmDiagramCanvas svg {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	cursor: zoom-in;
+}
+
+.calmDiagramCanvas svg .pele-node,
+.calmDiagramCanvas svg .pele-label {
+	cursor: pointer;
+}
+
+.calmDiagramCanvas svg .pele-node {
+	transition: filter 0.14s var(--calm-ease), opacity 0.14s var(--calm-ease);
+}
+
+@media (hover: hover) {
+	.calmDiagramCanvas svg .pele-node:hover {
+		filter: brightness(0.97);
+	}
+}
+
+@media (prefers-color-scheme: dark) and (hover: hover) {
+	.calmDiagramCanvas svg .pele-node:hover {
+		filter: brightness(1.14);
+	}
+}
+
+.calmDiagramCanvas svg .pele-node.is-active > :is(rect, polygon, circle, ellipse, path):first-of-type {
+	fill: var(--kami-brand-tint);
+	stroke: var(--kami-brand);
+	stroke-width: 1.75px;
+}
+
+.calmDiagramCaption {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	min-height: 50px;
+	box-sizing: border-box;
+	padding: 0.45rem 0.7rem 0.45rem 1rem;
+	border-top: 1px solid var(--calm-hairline);
+	background: var(--calm-surface-1);
+	color: var(--reader-muted);
+	font-family: var(--reader-sans);
+	font-size: 0.74rem;
+	line-height: 1.3;
+}
+
+.calmDiagramBadge {
+	color: var(--kami-brand);
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.calmDiagramBadge:not([hidden]) + .calmDiagramHint::before {
+	content: "·";
+	margin-right: 0.45rem;
+	color: var(--reader-faint);
+}
+
+.calmDiagramHint {
+	margin-right: auto;
+	color: var(--reader-muted);
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.calmDiagramTools {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	flex: 0 0 auto;
+}
+
+.calmDiagramModal .calmDiagramTools button {
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border-radius: 6px;
+}
+
+.calmDiagramModal .calmDiagramTools button:active {
+	background: var(--calm-surface-3);
+	color: var(--reader-heading);
+}
+
+.calmDiagramModal .calmDiagramTools button.is-copied {
+	background: var(--kami-tag-bg);
+	color: var(--kami-brand);
+}
+
+@media (hover: hover) {
+	.calmDiagramModal .calmDiagramTools button:hover {
+		background: var(--calm-surface-3);
+		color: var(--reader-heading);
+	}
+}
+
+.calmDiagramTools svg {
+	width: 15px;
+	height: 15px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* Right reading & inquiry pane on Mac; unified continuation below diagram on narrow screens. */
+.calmDiagramAside {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+	background: var(--calm-surface-1);
+}
+
+.calmDiagramNotes {
+	flex: 1 1 auto;
+	min-height: 0;
+	padding: 1.2rem 1.3rem 1.4rem;
+	overflow-y: auto;
+	font-family: var(--reader-serif-body);
+	letter-spacing: 0.015em;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+	scrollbar-color: var(--calm-hairline-strong) transparent;
+	-webkit-overflow-scrolling: touch;
+}
+
+.calmDiagramLead {
+	display: grid;
+	gap: 0.35rem;
+	margin: 0;
+	padding-bottom: 1rem;
+	border-bottom: 1px solid var(--calm-hairline);
+}
+
+.calmInsightThesis {
+	margin: 0;
+	color: var(--reader-heading);
+	font-size: 0.98rem;
+	font-weight: 600;
+	line-height: 1.62;
+}
+
+/* Flat editorial sections — typography & hairlines, zero nested boxes. */
+.calmDiagramInsights {
+	display: grid;
+	gap: 1.05rem;
+	margin-top: 1rem;
+	font-size: 0.9rem;
+	line-height: 1.66;
+}
+
+.calmInsightRow {
+	display: grid;
+	gap: 0.35rem;
+}
+
+.calmInsightLabel {
+	margin: 0;
+	color: var(--reader-muted);
+	font-family: var(--reader-sans);
+	font-size: 0.73rem;
+	font-weight: 500;
+	letter-spacing: 0.05em;
+}
+
+.calmInsightBlindspot {
+	margin: 0;
+	color: var(--reader-translation);
+}
+
+.calmInsightExtend {
+	display: grid;
+	margin: 0;
+	padding: 0;
+	border-top: 1px solid var(--calm-hairline);
+	list-style: none;
+}
+
+.calmInsightExtend li {
+	border-bottom: 1px solid var(--calm-hairline);
+}
+
+.calmInsightExtend li:last-child {
+	border-bottom: 0;
+}
+
+.calmDiagramModal .calmExtendBtn {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.65rem;
+	width: 100%;
+	padding: 0.56rem 0.25rem;
+	border-radius: 6px;
+	color: var(--reader-text);
+	font-family: var(--reader-serif-body);
+	font-size: 0.88rem;
+	line-height: 1.56;
+	text-align: left;
+}
+
+.calmDiagramModal .calmExtendBtn svg {
+	flex: 0 0 auto;
+	width: 15px;
+	height: 15px;
+	fill: none;
+	stroke: var(--reader-faint);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: transform 0.14s var(--calm-ease), stroke 0.14s var(--calm-ease);
+}
+
+.calmDiagramModal .calmExtendBtn:active {
+	background: var(--reader-bg);
+	color: var(--kami-brand);
+	padding-inline: 0.5rem;
+}
+
+@media (hover: hover) {
+	.calmDiagramModal .calmExtendBtn:hover {
+		background: var(--reader-bg);
+		color: var(--kami-brand);
+		padding-inline: 0.5rem;
+	}
+
+	.calmDiagramModal .calmExtendBtn:hover svg {
+		stroke: var(--kami-brand);
+		transform: translateX(2px);
+	}
+}
+
+.calmDiagramThread {
+	display: grid;
+	gap: 1rem;
+	margin-top: 1.15rem;
+	padding-top: 1.05rem;
+	border-top: 1px solid var(--calm-hairline);
+	font-size: 0.9rem;
+	line-height: 1.66;
+}
+
+.calmThreadItem {
+	padding-bottom: 1rem;
+	border-bottom: 1px solid var(--calm-hairline);
+	animation: calmTranslateIn 0.15s var(--calm-ease);
+}
+
+.calmThreadItem:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+.calmThreadHead {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	margin-bottom: 0.42rem;
+}
+
+.calmThreadKind {
+	flex: 0 0 auto;
+	padding: 0.12rem 0.42rem;
+	border-radius: 4px;
+	background: var(--kami-tag-bg);
+	color: var(--kami-brand);
+	font-family: var(--reader-sans);
+	font-size: 0.7rem;
+	font-weight: 500;
+	letter-spacing: 0.03em;
+}
+
+.calmThreadTitle {
+	margin-right: auto;
+	color: var(--reader-heading);
+	font-size: 0.92rem;
+	font-weight: 600;
+}
+
+.calmDiagramModal .calmThreadStop {
+	flex: 0 0 auto;
+	height: 24px;
+	padding: 0 0.55rem;
+	border: 1px solid var(--calm-hairline-strong);
+	border-radius: 6px;
+	font-size: 0.72rem;
+}
+
+.calmThreadLine {
+	margin: 0.25rem 0;
+	color: var(--reader-text);
+}
+
+.calmThreadList {
+	margin: 0.25rem 0;
+	padding-left: 1.15rem;
+	color: var(--reader-translation);
+}
+
+.calmThreadList li {
+	margin: 0.22rem 0;
+}
+
+.calmThreadList li::marker {
+	color: var(--kami-brand);
+}
+
+.calmThreadItem.is-streaming .calmThreadBody > :last-child:not(ul)::after,
+.calmThreadItem.is-streaming .calmThreadList li:last-child::after {
+	content: "▍";
+	margin-left: 0.12em;
+	color: var(--kami-brand);
+}
+
+.calmDiagramAsk {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	min-height: 50px;
+	box-sizing: border-box;
+	padding: 0.45rem 0.9rem;
+	border-top: 1px solid var(--calm-hairline);
+	background: var(--calm-surface-1);
+}
+
+.calmDiagramAskInput {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 32px;
+	margin: 0;
+	padding: 0 0.72rem;
+	border: 1px solid var(--calm-hairline-strong);
+	border-radius: 8px;
+	background: var(--reader-bg);
+	color: var(--reader-text);
+	font: 400 0.83rem/1.3 var(--reader-sans);
+	transition: border-color 0.14s var(--calm-ease), background-color 0.14s var(--calm-ease), box-shadow 0.14s var(--calm-ease);
+}
+
+.calmDiagramAskInput::placeholder {
+	color: var(--reader-muted);
+}
+
+.calmDiagramAskInput:focus {
+	border-color: var(--kami-brand);
+	background: var(--calm-surface-1);
+	outline: 0;
+	box-shadow: 0 0 0 3px var(--reader-selection);
+}
+
+.calmDiagramModal .calmDiagramAskSubmit {
+	flex: 0 0 auto;
+	height: 32px;
+	padding: 0 0.9rem;
+	border-radius: 8px;
+	background: var(--kami-brand-fill);
+	color: var(--kami-brand-on-fill);
+	font-size: 0.78rem;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.calmDiagramModal .calmDiagramAskSubmit:active {
+	background: var(--kami-brand-fill-hover);
+	opacity: 1;
+}
+
+@media (hover: hover) {
+	.calmDiagramModal .calmDiagramAskSubmit:hover {
+		background: var(--kami-brand-fill-hover);
+		opacity: 1;
+	}
+}
+
+.calmDiagramFallback {
+	flex: 1 1 auto;
+	display: grid;
+	align-content: center;
+	justify-items: start;
+	gap: 0.7rem;
+	padding: 1.5rem;
+	overflow: auto;
+}
+
+.calmDiagramFallbackMsg {
+	margin: 0;
+	color: var(--reader-muted);
+	font-size: 0.86rem;
+	line-height: 1.55;
+}
+
+.calmDiagramFallbackCode {
+	width: 100%;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0.8rem 0.9rem;
+	overflow: auto;
+	border: 1px solid var(--reader-rule);
+	border-radius: 8px;
+	background: var(--reader-code-bg);
+	color: var(--reader-text);
+	font-family: var(--reader-mono);
+	font-size: 0.78rem;
+	line-height: 1.5;
+}
+
+/* Narrow windows & mobile (< 900px): single clean vertical sheet with sticky Ask bar. */
+@media (max-width: 899px) {
+	.calmDiagramModal {
+		width: min(40rem, calc(100vw - 16px));
+		height: auto;
+		max-height: min(86vh, 52rem);
+		border-radius: 14px;
+	}
+
+	@supports (height: 100dvh) {
+		.calmDiagramModal {
+			max-height: min(86dvh, 52rem);
+		}
+	}
+
+	.calmDiagramHeader {
+		flex-wrap: wrap;
+		gap: 0.45rem 0.5rem;
+		padding: 0.65rem 0.85rem 0.55rem;
+	}
+
+	.calmDiagramTitle {
+		order: 1;
+		margin-right: auto;
+	}
+
+	.calmDiagramHeadActions {
+		order: 2;
+	}
+
+	.calmDiagramControls {
+		order: 3;
+		flex: 1 0 100%;
+		overflow-x: auto;
+		margin-right: 0;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.calmDiagramControls::-webkit-scrollbar {
+		display: none;
+	}
+
+	.calmDiagramSeg {
+		flex: 0 0 auto;
+	}
+
+	.calmDiagramWorkspace {
+		display: flex;
+		flex-direction: column;
+		overflow-y: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.calmDiagramVisual {
+		flex: 0 0 auto;
+		border-right: 0;
+		border-bottom: 1px solid var(--calm-hairline);
+	}
+
+	.calmDiagramStage {
+		max-height: 40vh;
+		padding: 0.85rem 0.7rem 0.75rem;
+	}
+
+	.calmDiagramCaption {
+		min-height: 0;
+		padding: 0.34rem 0.55rem 0.34rem 0.75rem;
+	}
+
+	.calmDiagramAside {
+		flex: 1 0 auto;
+	}
+
+	.calmDiagramNotes {
+		flex: 1 0 auto;
+		overflow: visible;
+		padding: 0.95rem 0.95rem 1.05rem;
+	}
+
+	.calmDiagramAsk {
+		position: sticky;
+		bottom: 0;
+		min-height: 0;
+		padding: 0.55rem 0.85rem 0.65rem;
+	}
+}
+
+@media (any-pointer: coarse) {
+	.calmDiagramModal .calmDiagramClose {
+		width: 44px;
+		height: 44px;
+		margin-right: -8px;
+	}
+
+	.calmDiagramModal .calmDiagramSave {
+		height: 36px;
+		padding: 0 0.9rem;
+	}
+
+	.calmDiagramModal .calmDiagramSeg button {
+		height: 30px;
+		padding: 0 0.72rem;
+		font-size: 0.78rem;
+	}
+
+	.calmDiagramModal .calmDiagramTools button {
+		width: 36px;
+		height: 36px;
+	}
+
+	.calmDiagramModal .calmExtendBtn {
+		min-height: 44px;
+		padding: 0.62rem 0.2rem;
+	}
+
+	.calmDiagramAskInput {
+		height: 44px;
+		font-size: 16px;
+	}
+
+	.calmDiagramModal .calmDiagramAskSubmit {
+		height: 44px;
+		padding: 0 1.05rem;
+	}
+
+	.calmCite,
+	.calmDiagramModal .calmCite {
+		position: relative;
+		min-width: 22px;
+		height: 22px;
+		margin: 0 0.28em;
+		padding: 0 0.42em;
+		font-size: 0.78em;
+	}
+
+	.calmCite::after,
+	.calmDiagramModal .calmCite::after {
+		content: "";
+		position: absolute;
+		inset: -7px -5px;
+	}
+}
+
+@supports (-webkit-touch-callout: none) {
+	@media (max-width: 820px) and (any-pointer: coarse) {
+		.calmDiagramModal {
+			max-height: calc(100dvh - 200px);
+		}
+	}
+}
+
+/* Lightbox for zooming diagrams, screenshots, and dark-mode transparent PNGs. */
+.articleBody img,
+.nnw-primary-media img,
+.nnw-enclosure img {
+	cursor: zoom-in;
+}
+
+.articleBody a[href] img {
+	cursor: pointer;
+}
+
+html.calmLightboxOpen,
+html.calmLightboxOpen body {
+	overflow: hidden;
+	overscroll-behavior: none;
+}
+
+.calmLightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 30;
+	display: flex;
+	flex-direction: column;
+	background: rgba(20, 20, 19, 0.92);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	color: #faf9f5;
+	font-family: var(--reader-sans);
+	animation: calmNoteIn 0.16s ease-out;
+}
+
+.calmLightbox:focus {
+	outline: 0;
+}
+
+.calmLightbox[hidden],
+.calmLightbox [hidden] {
+	display: none !important;
+}
+
+.calmLightboxBar {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0.45rem;
+	padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+	flex: 0 0 auto;
+}
+
+.calmLightboxCount {
+	margin-right: auto;
+	padding: 0 0.2rem;
+	color: rgba(255, 252, 240, 0.72);
+	font-size: 0.82rem;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+
+@supports (-webkit-touch-callout: none) {
+	@media (any-pointer: coarse) {
+		.calmLightboxBar {
+			padding-top: max(76px, calc(env(safe-area-inset-top) + 16px));
+		}
+	}
+
+	@media (max-width: 820px) and (any-pointer: coarse) {
+		.calmLightboxBar {
+			padding-top: max(124px, calc(env(safe-area-inset-top) + 64px));
+		}
+	}
+}
+
+.calmLightbox button {
+	appearance: none;
+	-webkit-appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.35rem;
+	height: 34px;
+	padding: 0 0.85rem;
+	border: 1px solid rgba(255, 252, 240, 0.22);
+	border-radius: 999px;
+	background: rgba(28, 27, 26, 0.75);
+	color: #faf9f5;
+	font: 500 0.82rem/1 var(--reader-sans);
+	cursor: pointer;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.calmLightbox button:hover,
+.calmLightbox button:active {
+	background: rgba(255, 252, 240, 0.18);
+}
+
+.calmLightbox button:disabled {
+	opacity: 0.3;
+	pointer-events: none;
+}
+
+.calmLightbox button[aria-pressed="true"] {
+	background: #faf9f5;
+	color: #141413;
+	border-color: #faf9f5;
+}
+
+.calmLightbox button:focus:not(:focus-visible) {
+	outline: 0;
+}
+
+.calmLightbox button:focus-visible {
+	outline: 2px solid -webkit-focus-ring-color;
+	outline-offset: 2px;
+}
+
+.calmLightboxStage {
+	flex: 1 1 auto;
+	display: grid;
+	place-items: center;
+	overflow: auto;
+	padding: 12px 16px;
+	overscroll-behavior: contain;
+	-webkit-overflow-scrolling: touch;
+}
+
+.calmLightboxStage.is-zoomed {
+	place-items: start;
+}
+
+.calmLightboxImg {
+	display: block;
+	max-width: 100%;
+	max-height: 100%;
+	width: auto;
+	height: auto;
+	border-radius: 6px;
+	cursor: zoom-in;
+	touch-action: manipulation;
+	transition: background-color 0.15s ease, padding 0.15s ease;
+}
+
+.calmLightboxStage.is-zoomed .calmLightboxImg {
+	max-width: none;
+	max-height: none;
+	width: min(200%, 2400px);
+	margin: auto;
+	cursor: zoom-out;
+	touch-action: pan-x pan-y pinch-zoom;
+}
+
+.calmLightboxImg.is-paper {
+	padding: 14px;
+	border-radius: 10px;
+	background: #f5f4ed;
+}
+
+.calmLightboxFooter {
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.55rem;
+	padding: 6px 20px max(20px, env(safe-area-inset-bottom));
+}
+
+.calmLightboxNavGroup {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.9rem;
+}
+
+.calmLightbox .calmLightboxNav {
+	width: 40px;
+	height: 40px;
+	padding: 0;
+}
+
+.calmLightbox .calmLightboxNav svg {
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+@media (min-width: 821px) {
+	.calmLightbox .calmLightboxNav {
+		position: fixed;
+		top: 50%;
+		z-index: 2;
+		width: 42px;
+		height: 42px;
+		translate: 0 -50%;
+	}
+
+	.calmLightbox .calmLightboxNav[data-action="prev"] {
+		left: 16px;
+	}
+
+	.calmLightbox .calmLightboxNav[data-action="next"] {
+		right: 16px;
+	}
+}
+
+.calmLightboxCaption {
+	max-width: 42rem;
+	margin: 0 auto;
+	color: rgba(255, 252, 240, 0.78);
+	font-size: 0.82rem;
+	line-height: 1.45;
+	text-align: center;
+}
+
+@media (any-pointer: coarse) {
+	.calmLightbox button {
+		min-width: 44px;
+		height: 44px;
+		padding: 0 1rem;
+	}
+
+	.calmLightbox .calmLightboxNav {
+		width: 44px;
+		height: 44px;
+		padding: 0;
+	}
+}
+
+@supports (-webkit-touch-callout: none) {
+	@media (any-pointer: coarse) {
+		.calmLightboxFooter {
+			padding-bottom: max(92px, calc(env(safe-area-inset-bottom) + 72px));
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.articleBody img,
+	.nnw-primary-media img,
+	.nnw-enclosure img,
+	.calmTranslateControls,
+	.calmTranslateStatus,
+	.articleBody .calmHighlight,
+	.calmHighlightBar,
+	.calmHighlightBar.is-dock-bottom,
+	.calmHighlightBar button,
+	.calmHighlightTick::before,
+	.calmHighlightSwatch::before,
+	.calmMarginNote,
+	.calmNoteCard,
+	.calmNoteCard button,
+	.calmSummary,
+	.calmSummary .calmSummaryAction,
+	.calmTranslateMode.is-running::after,
+	.calmTranslationOnly [data-calm-translated="block"].is-peeking,
+	.calmCodeCopy,
+	.calmCodeCopy::before,
+	.calmHighlightsSheet,
+	.calmHighlightsSheet button,
+	.calmDiagramModal,
+	.calmDiagramModal button,
+	.calmDiagramCanvas svg .pele-node,
+	.calmThreadItem,
+	.calmCite,
+	.calmLightbox,
+	.calmLightbox button,
+	.calmLightboxImg {
+		transition: none;
+		animation: none;
+	}
+
+	.calmHighlightSwatch:active::before,
+	.calmTranslate button:active,
+	.calmTranslateStatus:active,
+	.calmSummary .calmSummaryAction:active,
+	.calmCite:active,
+	.calmDiagramModal button:active,
+	.calmHighlightsSheet button:active,
+	.calmHighlightBar button:active {
+		transform: none;
+	}
+}

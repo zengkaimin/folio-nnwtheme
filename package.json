@@ -1,0 +1,12 @@
+{
+  "name": "folio-nnwtheme",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "scripts/validate.sh",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.59.1"
+  }
+}
