@@ -1,0 +1,2181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<title>Folio — NetNewsWire Theme Configurator</title>
+	<meta name="description" content="Configure Folio for NetNewsWire locally in your browser and download a ready-to-install Folio.nnwtheme.zip with zero uploads.">
+	<style>
+		:root {
+			color-scheme: light dark;
+			--paper: #f5f4ed;
+			--card: #faf9f5;
+			--sand: #f0eee6;
+			--sand-hover: #e8e6dc;
+			--ink: #141413;
+			--ink-soft: #3d3d3a;
+			--muted: #6b6a64;
+			--faint: #9a988e;
+			--rule: #e5e3d8;
+			--rule-strong: #d5d2c5;
+			--brand: #1B365D;
+			--brand-hover: #2D5A8A;
+			--brand-fill: #1B365D;
+			--brand-fill-hover: #2D5A8A;
+			--brand-on: #faf9f5;
+			--brand-tint: #EEF2F7;
+			--tag-bg: #E4ECF5;
+			--ok: #266440;
+			--ok-bg: #E6F2EB;
+			--warn: #8c5210;
+			--warn-bg: #F6ECD9;
+			--err: #9e332b;
+			--err-bg: #F9E5E3;
+			--shadow-card: 0 1px 2px rgba(20, 20, 19, 0.03), 0 6px 20px -10px rgba(20, 20, 19, 0.08);
+			--serif: "TsangerJinKai02", "Charter", "Iowan Old Style", "Source Han Serif SC", "Songti SC", Georgia, serif;
+			--sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+			--mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+			--radius-lg: 14px;
+			--radius-md: 9px;
+			--radius-sm: 7px;
+			--ease: cubic-bezier(0.22, 1, 0.36, 1);
+		}
+
+		@media (prefers-color-scheme: dark) {
+			:root {
+				--paper: #141413;
+				--card: #1b1b19;
+				--sand: #232320;
+				--sand-hover: #2c2c28;
+				--ink: #ecebe4;
+				--ink-soft: #cfcec6;
+				--muted: #a1a098;
+				--faint: #787770;
+				--rule: #30302e;
+				--rule-strong: #42413d;
+				--brand: #82addb;
+				--brand-hover: #9bc0e7;
+				--brand-fill: #274a75;
+				--brand-fill-hover: #315c91;
+				--brand-on: #faf9f5;
+				--brand-tint: rgba(130, 173, 219, 0.14);
+				--tag-bg: rgba(130, 173, 219, 0.18);
+				--ok: #78c495;
+				--ok-bg: rgba(120, 196, 149, 0.14);
+				--warn: #e0ae68;
+				--warn-bg: rgba(224, 174, 104, 0.14);
+				--err: #e5837b;
+				--err-bg: rgba(229, 131, 123, 0.14);
+				--shadow-card: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px -10px rgba(0, 0, 0, 0.45);
+			}
+		}
+
+		*, *::before, *::after { box-sizing: border-box; }
+
+		html, body {
+			margin: 0;
+			padding: 0;
+			background: var(--paper);
+			color: var(--ink);
+			font-family: var(--sans);
+			font-size: 15px;
+			line-height: 1.55;
+			-webkit-font-smoothing: antialiased;
+			font-variant-numeric: lining-nums tabular-nums;
+		}
+
+		body.is-dragover::after {
+			content: attr(data-drop-hint);
+			position: fixed;
+			inset: 16px;
+			z-index: 90;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 18px;
+			border: 2px dashed var(--brand);
+			background: color-mix(in srgb, var(--card) 92%, transparent);
+			backdrop-filter: blur(6px);
+			-webkit-backdrop-filter: blur(6px);
+			color: var(--brand);
+			font-family: var(--serif);
+			font-size: 20px;
+			font-weight: 600;
+			pointer-events: none;
+		}
+
+		a {
+			color: var(--brand);
+			text-decoration: none;
+		}
+		@media (hover: hover) {
+			a:hover { text-decoration: underline; }
+		}
+
+		.shell {
+			max-width: 1020px;
+			margin: 0 auto;
+			padding: 20px 20px 64px;
+		}
+
+		/* Top bar */
+		.topbar {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 14px;
+			flex-wrap: wrap;
+			padding-bottom: 18px;
+			border-bottom: 1px solid var(--rule);
+		}
+
+		.brandBlock {
+			display: flex;
+			align-items: baseline;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+
+		.brandTitle {
+			margin: 0;
+			font-family: var(--serif);
+			font-size: 26px;
+			font-weight: 600;
+			letter-spacing: -0.015em;
+			color: var(--ink);
+		}
+
+		.versionTag {
+			font-size: 12px;
+			font-weight: 500;
+			color: var(--brand);
+			background: var(--tag-bg);
+			padding: 2px 8px;
+			border-radius: 999px;
+		}
+
+		.brandSub {
+			font-size: 13.5px;
+			color: var(--muted);
+		}
+
+		.topActions {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			flex-wrap: wrap;
+		}
+
+		.privacyPill {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			min-height: 34px;
+			padding: 0 12px;
+			border-radius: 999px;
+			border: 1px solid var(--rule);
+			background: var(--card);
+			color: var(--ink-soft);
+			font: inherit;
+			font-size: 12.5px;
+			font-weight: 500;
+			cursor: pointer;
+			transition: background 140ms var(--ease), border-color 140ms var(--ease);
+		}
+		.privacyPill svg {
+			width: 14px;
+			height: 14px;
+			stroke: var(--brand);
+			fill: none;
+			stroke-width: 1.8;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+			flex-shrink: 0;
+		}
+		@media (hover: hover) {
+			.privacyPill:hover {
+				background: var(--sand);
+				border-color: var(--rule-strong);
+			}
+		}
+
+		.langSwitch {
+			display: inline-flex;
+			padding: 3px;
+			border-radius: 999px;
+			background: var(--sand);
+			border: 1px solid var(--rule);
+		}
+		.langSwitch button {
+			min-height: 28px;
+			padding: 0 10px;
+			border: 0;
+			border-radius: 999px;
+			background: transparent;
+			color: var(--muted);
+			font: inherit;
+			font-size: 12px;
+			font-weight: 500;
+			cursor: pointer;
+			transition: background 140ms var(--ease), color 140ms var(--ease);
+		}
+		.langSwitch button[aria-pressed="true"] {
+			background: var(--card);
+			color: var(--brand);
+			box-shadow: 0 1px 2px rgba(20, 20, 19, 0.08);
+		}
+
+		.iconLink {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 34px;
+			height: 34px;
+			border-radius: 999px;
+			border: 1px solid var(--rule);
+			background: var(--card);
+			color: var(--muted);
+			transition: background 140ms var(--ease), color 140ms var(--ease);
+		}
+		.iconLink svg {
+			width: 16px;
+			height: 16px;
+			fill: currentColor;
+		}
+		@media (hover: hover) {
+			.iconLink:hover {
+				background: var(--sand);
+				color: var(--ink);
+				text-decoration: none;
+			}
+		}
+
+		/* Privacy Drawer */
+		.privacyDrawer {
+			margin-top: 14px;
+			padding: 16px 18px;
+			border-radius: var(--radius-lg);
+			border: 1px solid var(--rule);
+			background: var(--card);
+			box-shadow: var(--shadow-card);
+		}
+		.privacyDrawer[hidden] { display: none; }
+		.privacyGrid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 14px;
+		}
+		.privacyItem h3 {
+			margin: 0 0 4px;
+			font-size: 13.5px;
+			font-weight: 600;
+			color: var(--ink);
+		}
+		.privacyItem p {
+			margin: 0;
+			font-size: 12.5px;
+			color: var(--muted);
+			line-height: 1.5;
+		}
+		.privacyDrawerFoot {
+			margin-top: 14px;
+			padding-top: 12px;
+			border-top: 1px solid var(--rule);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px;
+			flex-wrap: wrap;
+			font-size: 12.5px;
+			color: var(--muted);
+		}
+
+		/* Hero Intro */
+		.hero {
+			padding: 24px 0 20px;
+		}
+		.hero h2 {
+			margin: 0 0 6px;
+			font-family: var(--serif);
+			font-size: 28px;
+			font-weight: 600;
+			line-height: 1.25;
+			letter-spacing: -0.01em;
+		}
+		.hero p {
+			margin: 0;
+			max-width: 660px;
+			font-size: 14.5px;
+			color: var(--muted);
+		}
+
+		/* Two-column workbench */
+		.grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 340px;
+			gap: 20px;
+			align-items: start;
+		}
+
+		.stack {
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+		}
+
+		.stickySide {
+			position: sticky;
+			top: 20px;
+			display: flex;
+			flex-direction: column;
+			gap: 14px;
+		}
+
+		/* Cards */
+		.card {
+			background: var(--card);
+			border: 1px solid var(--rule);
+			border-radius: var(--radius-lg);
+			padding: 20px;
+			box-shadow: var(--shadow-card);
+		}
+
+		.cardHead {
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 10px;
+			margin-bottom: 14px;
+		}
+
+		.cardTitle {
+			margin: 0;
+			font-family: var(--serif);
+			font-size: 18px;
+			font-weight: 600;
+			color: var(--ink);
+		}
+
+		.stepBadge {
+			font-size: 11.5px;
+			font-weight: 500;
+			color: var(--muted);
+			background: var(--sand);
+			padding: 2px 8px;
+			border-radius: 999px;
+			white-space: nowrap;
+		}
+
+		.cardDesc {
+			margin: -8px 0 14px;
+			font-size: 13px;
+			color: var(--muted);
+		}
+
+		/* Import strip */
+		.importStrip {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 12px 16px;
+			border-radius: var(--radius-md);
+			border: 1px dashed var(--rule-strong);
+			background: color-mix(in srgb, var(--card) 65%, var(--paper));
+			font-size: 13px;
+			color: var(--ink-soft);
+		}
+		.importStripLeft {
+			flex: 1 1 auto;
+			display: flex;
+			align-items: center;
+			gap: 9px;
+			min-width: 0;
+		}
+		.importStripLeft svg {
+			width: 16px;
+			height: 16px;
+			stroke: var(--brand);
+			fill: none;
+			stroke-width: 1.8;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+			flex-shrink: 0;
+		}
+		.importActions {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			flex-shrink: 0;
+		}
+
+		/* Form fields */
+		.field {
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+		}
+		.field + .field {
+			margin-top: 14px;
+		}
+		.fieldRow {
+			display: grid;
+			grid-template-columns: 1.25fr 1fr;
+			gap: 12px;
+			margin-top: 14px;
+		}
+		.fieldRow .field { margin-top: 0; }
+
+		.labelRow {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+		}
+
+		label, .fieldLabel {
+			font-size: 13px;
+			font-weight: 500;
+			color: var(--ink-soft);
+		}
+
+		.fieldHint {
+			margin: 0;
+			font-size: 12px;
+			color: var(--muted);
+			line-height: 1.45;
+		}
+
+		input[type="text"],
+		input[type="password"],
+		input[type="url"] {
+			width: 100%;
+			min-height: 38px;
+			padding: 7px 11px;
+			border-radius: var(--radius-sm);
+			border: 1px solid var(--rule-strong);
+			background: var(--paper);
+			color: var(--ink);
+			font-family: var(--sans);
+			font-size: 13.5px;
+			transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease), background 140ms var(--ease);
+		}
+		input.mono {
+			font-family: var(--mono);
+			font-size: 12.5px;
+		}
+		input::placeholder { color: var(--faint); }
+		input:focus {
+			outline: none;
+			border-color: var(--brand);
+			box-shadow: 0 0 0 3px var(--brand-tint);
+			background: var(--card);
+		}
+
+		.inputGroup {
+			display: flex;
+			align-items: stretch;
+			gap: 6px;
+		}
+		.inputGroup input { flex: 1; min-width: 0; }
+
+		/* Segmented pills */
+		.segmented {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 4px;
+			padding: 4px;
+			border-radius: var(--radius-md);
+			background: var(--sand);
+			border: 1px solid var(--rule);
+		}
+		.segmented button {
+			flex: 1 1 auto;
+			min-height: 32px;
+			padding: 4px 11px;
+			border: 0;
+			border-radius: 6px;
+			background: transparent;
+			color: var(--muted);
+			font: inherit;
+			font-size: 13px;
+			font-weight: 500;
+			cursor: pointer;
+			transition: background 140ms var(--ease), color 140ms var(--ease), transform 100ms var(--ease);
+		}
+		.segmented button[aria-pressed="true"] {
+			background: var(--card);
+			color: var(--brand);
+			box-shadow: 0 1px 3px rgba(20, 20, 19, 0.08);
+		}
+		@media (hover: hover) {
+			.segmented button:not([aria-pressed="true"]):hover {
+				color: var(--ink);
+				background: color-mix(in srgb, var(--card) 55%, transparent);
+			}
+		}
+
+		/* Provider chips */
+		.chips {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+		}
+		.chip {
+			min-height: 32px;
+			padding: 0 12px;
+			border-radius: 999px;
+			border: 1px solid var(--rule);
+			background: var(--paper);
+			color: var(--ink-soft);
+			font: inherit;
+			font-size: 12.5px;
+			font-weight: 500;
+			cursor: pointer;
+			transition: background 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+		}
+		.chip[aria-pressed="true"] {
+			background: var(--tag-bg);
+			border-color: color-mix(in srgb, var(--brand) 35%, transparent);
+			color: var(--brand);
+		}
+		@media (hover: hover) {
+			.chip:not([aria-pressed="true"]):hover {
+				background: var(--sand);
+				border-color: var(--rule-strong);
+			}
+		}
+
+		/* Model quick picks */
+		.modelList {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+			margin-top: 8px;
+			max-height: 124px;
+			overflow-y: auto;
+			padding: 2px 0;
+		}
+		.modelList[hidden] { display: none; }
+		.modelChip {
+			padding: 3px 9px;
+			border-radius: 6px;
+			border: 1px solid var(--rule);
+			background: var(--paper);
+			color: var(--ink-soft);
+			font-family: var(--mono);
+			font-size: 11.5px;
+			cursor: pointer;
+		}
+		.modelChip.is-selected {
+			background: var(--tag-bg);
+			border-color: var(--brand);
+			color: var(--brand);
+		}
+
+		/* Buttons */
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 7px;
+			min-height: 36px;
+			padding: 0 13px;
+			border-radius: var(--radius-sm);
+			border: 1px solid var(--rule-strong);
+			background: var(--sand);
+			color: var(--ink);
+			font: inherit;
+			font-size: 13px;
+			font-weight: 500;
+			cursor: pointer;
+			white-space: nowrap;
+			transition: background 140ms var(--ease), border-color 140ms var(--ease), transform 90ms var(--ease), color 140ms var(--ease);
+		}
+		.btn:active { transform: scale(0.97); }
+		@media (hover: hover) {
+			.btn:hover { background: var(--sand-hover); }
+		}
+		.btn:disabled {
+			opacity: 0.55;
+			cursor: not-allowed;
+		}
+		.btn svg {
+			width: 15px;
+			height: 15px;
+			stroke: currentColor;
+			fill: none;
+			stroke-width: 1.8;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+			flex-shrink: 0;
+		}
+
+		.btnGhost {
+			background: transparent;
+			border-color: var(--rule);
+			color: var(--ink-soft);
+		}
+		@media (hover: hover) {
+			.btnGhost:hover { background: var(--sand); color: var(--ink); }
+		}
+
+		.btnPrimary {
+			width: 100%;
+			min-height: 46px;
+			padding: 0 18px;
+			border-radius: var(--radius-md);
+			border: 1px solid transparent;
+			background: var(--brand-fill);
+			color: var(--brand-on);
+			font-size: 14.5px;
+			font-weight: 600;
+			box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-fill) 28%, transparent);
+		}
+		@media (hover: hover) {
+			.btnPrimary:hover { background: var(--brand-fill-hover); }
+		}
+		.btnPrimary.is-done {
+			background: var(--ok);
+			color: #faf9f5;
+		}
+
+		.btnIcon {
+			width: 38px;
+			padding: 0;
+			background: var(--paper);
+			border-color: var(--rule-strong);
+			color: var(--muted);
+		}
+		@media (hover: hover) {
+			.btnIcon:hover { background: var(--sand); color: var(--ink); }
+		}
+
+		/* Inline status banner */
+		.statusBanner {
+			margin-top: 10px;
+			padding: 8px 11px;
+			border-radius: var(--radius-sm);
+			font-size: 12.5px;
+			line-height: 1.45;
+		}
+		.statusBanner[hidden] { display: none; }
+		.statusBanner.is-ok { background: var(--ok-bg); color: var(--ok); }
+		.statusBanner.is-warn { background: var(--warn-bg); color: var(--warn); }
+		.statusBanner.is-err { background: var(--err-bg); color: var(--err); }
+		.statusBanner.is-info { background: var(--brand-tint); color: var(--brand); }
+
+		/* Summary card */
+		.summaryList {
+			list-style: none;
+			margin: 0 0 16px;
+			padding: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+		.summaryList li {
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 10px;
+			font-size: 13px;
+			padding-bottom: 8px;
+			border-bottom: 1px solid var(--rule);
+		}
+		.summaryList li:last-child {
+			padding-bottom: 0;
+			border-bottom: 0;
+		}
+		.summaryKey { color: var(--muted); white-space: nowrap; }
+		.summaryVal {
+			color: var(--ink);
+			font-weight: 500;
+			text-align: right;
+			word-break: break-word;
+		}
+		.summaryVal.is-muted { color: var(--faint); font-weight: 400; }
+
+		.secondaryRow {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			gap: 8px;
+			margin-top: 10px;
+		}
+
+		.cssPreview {
+			margin: 12px 0 0;
+			padding: 12px;
+			border-radius: var(--radius-sm);
+			border: 1px solid var(--rule);
+			background: var(--paper);
+			font-family: var(--mono);
+			font-size: 11px;
+			line-height: 1.5;
+			color: var(--ink-soft);
+			overflow-x: auto;
+			white-space: pre;
+		}
+		.cssPreview[hidden] { display: none; }
+
+		.persistBox {
+			margin-top: 14px;
+			padding-top: 12px;
+			border-top: 1px solid var(--rule);
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+			font-size: 12px;
+			color: var(--muted);
+		}
+		.checkRow {
+			display: flex;
+			align-items: flex-start;
+			gap: 8px;
+			cursor: pointer;
+			color: var(--ink-soft);
+			font-weight: 400;
+		}
+		.checkRow input {
+			margin-top: 2px;
+			accent-color: var(--brand);
+			flex-shrink: 0;
+		}
+		.persistFoot {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+		}
+		.textBtn {
+			padding: 0;
+			border: 0;
+			background: transparent;
+			color: var(--muted);
+			font: inherit;
+			font-size: 12px;
+			cursor: pointer;
+			text-decoration: underline;
+			text-underline-offset: 2px;
+		}
+		@media (hover: hover) {
+			.textBtn:hover { color: var(--ink); }
+		}
+
+		/* Install guide */
+		.installTabs {
+			display: flex;
+			gap: 4px;
+			padding: 3px;
+			border-radius: var(--radius-sm);
+			background: var(--sand);
+			border: 1px solid var(--rule);
+			margin-bottom: 12px;
+		}
+		.installTabs button {
+			flex: 1;
+			min-height: 30px;
+			border: 0;
+			border-radius: 5px;
+			background: transparent;
+			color: var(--muted);
+			font: inherit;
+			font-size: 12.5px;
+			font-weight: 500;
+			cursor: pointer;
+		}
+		.installTabs button[aria-selected="true"] {
+			background: var(--card);
+			color: var(--brand);
+			box-shadow: 0 1px 2px rgba(20, 20, 19, 0.08);
+		}
+		.steps {
+			margin: 0;
+			padding-left: 18px;
+			font-size: 13px;
+			color: var(--ink-soft);
+			display: flex;
+			flex-direction: column;
+			gap: 7px;
+		}
+		.steps[hidden] { display: none; }
+		.steps strong { color: var(--ink); font-weight: 600; }
+
+		/* Collapsible helper */
+		details.helpDetails {
+			margin-top: 10px;
+			font-size: 12.5px;
+			color: var(--muted);
+		}
+		details.helpDetails summary {
+			cursor: pointer;
+			color: var(--brand);
+			font-weight: 500;
+			user-select: none;
+		}
+		details.helpDetails ol {
+			margin: 8px 0 0;
+			padding-left: 18px;
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+		}
+
+		.footer {
+			margin-top: 32px;
+			padding-top: 16px;
+			border-top: 1px solid var(--rule);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			flex-wrap: wrap;
+			font-size: 12.5px;
+			color: var(--muted);
+		}
+		.footerLinks {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			flex-wrap: wrap;
+		}
+
+		.srOnly {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			border: 0;
+		}
+
+		@media (max-width: 880px) {
+			.grid {
+				grid-template-columns: 1fr;
+			}
+			.stickySide {
+				position: static;
+			}
+			.privacyGrid {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		@media (max-width: 560px) {
+			.shell {
+				padding: 16px 14px 48px;
+			}
+			.importStrip {
+				flex-wrap: wrap;
+			}
+			.hero h2 {
+				font-size: 23px;
+			}
+			.fieldRow {
+				grid-template-columns: 1fr;
+			}
+			.card {
+				padding: 16px;
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after {
+				transition-duration: 0.01ms !important;
+			}
+		}
+	</style>
+</head>
+<body data-drop-hint="松开即可读取旧配置（仅在本地解析）">
+	<div class="shell">
+		<header class="topbar">
+			<div class="brandBlock">
+				<h1 class="brandTitle">Folio</h1>
+				<span class="versionTag" id="versionTag">v1.0.0</span>
+				<span class="brandSub" data-t="brandSub">NetNewsWire 主题配置器</span>
+			</div>
+			<div class="topActions">
+				<button type="button" class="privacyPill" id="privacyToggle" aria-expanded="false" aria-controls="privacyDrawer">
+					<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>
+					<span data-t="privacyPill">100% 本地打包 · 断网可用</span>
+				</button>
+				<div class="langSwitch" role="group" aria-label="Language">
+					<button type="button" data-page-lang="zh" aria-pressed="true">中文</button>
+					<button type="button" data-page-lang="en" aria-pressed="false">EN</button>
+				</div>
+				<a class="iconLink" href="https://github.com/zengkaimin/folio-nnwtheme" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.23 1.84 1.23 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
+				</a>
+			</div>
+		</header>
+
+		<section class="privacyDrawer" id="privacyDrawer" hidden>
+			<div class="privacyGrid">
+				<div class="privacyItem">
+					<h3 data-t="priv1Title">零上传 · 零统计</h3>
+					<p data-t="priv1Body">没有后端服务器，没有第三方脚本或分析。打包全过程在你的浏览器内存里完成，打开开发者工具 Network 可确认 0 请求（仅你主动点“拉取模型”时才访问你自己填写的接口）。</p>
+				</div>
+				<div class="privacyItem">
+					<h3 data-t="priv2Title">主题已内嵌 · 断网可打包</h3>
+					<p data-t="priv2Body">最新 Folio 主题源文件已直接内嵌在本页。你可以在填 API Key 前先断开 Wi-Fi，或直接保存单文件离线 HTML 到本机双击打开使用。</p>
+				</div>
+				<div class="privacyItem">
+					<h3 data-t="priv3Title">密钥默认不落盘</h3>
+					<p data-t="priv3Body">浏览器默认只记住非敏感偏好（界面语言、模型名等），API Key 与 Raindrop Token 默认绝不写入本地缓存。版本升级时，把旧包拖进页面即可一秒继承配置。</p>
+				</div>
+			</div>
+			<div class="privacyDrawerFoot">
+				<span data-t="privFoot">代码完全开源，接受逐行审计。</span>
+				<button type="button" class="btn btnGhost" id="saveOfflineTop">
+					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-3.2-3.2M10 12l3.2-3.2M4 15.5h12"/></svg>
+					<span data-t="btnSaveOffline">保存单文件离线版 (.html)</span>
+				</button>
+			</div>
+		</section>
+
+		<section class="hero">
+			<h2 data-t="heroTitle">不用改代码，10 秒配好你的 Folio 主题包</h2>
+			<p data-t="heroDesc">选好语言与可选的 AI / Raindrop 参数，浏览器本地直接生成可直接导入 Mac、iPhone 与 iPad 的 <code>Folio.nnwtheme.zip</code>。</p>
+		</section>
+
+		<div class="grid">
+			<main class="stack">
+				<div class="importStrip" id="importStrip">
+					<div class="importStripLeft">
+						<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V4m0 0-3 3m3-3 3 3M4 13.5v1.25A1.25 1.25 0 0 0 5.25 16h9.5A1.25 1.25 0 0 0 16 14.75V13.5"/></svg>
+						<span data-t="importHint">版本升级？拖入旧版 <strong>Folio.nnwtheme.zip</strong> 或 <strong>stylesheet.css</strong>，一秒继承原有配置</span>
+					</div>
+					<div class="importActions">
+						<input type="file" id="importFile" class="srOnly" accept=".zip,.css,text/css,application/zip">
+						<button type="button" class="btn btnGhost" id="importBtn" data-t="btnImport">导入旧配置</button>
+					</div>
+				</div>
+				<div class="statusBanner" id="importStatus" role="status" aria-live="polite" hidden></div>
+
+				<!-- Step 1: Reading & Language -->
+				<section class="card" aria-labelledby="card1Title">
+					<div class="cardHead">
+						<h3 class="cardTitle" id="card1Title" data-t="card1Title">阅读与语言偏好</h3>
+						<span class="stepBadge" data-t="badgeBasic">基础 · 无需密钥</span>
+					</div>
+					<p class="cardDesc" data-t="card1Desc">如果只需要 Folio 的 Kami 暖纸排版与阅读导航，这一步选完就能直接下载。</p>
+
+					<div class="field">
+						<span class="fieldLabel" data-t="labelUiLang">界面语言</span>
+						<div class="segmented" id="uiLangGroup" role="group" aria-label="界面语言">
+							<button type="button" data-ui-lang="" aria-pressed="true" data-t="optUiZh">简体中文（默认）</button>
+							<button type="button" data-ui-lang="en" aria-pressed="false">English</button>
+							<button type="button" data-ui-lang="auto" aria-pressed="false" data-t="optUiAuto">跟随系统</button>
+						</div>
+					</div>
+
+					<div class="field">
+						<div class="labelRow">
+							<label for="targetInput" data-t="labelTarget">默认翻译目标语言</label>
+						</div>
+						<div class="segmented" id="targetGroup" role="group" aria-label="翻译目标语言">
+							<button type="button" data-target="简体中文" aria-pressed="true">简体中文</button>
+							<button type="button" data-target="日本語" aria-pressed="false">日本語</button>
+							<button type="button" data-target="English" aria-pressed="false">English</button>
+						</div>
+						<input type="text" id="targetInput" autocomplete="off" spellcheck="false" placeholder="简体中文" data-t-placeholder="phTarget">
+					</div>
+
+					<div class="field">
+						<span class="fieldLabel" data-t="labelDiagram">知识图解默认视角</span>
+						<div class="segmented" id="diagramGroup" role="group" aria-label="知识图解视角">
+							<button type="button" data-diagram="" aria-pressed="true" data-t="diagConcise">结构梳理</button>
+							<button type="button" data-diagram="causal" aria-pressed="false" data-t="diagCausal">因果拆解</button>
+							<button type="button" data-diagram="action" aria-pressed="false" data-t="diagAction">行动清单</button>
+							<button type="button" data-diagram="compare" aria-pressed="false" data-t="diagCompare">对比权衡</button>
+						</div>
+					</div>
+				</section>
+
+				<!-- Step 2: AI Translation & Summary -->
+				<section class="card" aria-labelledby="card2Title">
+					<div class="cardHead">
+						<h3 class="cardTitle" id="card2Title" data-t="card2Title">AI 双语翻译与速览</h3>
+						<span class="stepBadge" data-t="badgeOptional">可选</span>
+					</div>
+					<p class="cardDesc" data-t="card2Desc">点选常用服务商自动填好接口和模型，贴入 API Key 即可；留空则保持纯阅读模式。</p>
+
+					<div class="field">
+						<span class="fieldLabel" data-t="labelProvider">常用服务商预设</span>
+						<div class="chips" id="providerChips" role="group" aria-label="服务商预设">
+							<button type="button" class="chip" data-provider="deepseek" aria-pressed="false">DeepSeek</button>
+							<button type="button" class="chip" data-provider="openai" aria-pressed="false">OpenAI</button>
+							<button type="button" class="chip" data-provider="openrouter" aria-pressed="false">OpenRouter</button>
+							<button type="button" class="chip" data-provider="ollama" aria-pressed="false" data-t="provOllama">Ollama（本机）</button>
+							<button type="button" class="chip" data-provider="custom" aria-pressed="false" data-t="provCustom">自定义</button>
+						</div>
+					</div>
+
+					<div class="field">
+						<div class="labelRow">
+							<label for="apiKeyInput" data-t="labelKey">API Key</label>
+						</div>
+						<div class="inputGroup">
+							<input type="password" id="apiKeyInput" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-...">
+							<button type="button" class="btn btnIcon" id="toggleApiKey" aria-label="显示或隐藏 API Key" title="显示/隐藏">
+								<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5Z"/><circle cx="10" cy="10" r="2.2"/></svg>
+							</button>
+						</div>
+						<p class="fieldHint" data-t="hintKey">仅在本地注入你下载的主题包，不会上传，也默认不存入浏览器缓存。</p>
+					</div>
+
+					<div class="fieldRow">
+						<div class="field">
+							<label for="endpointInput" data-t="labelEndpoint">接口地址（Endpoint）</label>
+							<input type="url" id="endpointInput" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://api.openai.com/v1">
+						</div>
+						<div class="field">
+							<label for="modelInput" data-t="labelModel">模型名称（Model）</label>
+							<div class="inputGroup">
+								<input type="text" id="modelInput" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="gpt-4o-mini">
+								<button type="button" class="btn" id="fetchModelsBtn" data-t="btnFetchModels">拉取模型</button>
+							</div>
+						</div>
+					</div>
+					<div class="statusBanner" id="modelStatus" role="status" aria-live="polite" hidden></div>
+					<div class="modelList" id="modelList" hidden></div>
+				</section>
+
+				<!-- Step 3: Raindrop Highlights -->
+				<section class="card" aria-labelledby="card3Title">
+					<div class="cardHead">
+						<h3 class="cardTitle" id="card3Title" data-t="card3Title">Raindrop.io 高亮与批注</h3>
+						<span class="stepBadge" data-t="badgeOptional">可选</span>
+					</div>
+					<p class="cardDesc" data-t="card3Desc">填入 Raindrop Test Token 后，划选文章即可四色高亮、写页边批注并同步到 Raindrop。</p>
+
+					<div class="field">
+						<label for="raindropInput" data-t="labelRaindrop">Raindrop Test Token</label>
+						<div class="inputGroup">
+							<input type="password" id="raindropInput" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="留空则不开启高亮功能" data-t-placeholder="phRaindrop">
+							<button type="button" class="btn btnIcon" id="toggleRaindrop" aria-label="显示或隐藏 Token" title="显示/隐藏">
+								<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5Z"/><circle cx="10" cy="10" r="2.2"/></svg>
+							</button>
+						</div>
+						<details class="helpDetails">
+							<summary data-t="raindropHelpSummary">如何获取 Test Token？（30 秒）</summary>
+							<ol>
+								<li data-t="raindropStep1">打开 <a href="https://app.raindrop.io/settings/integrations" target="_blank" rel="noopener noreferrer">Raindrop 设置 → Integrations</a></li>
+								<li data-t="raindropStep2">点击 <strong>Create new app</strong>，名字任填（如 <code>Folio</code>）并保存</li>
+								<li data-t="raindropStep3">点进刚创建的应用，点击 <strong>Create test token</strong> 并复制粘贴到这里</li>
+							</ol>
+						</details>
+					</div>
+				</section>
+			</main>
+
+			<aside class="stickySide">
+				<section class="card" aria-labelledby="summaryTitle">
+					<div class="cardHead">
+						<h3 class="cardTitle" id="summaryTitle" data-t="summaryTitle">生成专属主题包</h3>
+					</div>
+
+					<ul class="summaryList" id="summaryList">
+						<li><span class="summaryKey" data-t="sumTheme">主题版本</span><span class="summaryVal" id="sumVersion">Folio v1.0.0</span></li>
+						<li><span class="summaryKey" data-t="sumUi">界面语言</span><span class="summaryVal" id="sumUiVal">简体中文</span></li>
+						<li><span class="summaryKey" data-t="sumAi">AI 翻译</span><span class="summaryVal is-muted" id="sumAiVal">未填写 Key（纯阅读版）</span></li>
+						<li><span class="summaryKey" data-t="sumRaindrop">高亮同步</span><span class="summaryVal is-muted" id="sumRaindropVal">未开启</span></li>
+					</ul>
+
+					<div class="statusBanner" id="validationStatus" role="alert" hidden></div>
+
+					<button type="button" class="btn btnPrimary" id="downloadZipBtn">
+						<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5m0 0-3.5-3.5M10 12.5l3.5-3.5M4 16h12"/></svg>
+						<span id="downloadBtnText" data-t="btnDownloadZip">下载 Folio.nnwtheme.zip</span>
+					</button>
+
+					<div class="secondaryRow">
+						<button type="button" class="btn btnGhost" id="copyCssBtn">
+							<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="1.8"/><path d="M13 7V5a1.8 1.8 0 0 0-1.8-1.8H5.8A1.8 1.8 0 0 0 4 5v7.2A1.8 1.8 0 0 0 5.8 14H7"/></svg>
+							<span id="copyCssText" data-t="btnCopyCss">仅复制 CSS 配置段</span>
+						</button>
+						<button type="button" class="btn btnGhost" id="previewCssBtn" aria-expanded="false" aria-controls="cssPreview" data-t="btnPreviewCss">预览</button>
+					</div>
+
+					<pre class="cssPreview" id="cssPreview" hidden></pre>
+
+					<div class="persistBox">
+						<label class="checkRow">
+							<input type="checkbox" id="rememberSecrets">
+							<span data-t="rememberSecrets">在本机浏览器记住密钥（默认关闭，仅存本机）</span>
+						</label>
+						<div class="persistFoot">
+							<span id="persistNote" data-t="persistNote">已自动记住非敏感偏好</span>
+							<button type="button" class="textBtn" id="clearStorageBtn" data-t="btnClear">清除本机记忆</button>
+						</div>
+					</div>
+				</section>
+
+				<section class="card" aria-labelledby="installTitle">
+					<div class="cardHead">
+						<h3 class="cardTitle" id="installTitle" data-t="installTitle">2 步导入 NetNewsWire</h3>
+					</div>
+					<div class="installTabs" role="tablist">
+						<button type="button" role="tab" id="tabMac" aria-selected="true" aria-controls="stepsMac">macOS</button>
+						<button type="button" role="tab" id="tabIos" aria-selected="false" aria-controls="stepsIos">iPhone / iPad</button>
+					</div>
+					<ol class="steps" id="stepsMac" role="tabpanel" aria-labelledby="tabMac">
+						<li data-t="macStep1">双击下载好的 <strong>Folio.nnwtheme.zip</strong> 解压，再双击 <strong>Folio.nnwtheme</strong>，在弹窗中点「安装 / 覆盖」。</li>
+						<li data-t="macStep2">在 NetNewsWire 设置 → 外观 → 文章主题中选中 <strong>Folio</strong>，重新打开任意文章即生效。</li>
+					</ol>
+					<ol class="steps" id="stepsIos" role="tabpanel" aria-labelledby="tabIos" hidden>
+						<li data-t="iosStep1">在 Safari 下载列表确认 <strong>Folio.nnwtheme.zip</strong> 已保存到「文件」。</li>
+						<li data-t="iosStep2">打开 NetNewsWire → 设置 → 文章 → 主题 → 点右上角 <strong>+</strong>，选中刚下载的包导入即可。</li>
+					</ol>
+				</section>
+			</aside>
+		</div>
+
+		<footer class="footer">
+			<span data-t="footerNote">纯静态本地生成 · 勿将已填密钥的主题包分享给他人</span>
+			<div class="footerLinks">
+				<button type="button" class="textBtn" id="saveOfflineBottom" data-t="btnSaveOffline">保存单文件离线版 (.html)</button>
+				<a href="https://github.com/zengkaimin/folio-nnwtheme" target="_blank" rel="noopener noreferrer" data-t="linkGithub">GitHub 源码</a>
+				<a href="https://github.com/zengkaimin/folio-nnwtheme/releases/latest" target="_blank" rel="noopener noreferrer" data-t="linkRelease">最新版 Release</a>
+			</div>
+		</footer>
+	</div>
+
+	<script type="application/json" id="folio-bundle">__FOLIO_BUNDLE_JSON__</script>
+	<script>
+	(function () {
+		"use strict";
+
+		var PREFS_KEY = "folio.configurator.prefs.v1";
+		var SECRETS_KEY = "folio.configurator.secrets.v1";
+
+		var PROVIDERS = {
+			deepseek: { label: "DeepSeek", endpoint: "https://api.deepseek.com", model: "deepseek-chat" },
+			openai: { label: "OpenAI", endpoint: "https://api.openai.com/v1", model: "gpt-4o-mini" },
+			openrouter: { label: "OpenRouter", endpoint: "https://openrouter.ai/api/v1", model: "openai/gpt-4o-mini" },
+			ollama: { label: "Ollama", endpoint: "http://localhost:11434/v1", model: "qwen2.5:7b" },
+			custom: { label: "Custom", endpoint: "", model: "" }
+		};
+
+		var I18N = {
+			zh: {
+				brandSub: "NetNewsWire 主题配置器",
+				privacyPill: "100% 本地打包 · 断网可用",
+				dropHint: "松开即可读取旧配置（仅在本地解析）",
+				priv1Title: "零上传 · 零统计",
+				priv1Body: "没有后端服务器，没有第三方脚本或分析。打包全过程在你的浏览器内存里完成，打开开发者工具 Network 可确认 0 请求（仅你主动点“拉取模型”时才访问你自己填写的接口）。",
+				priv2Title: "主题已内嵌 · 断网可打包",
+				priv2Body: "最新 Folio 主题源文件已直接内嵌在本页。你可以在填 API Key 前先断开 Wi-Fi，或直接保存单文件离线 HTML 到本机双击打开使用。",
+				priv3Title: "密钥默认不落盘",
+				priv3Body: "浏览器默认只记住非敏感偏好（界面语言、模型名等），API Key 与 Raindrop Token 默认绝不写入本地缓存。版本升级时，把旧包拖进页面即可一秒继承配置。",
+				privFoot: "代码完全开源，接受逐行审计。",
+				btnSaveOffline: "保存单文件离线版 (.html)",
+				heroTitle: "不用改代码，10 秒配好你的 Folio 主题包",
+				heroDesc: "选好语言与可选的 AI / Raindrop 参数，浏览器本地直接生成可直接导入 Mac、iPhone 与 iPad 的 <code>Folio.nnwtheme.zip</code>。",
+				importHint: "版本升级？拖入旧版 <strong>Folio.nnwtheme.zip</strong> 或 <strong>stylesheet.css</strong>，一秒继承原有配置",
+				btnImport: "导入旧配置",
+				card1Title: "阅读与语言偏好",
+				badgeBasic: "基础 · 无需密钥",
+				card1Desc: "如果只需要 Folio 的 Kami 暖纸排版与阅读导航，这一步选完就能直接下载。",
+				labelUiLang: "界面语言",
+				optUiZh: "简体中文（默认）",
+				optUiAuto: "跟随系统",
+				labelTarget: "默认翻译目标语言",
+				phTarget: "简体中文（可自定义任意语言）",
+				labelDiagram: "知识图解默认视角",
+				diagConcise: "结构梳理",
+				diagCausal: "因果拆解",
+				diagAction: "行动清单",
+				diagCompare: "对比权衡",
+				card2Title: "AI 双语翻译与速览",
+				badgeOptional: "可选",
+				card2Desc: "点选常用服务商自动填好接口和模型，贴入 API Key 即可；留空则保持纯阅读模式。",
+				labelProvider: "常用服务商预设",
+				provOllama: "Ollama（本机）",
+				provCustom: "自定义",
+				labelKey: "API Key",
+				hintKey: "仅在本地注入你下载的主题包，不会上传，也默认不存入浏览器缓存。",
+				labelEndpoint: "接口地址（Endpoint）",
+				labelModel: "模型名称（Model）",
+				btnFetchModels: "拉取模型",
+				card3Title: "Raindrop.io 高亮与批注",
+				card3Desc: "填入 Raindrop Test Token 后，划选文章即可四色高亮、写页边批注并同步到 Raindrop。",
+				labelRaindrop: "Raindrop Test Token",
+				phRaindrop: "留空则不开启高亮功能",
+				raindropHelpSummary: "如何获取 Test Token？（30 秒）",
+				raindropStep1: '打开 <a href="https://app.raindrop.io/settings/integrations" target="_blank" rel="noopener noreferrer">Raindrop 设置 → Integrations</a>',
+				raindropStep2: "点击 <strong>Create new app</strong>，名字任填（如 <code>Folio</code>）并保存",
+				raindropStep3: "点进刚创建的应用，点击 <strong>Create test token</strong> 并复制粘贴到这里",
+				summaryTitle: "生成专属主题包",
+				sumTheme: "主题版本",
+				sumUi: "界面语言",
+				sumAi: "AI 翻译",
+				sumRaindrop: "高亮同步",
+				btnDownloadZip: "下载 Folio.nnwtheme.zip",
+				btnDownloaded: "已生成并开始下载 ✓",
+				btnCopyCss: "仅复制 CSS 配置段",
+				btnCopied: "已复制配置段 ✓",
+				btnPreviewCss: "预览",
+				btnHideCss: "收起",
+				rememberSecrets: "在本机浏览器记住密钥（默认关闭，仅存本机）",
+				persistNote: "已自动记住非敏感偏好",
+				persistNoteWithKey: "已在本机浏览器记住偏好与密钥",
+				btnClear: "清除本机记忆",
+				installTitle: "2 步导入 NetNewsWire",
+				macStep1: "双击下载好的 <strong>Folio.nnwtheme.zip</strong> 解压，再双击 <strong>Folio.nnwtheme</strong>，在弹窗中点「安装 / 覆盖」。",
+				macStep2: "在 NetNewsWire 设置 → 外观 → 文章主题中选中 <strong>Folio</strong>，重新打开任意文章即生效。",
+				iosStep1: "在 Safari 下载列表确认 <strong>Folio.nnwtheme.zip</strong> 已保存到「文件」。",
+				iosStep2: "打开 NetNewsWire → 设置 → 文章 → 主题 → 点右上角 <strong>+</strong>，选中刚下载的包导入即可。",
+				footerNote: "纯静态本地生成 · 勿将已填密钥的主题包分享给他人",
+				linkGithub: "GitHub 源码",
+				linkRelease: "最新版 Release",
+				uiZh: "简体中文",
+				uiEn: "English",
+				uiAuto: "跟随系统",
+				aiOff: "未填写（纯阅读版）",
+				raindropOn: "已配置 Raindrop",
+				raindropOff: "未开启",
+				errEndpoint: "接口地址必须以 http:// 或 https:// 开头。",
+				errTag: "配置值里不能包含 NetNewsWire 模板标签格式 [[...]]。",
+				errBundle: "未检测到内嵌的主题文件，请通过构建脚本生成页面后再使用。",
+				fetchingModels: "正在向你填写的接口请求模型列表…",
+				modelsLoaded: "已加载 {n} 个可用模型，点击即可选用：",
+				modelsEmpty: "接口已连通，但未返回模型列表，请手动填写模型名。",
+				modelsErr: "无法拉取模型列表（{msg}）。你可以直接手动填写模型名。",
+				importOk: "已从 {name} 本地读取 {n} 项配置（未上传任何内容）。",
+				importEmpty: "在 {name} 里未找到已填写的配置项。",
+				importErr: "无法解析 {name}：请拖入 Folio / Calm 的 .nnwtheme.zip 或 stylesheet.css。",
+				clearedOk: "已清除本机浏览器缓存的偏好与密钥。"
+			},
+			en: {
+				brandSub: "NetNewsWire Theme Configurator",
+				privacyPill: "100% Local · Works Offline",
+				dropHint: "Drop to import existing settings (parsed locally)",
+				priv1Title: "Zero Uploads · Zero Tracking",
+				priv1Body: "No backend, no third-party scripts, no analytics. Packaging runs entirely in browser memory—verify 0 requests in DevTools Network (only clicking Fetch Models contacts your own endpoint).",
+				priv2Title: "Embedded Bundle · Offline Ready",
+				priv2Body: "The latest Folio theme files are embedded right inside this page. Disconnect Wi-Fi before pasting keys, or save a standalone offline HTML copy to your Mac.",
+				priv3Title: "Keys Never Saved by Default",
+				priv3Body: "Only non-sensitive preferences are remembered by default. Your API Key and Raindrop Token stay in memory only. On future updates, just drop your old zip or stylesheet.css here.",
+				privFoot: "Open source and fully auditable line by line.",
+				btnSaveOffline: "Save Offline Single-File (.html)",
+				heroTitle: "Configure your Folio bundle in 10 seconds—no code editor needed",
+				heroDesc: "Pick your language and optional AI / Raindrop settings to build a ready-to-install <code>Folio.nnwtheme.zip</code> for Mac, iPhone, and iPad directly in your browser.",
+				importHint: "Upgrading? Drop your previous <strong>Folio.nnwtheme.zip</strong> or <strong>stylesheet.css</strong> to carry over settings",
+				btnImport: "Import Old Config",
+				card1Title: "Reading & Language",
+				badgeBasic: "Core · No Key Needed",
+				card1Desc: "Want only Folio's Kami parchment surface and reading map? Pick your UI language and download right away.",
+				labelUiLang: "Interface Language",
+				optUiZh: "Simplified Chinese (Default)",
+				optUiAuto: "Follow System",
+				labelTarget: "Default Translation Target",
+				phTarget: "English (or any language)",
+				labelDiagram: "Default Knowledge Diagram Lens",
+				diagConcise: "Structure",
+				diagCausal: "Causal",
+				diagAction: "Action",
+				diagCompare: "Compare",
+				card2Title: "AI Bilingual Translation & Summary",
+				badgeOptional: "Optional",
+				card2Desc: "Pick a provider preset to auto-fill endpoint and model, then paste your API Key. Leave blank for pure reading.",
+				labelProvider: "Provider Presets",
+				provOllama: "Ollama (Local)",
+				provCustom: "Custom",
+				labelKey: "API Key",
+				hintKey: "Injected locally into your downloaded zip only. Never uploaded and not saved by default.",
+				labelEndpoint: "API Endpoint",
+				labelModel: "Model",
+				btnFetchModels: "Fetch Models",
+				card3Title: "Raindrop.io Highlights & Notes",
+				card3Desc: "Add your Raindrop Test Token to unlock four-color highlights, margin notes, and Knowledge Diagram Studio.",
+				labelRaindrop: "Raindrop Test Token",
+				phRaindrop: "Leave blank to disable highlights",
+				raindropHelpSummary: "How to get a Test Token (30 sec)",
+				raindropStep1: 'Open <a href="https://app.raindrop.io/settings/integrations" target="_blank" rel="noopener noreferrer">Raindrop Settings → Integrations</a>',
+				raindropStep2: "Click <strong>Create new app</strong>, give it any name (e.g. <code>Folio</code>), and save",
+				raindropStep3: "Open the app, click <strong>Create test token</strong>, and paste it above",
+				summaryTitle: "Your Custom Bundle",
+				sumTheme: "Theme Version",
+				sumUi: "UI Language",
+				sumAi: "AI Translation",
+				sumRaindrop: "Highlights Sync",
+				btnDownloadZip: "Download Folio.nnwtheme.zip",
+				btnDownloaded: "Generated & Downloading ✓",
+				btnCopyCss: "Copy CSS Block Only",
+				btnCopied: "CSS Block Copied ✓",
+				btnPreviewCss: "Preview",
+				btnHideCss: "Hide",
+				rememberSecrets: "Remember keys in this browser (off by default, local only)",
+				persistNote: "Non-sensitive preferences remembered locally",
+				persistNoteWithKey: "Preferences & keys stored locally in this browser",
+				btnClear: "Clear Local Data",
+				installTitle: "2 Steps to Install in NetNewsWire",
+				macStep1: "Double-click <strong>Folio.nnwtheme.zip</strong> to unzip, then double-click <strong>Folio.nnwtheme</strong> and confirm Install / Overwrite.",
+				macStep2: "Open NetNewsWire Settings → Appearance → Article Theme, pick <strong>Folio</strong>, and reopen any article.",
+				iosStep1: "Confirm <strong>Folio.nnwtheme.zip</strong> is saved in Safari Downloads / Files.",
+				iosStep2: "Open NetNewsWire → Settings → Articles → Theme → tap <strong>+</strong> and pick the downloaded package.",
+				footerNote: "Generated locally in your browser · Never share a bundle containing your API key",
+				linkGithub: "GitHub Source",
+				linkRelease: "Latest Release",
+				uiZh: "Simplified Chinese",
+				uiEn: "English",
+				uiAuto: "Follow System",
+				aiOff: "Not set (Reading only)",
+				raindropOn: "Raindrop connected",
+				raindropOff: "Disabled",
+				errEndpoint: "Endpoint must start with http:// or https://.",
+				errTag: "Values cannot contain NetNewsWire template tags like [[...]].",
+				errBundle: "Embedded theme bundle not found. Run scripts/build-configurator.mjs first.",
+				fetchingModels: "Fetching models from your endpoint…",
+				modelsLoaded: "Loaded {n} models — click one to select:",
+				modelsEmpty: "Connected, but no models were listed. Type the model name manually.",
+				modelsErr: "Could not fetch models ({msg}). You can type the model name manually.",
+				importOk: "Imported {n} settings locally from {name} (zero uploads).",
+				importEmpty: "No configured settings found inside {name}.",
+				importErr: "Could not parse {name}. Drop a Folio/Calm .nnwtheme.zip or stylesheet.css.",
+				clearedOk: "Cleared locally saved preferences and keys."
+			}
+		};
+
+		var CONFIG_RE = /\/\* ==== (?:Folio|Calm) 双语翻译配置：开始 ==== \*\/[\s\S]*?\/\* ==== (?:Folio|Calm) 双语翻译配置：结束 ==== \*\//;
+
+		var bundle = null;
+		try {
+			var rawBundle = document.getElementById("folio-bundle").textContent.trim();
+			if (rawBundle && rawBundle !== "__FOLIO_BUNDLE_JSON__") {
+				bundle = JSON.parse(rawBundle);
+			}
+		} catch (e) {
+			bundle = null;
+		}
+
+		var state = {
+			pageLang: (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en",
+			provider: "",
+			endpoint: "",
+			apiKey: "",
+			model: "",
+			target: "",
+			raindropToken: "",
+			diagramStyle: "",
+			uiLang: "",
+			rememberSecrets: false
+		};
+
+		var el = {
+			versionTag: document.getElementById("versionTag"),
+			sumVersion: document.getElementById("sumVersion"),
+			sumUiVal: document.getElementById("sumUiVal"),
+			sumAiVal: document.getElementById("sumAiVal"),
+			sumRaindropVal: document.getElementById("sumRaindropVal"),
+			privacyToggle: document.getElementById("privacyToggle"),
+			privacyDrawer: document.getElementById("privacyDrawer"),
+			importFile: document.getElementById("importFile"),
+			importBtn: document.getElementById("importBtn"),
+			importStatus: document.getElementById("importStatus"),
+			uiLangGroup: document.getElementById("uiLangGroup"),
+			targetGroup: document.getElementById("targetGroup"),
+			targetInput: document.getElementById("targetInput"),
+			diagramGroup: document.getElementById("diagramGroup"),
+			providerChips: document.getElementById("providerChips"),
+			apiKeyInput: document.getElementById("apiKeyInput"),
+			toggleApiKey: document.getElementById("toggleApiKey"),
+			endpointInput: document.getElementById("endpointInput"),
+			modelInput: document.getElementById("modelInput"),
+			fetchModelsBtn: document.getElementById("fetchModelsBtn"),
+			modelStatus: document.getElementById("modelStatus"),
+			modelList: document.getElementById("modelList"),
+			raindropInput: document.getElementById("raindropInput"),
+			toggleRaindrop: document.getElementById("toggleRaindrop"),
+			validationStatus: document.getElementById("validationStatus"),
+			downloadZipBtn: document.getElementById("downloadZipBtn"),
+			downloadBtnText: document.getElementById("downloadBtnText"),
+			copyCssBtn: document.getElementById("copyCssBtn"),
+			copyCssText: document.getElementById("copyCssText"),
+			previewCssBtn: document.getElementById("previewCssBtn"),
+			cssPreview: document.getElementById("cssPreview"),
+			rememberSecrets: document.getElementById("rememberSecrets"),
+			persistNote: document.getElementById("persistNote"),
+			clearStorageBtn: document.getElementById("clearStorageBtn"),
+			tabMac: document.getElementById("tabMac"),
+			tabIos: document.getElementById("tabIos"),
+			stepsMac: document.getElementById("stepsMac"),
+			stepsIos: document.getElementById("stepsIos"),
+			saveOfflineTop: document.getElementById("saveOfflineTop"),
+			saveOfflineBottom: document.getElementById("saveOfflineBottom")
+		};
+
+		function t(key, vars) {
+			var dict = I18N[state.pageLang] || I18N.zh;
+			var str = dict[key] || I18N.zh[key] || key;
+			if (vars) {
+				Object.keys(vars).forEach(function (k) {
+					str = str.replace("{" + k + "}", String(vars[k]));
+				});
+			}
+			return str;
+		}
+
+		function cssString(value) {
+			return '"' + String(value || "").trim().replace(/[\r\n]+/g, " ").replace(/["\\]/g, "\\$&") + '"';
+		}
+
+		function unescapeCssString(raw) {
+			var trimmed = String(raw || "").trim();
+			if (trimmed.length >= 2 && ((trimmed[0] === '"' && trimmed[trimmed.length - 1] === '"') || (trimmed[0] === "'" && trimmed[trimmed.length - 1] === "'"))) {
+				trimmed = trimmed.slice(1, -1);
+			}
+			return trimmed.replace(/\\(["'\\])/g, "$1").trim();
+		}
+
+		function buildConfigBlock(settings) {
+			return [
+				"/* ==== Folio 双语翻译配置：开始 ==== */",
+				"/*",
+				" * 在双引号里填写，保存后重新打开文章即可生效，换文章、重启都不会丢。",
+				" * 留空则用默认值：接口 https://api.openai.com/v1，模型 gpt-4o-mini，目标语言 简体中文（支持 简体中文 / 日本語 / English 或任意语言）。",
+				" * 界面语言：--calm-ui-lang 可填 zh（简体中文，默认）、en（English）或 auto（跟随系统语言）。",
+				" * 高亮同步：--calm-raindrop-token 填 Raindrop 的 Test token（Raindrop 设置 → Integrations → 新建应用），留空则不开启。",
+				" * 图解风格：--calm-diagram-style 可填 concise（结构，默认）、causal（因果拆解）、action（行动清单）、compare（对比权衡），也可直接写一句自定义要求。",
+				" * 也可以在文章右上角的翻译设置里填好后点“复制配置”，用复制的内容替换从“开始”到“结束”的整段。",
+				" * 注意：API Key 明文保存在这个文件里，不要分享填了 Key 的主题；更新主题后需要重新填写或粘贴。",
+				" */",
+				":root {",
+				"\t--calm-translate-endpoint: " + cssString(settings.endpoint) + ";",
+				"\t--calm-translate-key: " + cssString(settings.apiKey) + ";",
+				"\t--calm-translate-model: " + cssString(settings.model) + ";",
+				"\t--calm-translate-target: " + cssString(settings.target) + ";",
+				"\t--calm-raindrop-token: " + cssString(settings.raindropToken) + ";",
+				"\t--calm-diagram-style: " + cssString(settings.diagramStyle) + ";",
+				"\t--calm-ui-lang: " + cssString(settings.uiLang) + ";",
+				"}",
+				"/* ==== Folio 双语翻译配置：结束 ==== */"
+			].join("\n");
+		}
+
+		function showStatus(node, kind, text) {
+			if (!text) {
+				node.hidden = true;
+				node.textContent = "";
+				node.className = "statusBanner";
+				return;
+			}
+			node.className = "statusBanner is-" + kind;
+			node.textContent = text;
+			node.hidden = false;
+		}
+
+		function validateState() {
+			var endpoint = state.endpoint.trim();
+			if (endpoint && !/^https?:\/\//i.test(endpoint)) {
+				return t("errEndpoint");
+			}
+			var allVals = [state.endpoint, state.apiKey, state.model, state.target, state.raindropToken, state.diagramStyle, state.uiLang];
+			for (var i = 0; i < allVals.length; i++) {
+				if (/\[\[[\w-]+\]\]/.test(String(allVals[i] || ""))) {
+					return t("errTag");
+				}
+			}
+			if (!bundle || !bundle.files) {
+				return t("errBundle");
+			}
+			return "";
+		}
+
+		function inferProvider(endpoint) {
+			var norm = String(endpoint || "").trim().replace(/\/+$/, "").toLowerCase();
+			if (!norm) return "";
+			if (norm.indexOf("api.deepseek.com") !== -1) return "deepseek";
+			if (norm.indexOf("api.openai.com") !== -1) return "openai";
+			if (norm.indexOf("openrouter.ai") !== -1) return "openrouter";
+			if (norm.indexOf("localhost:11434") !== -1 || norm.indexOf("127.0.0.1:11434") !== -1) return "ollama";
+			return "custom";
+		}
+
+		function saveStorage() {
+			try {
+				localStorage.setItem(PREFS_KEY, JSON.stringify({
+					pageLang: state.pageLang,
+					provider: state.provider,
+					endpoint: state.endpoint,
+					model: state.model,
+					target: state.target,
+					diagramStyle: state.diagramStyle,
+					uiLang: state.uiLang,
+					rememberSecrets: state.rememberSecrets
+				}));
+				if (state.rememberSecrets) {
+					localStorage.setItem(SECRETS_KEY, JSON.stringify({
+						apiKey: state.apiKey,
+						raindropToken: state.raindropToken
+					}));
+				} else {
+					localStorage.removeItem(SECRETS_KEY);
+				}
+			} catch (e) {}
+		}
+
+		function loadStorage() {
+			try {
+				var prefs = JSON.parse(localStorage.getItem(PREFS_KEY) || "null");
+				if (prefs && typeof prefs === "object") {
+					if (prefs.pageLang === "zh" || prefs.pageLang === "en") state.pageLang = prefs.pageLang;
+					state.provider = prefs.provider || "";
+					state.endpoint = prefs.endpoint || "";
+					state.model = prefs.model || "";
+					state.target = prefs.target || "";
+					state.diagramStyle = prefs.diagramStyle || "";
+					state.uiLang = prefs.uiLang || "";
+					state.rememberSecrets = Boolean(prefs.rememberSecrets);
+				}
+				if (state.rememberSecrets) {
+					var secrets = JSON.parse(localStorage.getItem(SECRETS_KEY) || "null");
+					if (secrets && typeof secrets === "object") {
+						state.apiKey = secrets.apiKey || "";
+						state.raindropToken = secrets.raindropToken || "";
+					}
+				}
+			} catch (e) {}
+		}
+
+		function applyI18n() {
+			document.documentElement.lang = state.pageLang === "en" ? "en" : "zh-CN";
+			document.body.setAttribute("data-drop-hint", t("dropHint"));
+			document.querySelectorAll("[data-page-lang]").forEach(function (btn) {
+				btn.setAttribute("aria-pressed", String(btn.getAttribute("data-page-lang") === state.pageLang));
+			});
+			document.querySelectorAll("[data-t]").forEach(function (node) {
+				var key = node.getAttribute("data-t");
+				var val = t(key);
+				if (val.indexOf("<") !== -1) {
+					node.innerHTML = val;
+				} else {
+					node.textContent = val;
+				}
+			});
+			document.querySelectorAll("[data-t-placeholder]").forEach(function (node) {
+				node.setAttribute("placeholder", t(node.getAttribute("data-t-placeholder")));
+			});
+			el.previewCssBtn.textContent = el.cssPreview.hidden ? t("btnPreviewCss") : t("btnHideCss");
+			renderSummary();
+		}
+
+		function syncControlsFromState() {
+			el.uiLangGroup.querySelectorAll("button").forEach(function (btn) {
+				btn.setAttribute("aria-pressed", String(btn.getAttribute("data-ui-lang") === state.uiLang));
+			});
+			var effectiveTarget = state.target || (state.uiLang === "en" ? "English" : "简体中文");
+			el.targetGroup.querySelectorAll("button").forEach(function (btn) {
+				btn.setAttribute("aria-pressed", String(btn.getAttribute("data-target") === effectiveTarget));
+			});
+			el.targetInput.value = state.target;
+			el.diagramGroup.querySelectorAll("button").forEach(function (btn) {
+				btn.setAttribute("aria-pressed", String(btn.getAttribute("data-diagram") === state.diagramStyle));
+			});
+			var activeProv = state.provider || inferProvider(state.endpoint);
+			el.providerChips.querySelectorAll("button").forEach(function (btn) {
+				btn.setAttribute("aria-pressed", String(btn.getAttribute("data-provider") === activeProv));
+			});
+			el.endpointInput.value = state.endpoint;
+			el.apiKeyInput.value = state.apiKey;
+			el.modelInput.value = state.model;
+			el.raindropInput.value = state.raindropToken;
+			el.rememberSecrets.checked = state.rememberSecrets;
+			renderSummary();
+		}
+
+		function renderSummary() {
+			if (bundle && bundle.version) {
+				el.versionTag.textContent = "v" + bundle.version;
+				el.sumVersion.textContent = "Folio v" + bundle.version + (bundle.build ? " (Build " + bundle.build + ")" : "");
+			}
+
+			var uiText = state.uiLang === "en" ? t("uiEn") : state.uiLang === "auto" ? t("uiAuto") : t("uiZh");
+			el.sumUiVal.textContent = uiText;
+
+			var targetLabel = state.target.trim() || (state.uiLang === "en" ? "English" : "简体中文");
+			var provKey = state.provider || inferProvider(state.endpoint);
+			var hasAi = Boolean(state.apiKey.trim() || provKey === "ollama" || state.endpoint.trim());
+			if (hasAi) {
+				var provName = (PROVIDERS[provKey] && PROVIDERS[provKey].label) || "OpenAI";
+				var modelName = state.model.trim() || (PROVIDERS[provKey] && PROVIDERS[provKey].model) || "gpt-4o-mini";
+				el.sumAiVal.textContent = provName + " · " + modelName + " → " + targetLabel;
+				el.sumAiVal.classList.remove("is-muted");
+			} else {
+				el.sumAiVal.textContent = t("aiOff");
+				el.sumAiVal.classList.add("is-muted");
+			}
+
+			if (state.raindropToken.trim()) {
+				el.sumRaindropVal.textContent = t("raindropOn");
+				el.sumRaindropVal.classList.remove("is-muted");
+			} else {
+				el.sumRaindropVal.textContent = t("raindropOff");
+				el.sumRaindropVal.classList.add("is-muted");
+			}
+
+			el.persistNote.textContent = state.rememberSecrets ? t("persistNoteWithKey") : t("persistNote");
+
+			var err = validateState();
+			showStatus(el.validationStatus, err ? "err" : "", err);
+			el.downloadZipBtn.disabled = Boolean(err);
+
+			if (!el.cssPreview.hidden) {
+				el.cssPreview.textContent = buildConfigBlock(state);
+			}
+		}
+
+		// ---- Pure-JS CRC-32 & Standard ZIP Writer (STORE method, UNIX perms, UTF-8 flag) ----
+		var CRC_TABLE = (function () {
+			var table = new Uint32Array(256);
+			for (var i = 0; i < 256; i++) {
+				var c = i;
+				for (var j = 0; j < 8; j++) {
+					c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+				}
+				table[i] = c >>> 0;
+			}
+			return table;
+		})();
+
+		function crc32(bytes) {
+			var c = 0xffffffff;
+			for (var i = 0; i < bytes.length; i++) {
+				c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+			}
+			return (c ^ 0xffffffff) >>> 0;
+		}
+
+		function dosTimeDate(date) {
+			var d = date || new Date();
+			var year = Math.max(1980, d.getFullYear()) - 1980;
+			var time = ((d.getHours() & 0x1f) << 11) | ((d.getMinutes() & 0x3f) << 5) | ((d.getSeconds() >> 1) & 0x1f);
+			var day = ((year & 0x7f) << 9) | (((d.getMonth() + 1) & 0x0f) << 5) | (d.getDate() & 0x1f);
+			return { time: time, date: day };
+		}
+
+		function buildZip(entries) {
+			var encoder = new TextEncoder();
+			var now = dosTimeDate(new Date());
+			var localParts = [];
+			var centralParts = [];
+			var offset = 0;
+
+			entries.forEach(function (entry) {
+				var nameBytes = encoder.encode(entry.name);
+				var dataBytes = entry.dir ? new Uint8Array(0) : (entry.data instanceof Uint8Array ? entry.data : encoder.encode(entry.data));
+				var crc = crc32(dataBytes);
+				var len = dataBytes.length;
+
+				var local = new Uint8Array(30 + nameBytes.length);
+				var lv = new DataView(local.buffer);
+				lv.setUint32(0, 0x04034b50, true);
+				lv.setUint16(4, 20, true);
+				lv.setUint16(6, 0x0800, true);
+				lv.setUint16(8, 0, true);
+				lv.setUint16(10, now.time, true);
+				lv.setUint16(12, now.date, true);
+				lv.setUint32(14, crc, true);
+				lv.setUint32(18, len, true);
+				lv.setUint32(22, len, true);
+				lv.setUint16(26, nameBytes.length, true);
+				lv.setUint16(28, 0, true);
+				local.set(nameBytes, 30);
+
+				localParts.push(local, dataBytes);
+
+				var central = new Uint8Array(46 + nameBytes.length);
+				var cv = new DataView(central.buffer);
+				cv.setUint32(0, 0x02014b50, true);
+				cv.setUint16(4, (3 << 8) | 20, true);
+				cv.setUint16(6, 20, true);
+				cv.setUint16(8, 0x0800, true);
+				cv.setUint16(10, 0, true);
+				cv.setUint16(12, now.time, true);
+				cv.setUint16(14, now.date, true);
+				cv.setUint32(16, crc, true);
+				cv.setUint32(20, len, true);
+				cv.setUint32(24, len, true);
+				cv.setUint16(28, nameBytes.length, true);
+				cv.setUint16(30, 0, true);
+				cv.setUint16(32, 0, true);
+				cv.setUint16(34, 0, true);
+				cv.setUint16(36, 0, true);
+				var extAttr = entry.dir ? ((0o040755 << 16) | 0x10) : (0o100644 << 16);
+				cv.setUint32(38, extAttr >>> 0, true);
+				cv.setUint32(42, offset, true);
+				central.set(nameBytes, 46);
+				centralParts.push(central);
+
+				offset += local.length + dataBytes.length;
+			});
+
+			var centralSize = centralParts.reduce(function (sum, part) { return sum + part.length; }, 0);
+			var eocd = new Uint8Array(22);
+			var ev = new DataView(eocd.buffer);
+			ev.setUint32(0, 0x06054b50, true);
+			ev.setUint16(4, 0, true);
+			ev.setUint16(6, 0, true);
+			ev.setUint16(8, entries.length, true);
+			ev.setUint16(10, entries.length, true);
+			ev.setUint32(12, centralSize, true);
+			ev.setUint32(16, offset, true);
+			ev.setUint16(20, 0, true);
+
+			return new Blob(localParts.concat(centralParts, [eocd]), { type: "application/zip" });
+		}
+
+		// ---- Pure-JS ZIP Reader for importing old Folio/Calm stylesheet.css locally ----
+		async function readStylesheetFromZip(arrayBuffer) {
+			var bytes = new Uint8Array(arrayBuffer);
+			var view = new DataView(arrayBuffer);
+			var eocdPos = -1;
+			var minPos = Math.max(0, bytes.length - 65557);
+			for (var i = bytes.length - 22; i >= minPos; i--) {
+				if (view.getUint32(i, true) === 0x06054b50) {
+					eocdPos = i;
+					break;
+				}
+			}
+			if (eocdPos === -1) throw new Error("Not a valid ZIP archive");
+
+			var totalEntries = view.getUint16(eocdPos + 10, true);
+			var cdOffset = view.getUint32(eocdPos + 16, true);
+			var decoder = new TextDecoder("utf-8");
+			var pos = cdOffset;
+
+			for (var idx = 0; idx < totalEntries; idx++) {
+				if (view.getUint32(pos, true) !== 0x02014b50) break;
+				var method = view.getUint16(pos + 10, true);
+				var compSize = view.getUint32(pos + 20, true);
+				var nameLen = view.getUint16(pos + 28, true);
+				var extraLen = view.getUint16(pos + 30, true);
+				var commentLen = view.getUint16(pos + 32, true);
+				var localOffset = view.getUint32(pos + 42, true);
+				var name = decoder.decode(bytes.subarray(pos + 46, pos + 46 + nameLen));
+				pos += 46 + nameLen + extraLen + commentLen;
+
+				if (!/(^|\/)stylesheet\.css$/i.test(name) || name.indexOf("__MACOSX/") === 0) continue;
+
+				var localNameLen = view.getUint16(localOffset + 26, true);
+				var localExtraLen = view.getUint16(localOffset + 28, true);
+				var dataStart = localOffset + 30 + localNameLen + localExtraLen;
+				var slice = bytes.subarray(dataStart, dataStart + compSize);
+
+				if (method === 0) {
+					return decoder.decode(slice);
+				}
+				if (method === 8 && typeof DecompressionStream === "function") {
+					var stream = new Blob([slice]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+					return await new Response(stream).text();
+				}
+				throw new Error("Unsupported ZIP compression method " + method);
+			}
+			throw new Error("stylesheet.css not found in archive");
+		}
+
+		function parseConfigFromCss(cssText) {
+			var map = {
+				endpoint: "--calm-translate-endpoint",
+				apiKey: "--calm-translate-key",
+				model: "--calm-translate-model",
+				target: "--calm-translate-target",
+				raindropToken: "--calm-raindrop-token",
+				diagramStyle: "--calm-diagram-style",
+				uiLang: "--calm-ui-lang"
+			};
+			var found = {};
+			var count = 0;
+			Object.keys(map).forEach(function (key) {
+				var re = new RegExp(map[key] + "\\s*:\\s*([^;]+);");
+				var match = re.exec(cssText);
+				if (match) {
+					var val = unescapeCssString(match[1]);
+					found[key] = val;
+					if (val) count++;
+				}
+			});
+			return { values: found, count: count };
+		}
+
+		async function importFile(file) {
+			if (!file) return;
+			try {
+				var cssText = "";
+				if (/\.zip$/i.test(file.name) || file.type === "application/zip") {
+					cssText = await readStylesheetFromZip(await file.arrayBuffer());
+				} else {
+					cssText = await file.text();
+				}
+				var parsed = parseConfigFromCss(cssText);
+				if (!parsed.count) {
+					showStatus(el.importStatus, "warn", t("importEmpty", { name: file.name }));
+					return;
+				}
+				["endpoint", "apiKey", "model", "target", "raindropToken", "diagramStyle", "uiLang"].forEach(function (k) {
+					if (parsed.values[k] !== undefined) state[k] = parsed.values[k];
+				});
+				state.provider = inferProvider(state.endpoint);
+				saveStorage();
+				syncControlsFromState();
+				showStatus(el.importStatus, "ok", t("importOk", { name: file.name, n: parsed.count }));
+			} catch (err) {
+				showStatus(el.importStatus, "err", t("importErr", { name: file.name }));
+			}
+		}
+
+		function buildConfiguredStylesheet() {
+			var baseCss = bundle.files["stylesheet.css"];
+			var block = buildConfigBlock(state);
+			if (CONFIG_RE.test(baseCss)) {
+				return baseCss.replace(CONFIG_RE, function () { return block; });
+			}
+			return block + "\n\n" + baseCss;
+		}
+
+		function triggerDownload(blob, filename) {
+			var url = URL.createObjectURL(blob);
+			var a = document.createElement("a");
+			a.href = url;
+			a.download = filename;
+			document.body.appendChild(a);
+			a.click();
+			a.remove();
+			setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+		}
+
+		function downloadConfiguredZip() {
+			var err = validateState();
+			if (err) {
+				showStatus(el.validationStatus, "err", err);
+				return;
+			}
+			var configuredCss = buildConfiguredStylesheet();
+			var zipBlob = buildZip([
+				{ name: "Folio.nnwtheme/", dir: true },
+				{ name: "Folio.nnwtheme/Info.plist", data: bundle.files["Info.plist"] },
+				{ name: "Folio.nnwtheme/stylesheet.css", data: configuredCss },
+				{ name: "Folio.nnwtheme/template.html", data: bundle.files["template.html"] },
+				{ name: "Folio.nnwtheme/template7.3.html", data: bundle.files["template7.3.html"] }
+			]);
+			triggerDownload(zipBlob, "Folio.nnwtheme.zip");
+			el.downloadZipBtn.classList.add("is-done");
+			el.downloadBtnText.textContent = t("btnDownloaded");
+			setTimeout(function () {
+				el.downloadZipBtn.classList.remove("is-done");
+				el.downloadBtnText.textContent = t("btnDownloadZip");
+			}, 2600);
+		}
+
+		function saveOfflineHtml() {
+			var clone = document.documentElement.cloneNode(true);
+			clone.querySelectorAll("input").forEach(function (inp) {
+				if (inp.type === "checkbox") {
+					inp.removeAttribute("checked");
+				} else {
+					inp.removeAttribute("value");
+				}
+			});
+			var statusNodes = clone.querySelectorAll(".statusBanner, .modelList, #cssPreview, #privacyDrawer");
+			statusNodes.forEach(function (node) {
+				node.setAttribute("hidden", "");
+				if (node.classList.contains("statusBanner") || node.classList.contains("modelList") || node.id === "cssPreview") {
+					node.textContent = "";
+				}
+			});
+			var html = "<!doctype html>\n" + clone.outerHTML;
+			var ver = (bundle && bundle.version) ? "-v" + bundle.version : "";
+			triggerDownload(new Blob([html], { type: "text/html;charset=utf-8" }), "folio-configurator" + ver + ".html");
+		}
+
+		function modelsUrlFor(endpoint) {
+			var base = String(endpoint || "").trim() || "https://api.openai.com/v1";
+			base = base.replace(/\/+$/, "");
+			if (/\/chat\/completions$/i.test(base)) {
+				return base.replace(/\/chat\/completions$/i, "/models");
+			}
+			if (/\/v1$/i.test(base)) {
+				return base + "/models";
+			}
+			return base + "/v1/models";
+		}
+
+		async function fetchModels() {
+			var endpoint = state.endpoint.trim() || "https://api.openai.com/v1";
+			if (!/^https?:\/\//i.test(endpoint)) {
+				showStatus(el.modelStatus, "err", t("errEndpoint"));
+				return;
+			}
+			el.fetchModelsBtn.disabled = true;
+			el.modelList.hidden = true;
+			el.modelList.innerHTML = "";
+			showStatus(el.modelStatus, "info", t("fetchingModels"));
+			try {
+				var headers = {};
+				if (state.apiKey.trim()) {
+					headers["Authorization"] = "Bearer " + state.apiKey.trim();
+				}
+				var res = await fetch(modelsUrlFor(endpoint), { headers: headers, credentials: "omit", referrerPolicy: "no-referrer" });
+				if (!res.ok) throw new Error("HTTP " + res.status);
+				var data = await res.json();
+				var items = Array.isArray(data && data.data) ? data.data : Array.isArray(data && data.models) ? data.models : [];
+				var ids = items
+					.map(function (item) { return typeof item === "string" ? item : (item && (item.id || item.name)) || ""; })
+					.filter(Boolean)
+					.sort();
+				if (!ids.length) {
+					showStatus(el.modelStatus, "warn", t("modelsEmpty"));
+					return;
+				}
+				showStatus(el.modelStatus, "ok", t("modelsLoaded", { n: ids.length }));
+				ids.slice(0, 60).forEach(function (id) {
+					var btn = document.createElement("button");
+					btn.type = "button";
+					btn.className = "modelChip" + (state.model.trim() === id ? " is-selected" : "");
+					btn.textContent = id;
+					btn.addEventListener("click", function () {
+						state.model = id;
+						el.modelInput.value = id;
+						el.modelList.querySelectorAll(".modelChip").forEach(function (c) {
+							c.classList.toggle("is-selected", c === btn);
+						});
+						saveStorage();
+						renderSummary();
+					});
+					el.modelList.appendChild(btn);
+				});
+				el.modelList.hidden = false;
+			} catch (err) {
+				showStatus(el.modelStatus, "err", t("modelsErr", { msg: err && err.message ? err.message : "network error" }));
+			} finally {
+				el.fetchModelsBtn.disabled = false;
+			}
+		}
+
+		// ---- Events ----
+		document.querySelectorAll("[data-page-lang]").forEach(function (btn) {
+			btn.addEventListener("click", function () {
+				state.pageLang = btn.getAttribute("data-page-lang");
+				saveStorage();
+				applyI18n();
+			});
+		});
+
+		el.privacyToggle.addEventListener("click", function () {
+			var open = el.privacyDrawer.hidden;
+			el.privacyDrawer.hidden = !open;
+			el.privacyToggle.setAttribute("aria-expanded", String(open));
+		});
+
+		el.uiLangGroup.addEventListener("click", function (ev) {
+			var btn = ev.target.closest("button[data-ui-lang]");
+			if (!btn) return;
+			state.uiLang = btn.getAttribute("data-ui-lang");
+			saveStorage();
+			syncControlsFromState();
+		});
+
+		el.targetGroup.addEventListener("click", function (ev) {
+			var btn = ev.target.closest("button[data-target]");
+			if (!btn) return;
+			state.target = btn.getAttribute("data-target");
+			saveStorage();
+			syncControlsFromState();
+		});
+
+		el.targetInput.addEventListener("input", function () {
+			state.target = el.targetInput.value;
+			el.targetGroup.querySelectorAll("button").forEach(function (btn) {
+				btn.setAttribute("aria-pressed", String(btn.getAttribute("data-target") === state.target.trim()));
+			});
+			saveStorage();
+			renderSummary();
+		});
+
+		el.diagramGroup.addEventListener("click", function (ev) {
+			var btn = ev.target.closest("button[data-diagram]");
+			if (!btn) return;
+			state.diagramStyle = btn.getAttribute("data-diagram");
+			saveStorage();
+			syncControlsFromState();
+		});
+
+		el.providerChips.addEventListener("click", function (ev) {
+			var btn = ev.target.closest("button[data-provider]");
+			if (!btn) return;
+			var key = btn.getAttribute("data-provider");
+			var preset = PROVIDERS[key];
+			state.provider = key;
+			if (key !== "custom" && preset) {
+				state.endpoint = preset.endpoint;
+				state.model = preset.model;
+			}
+			saveStorage();
+			syncControlsFromState();
+			if (key === "custom") {
+				el.endpointInput.focus();
+			} else if (key !== "ollama" && !state.apiKey) {
+				el.apiKeyInput.focus();
+			}
+		});
+
+		el.endpointInput.addEventListener("input", function () {
+			state.endpoint = el.endpointInput.value;
+			state.provider = inferProvider(state.endpoint);
+			el.providerChips.querySelectorAll("button").forEach(function (btn) {
+				btn.setAttribute("aria-pressed", String(btn.getAttribute("data-provider") === state.provider));
+			});
+			saveStorage();
+			renderSummary();
+		});
+
+		el.modelInput.addEventListener("input", function () {
+			state.model = el.modelInput.value;
+			saveStorage();
+			renderSummary();
+		});
+
+		el.apiKeyInput.addEventListener("input", function () {
+			state.apiKey = el.apiKeyInput.value;
+			saveStorage();
+			renderSummary();
+		});
+
+		el.raindropInput.addEventListener("input", function () {
+			state.raindropToken = el.raindropInput.value;
+			saveStorage();
+			renderSummary();
+		});
+
+		function wirePasswordToggle(btn, input) {
+			btn.addEventListener("click", function () {
+				var reveal = input.type === "password";
+				input.type = reveal ? "text" : "password";
+				btn.setAttribute("aria-pressed", String(reveal));
+			});
+		}
+		wirePasswordToggle(el.toggleApiKey, el.apiKeyInput);
+		wirePasswordToggle(el.toggleRaindrop, el.raindropInput);
+
+		el.fetchModelsBtn.addEventListener("click", fetchModels);
+		el.downloadZipBtn.addEventListener("click", downloadConfiguredZip);
+
+		el.copyCssBtn.addEventListener("click", async function () {
+			var block = buildConfigBlock(state);
+			try {
+				await navigator.clipboard.writeText(block);
+			} catch (e) {
+				var ta = document.createElement("textarea");
+				ta.value = block;
+				ta.style.position = "fixed";
+				ta.style.opacity = "0";
+				document.body.appendChild(ta);
+				ta.select();
+				document.execCommand("copy");
+				ta.remove();
+			}
+			el.copyCssText.textContent = t("btnCopied");
+			setTimeout(function () {
+				el.copyCssText.textContent = t("btnCopyCss");
+			}, 2200);
+		});
+
+		el.previewCssBtn.addEventListener("click", function () {
+			var show = el.cssPreview.hidden;
+			el.cssPreview.hidden = !show;
+			el.previewCssBtn.setAttribute("aria-expanded", String(show));
+			el.previewCssBtn.textContent = show ? t("btnHideCss") : t("btnPreviewCss");
+			if (show) el.cssPreview.textContent = buildConfigBlock(state);
+		});
+
+		el.rememberSecrets.addEventListener("change", function () {
+			state.rememberSecrets = el.rememberSecrets.checked;
+			saveStorage();
+			renderSummary();
+		});
+
+		el.clearStorageBtn.addEventListener("click", function () {
+			try {
+				localStorage.removeItem(PREFS_KEY);
+				localStorage.removeItem(SECRETS_KEY);
+			} catch (e) {}
+			state.provider = "";
+			state.endpoint = "";
+			state.apiKey = "";
+			state.model = "";
+			state.target = "";
+			state.raindropToken = "";
+			state.diagramStyle = "";
+			state.uiLang = "";
+			state.rememberSecrets = false;
+			el.modelList.hidden = true;
+			el.modelList.innerHTML = "";
+			showStatus(el.modelStatus, "", "");
+			syncControlsFromState();
+			showStatus(el.importStatus, "info", t("clearedOk"));
+		});
+
+		// Import via file picker or drag-and-drop anywhere on the page
+		el.importBtn.addEventListener("click", function () { el.importFile.click(); });
+		el.importFile.addEventListener("change", function () {
+			if (el.importFile.files && el.importFile.files[0]) {
+				importFile(el.importFile.files[0]);
+				el.importFile.value = "";
+			}
+		});
+
+		var dragDepth = 0;
+		window.addEventListener("dragenter", function (ev) {
+			if (ev.dataTransfer && Array.from(ev.dataTransfer.types || []).indexOf("Files") !== -1) {
+				ev.preventDefault();
+				dragDepth++;
+				document.body.classList.add("is-dragover");
+			}
+		});
+		window.addEventListener("dragover", function (ev) {
+			if (ev.dataTransfer && Array.from(ev.dataTransfer.types || []).indexOf("Files") !== -1) {
+				ev.preventDefault();
+			}
+		});
+		window.addEventListener("dragleave", function () {
+			dragDepth = Math.max(0, dragDepth - 1);
+			if (dragDepth === 0) document.body.classList.remove("is-dragover");
+		});
+		window.addEventListener("drop", function (ev) {
+			dragDepth = 0;
+			document.body.classList.remove("is-dragover");
+			if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]) {
+				ev.preventDefault();
+				importFile(ev.dataTransfer.files[0]);
+			}
+		});
+
+		// Install tabs (auto-detect iPhone/iPad vs Mac)
+		function selectInstallTab(platform) {
+			var isIos = platform === "ios";
+			el.tabMac.setAttribute("aria-selected", String(!isIos));
+			el.tabIos.setAttribute("aria-selected", String(isIos));
+			el.stepsMac.hidden = isIos;
+			el.stepsIos.hidden = !isIos;
+		}
+		el.tabMac.addEventListener("click", function () { selectInstallTab("mac"); });
+		el.tabIos.addEventListener("click", function () { selectInstallTab("ios"); });
+		var isIosDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+		selectInstallTab(isIosDevice ? "ios" : "mac");
+
+		el.saveOfflineTop.addEventListener("click", saveOfflineHtml);
+		el.saveOfflineBottom.addEventListener("click", saveOfflineHtml);
+
+		// Boot
+		loadStorage();
+		applyI18n();
+		syncControlsFromState();
+	})();
+	</script>
+</body>
+</html>

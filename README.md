@@ -11,6 +11,7 @@
 
 Folio is a free, open-source NetNewsWire theme for long-form reading and study on Mac, iPad, and iPhone. Built on the adaptive reading map of Calm and redesigned in warm parchment paper and ink-blue serif typography, it pairs distraction-free reading with streaming bilingual translation (`中文` / `日本語` / `English`), full Chinese & English UI switching, AI takeaways with paragraph citations, Raindrop.io highlights and margin notes, and an interactive Knowledge Diagram Studio.
 
+[Configure & Download](https://zengkaimin.github.io/folio-nnwtheme/) ·
 [Latest release](https://github.com/zengkaimin/folio-nnwtheme/releases/latest) ·
 [Report a theme issue](https://github.com/zengkaimin/folio-nnwtheme/issues/new?template=theme_issue.yml) ·
 [Contribute](CONTRIBUTING.md)
@@ -81,9 +82,21 @@ The repository also keeps the current package at [Folio.nnwtheme.zip](Folio.nnwt
 
 宽窗口里右上角有一个统一的线框图标小胶囊：**双语对照**（`文/A` 图标）负责开始、停止、显示和隐藏译文，**仅看译文**（专注框图标）与 **AI 速览**（星芒要点图标）按需出现，荧光笔图标按需载入高亮，滑杆图标打开 **翻译设置**，滚动时一直可用。窄窗口和手机上标题直接顶格显示：操作图标无外框排在元信息行旁（元信息较长时自动换行至左对齐独立操作行），极低频的 **翻译与高亮设置** 放在文章底部（点开后以居中弹层显示；未配置时直接点翻译图标也会弹出设置）。
 
-### 长期保存设置：填写 `stylesheet.css` 开头的配置段
+### 长期保存设置（推荐：可视化配置器，无需手动改文件）
 
-NetNewsWire 的文章页不长期保留网页存储（每篇文章以自己的网址打开，换网站或重启后清空），所以在 **翻译设置** 里填的内容只在本次浏览有效。要一次配置、一直可用，把设置写进主题文件 `Folio.nnwtheme/stylesheet.css` 开头的配置段：
+NetNewsWire 的文章页不长期保留网页存储（每篇文章以自己的网址打开，换网站或重启后清空），所以在文章内 **翻译设置** 里填的内容只在本次浏览有效。要一次配置、换文章和重启都不丢，有两种方式：
+
+#### 方式 A · 可视化在线配置器（推荐，支持 Mac / iPhone / iPad，100% 本地打包）
+
+打开 **[Folio 主题配置器](https://zengkaimin.github.io/folio-nnwtheme/)**：
+
+1. 点选服务商预设（DeepSeek / OpenAI / OpenRouter / Ollama）并填入 API Key，按需填 Raindrop Token、选择界面语言和翻译目标语言；
+2. 点击 **下载 Folio.nnwtheme.zip**，浏览器在本地内存直接生成配置好的安装包（Mac 双击导入，iPhone / iPad 保存到「文件」后在 NetNewsWire 设置 → 主题 → `+` 直接导入，**无需 Mac 中转**）；
+3. **隐私保障**：纯静态零后端、零追踪，最新主题文件已内嵌在网页内——你可以先**断网**再填 Key 生成，或保存单文件离线 `.html` 到本机使用；API Key 与 Raindrop Token 默认绝不写入浏览器缓存。以后版本升级时，把旧版 `Folio.nnwtheme.zip` 或 `stylesheet.css` 拖进页面即可一秒继承配置。
+
+#### 方式 B · 手动编辑 `stylesheet.css` 开头的配置段
+
+也可以直接修改主题包里的 `Folio.nnwtheme/stylesheet.css` 顶层配置段：
 
 ```css
 /* ==== Folio 双语翻译配置：开始 ==== */

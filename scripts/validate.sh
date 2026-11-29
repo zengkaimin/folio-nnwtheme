@@ -5,6 +5,8 @@ plutil -lint Folio.nnwtheme/Info.plist
 node --check <(sed -n '/<script>/,/<\/script>/p' Folio.nnwtheme/template.html | sed '1d;$d')
 node --check <(sed -n '/<script>/,/<\/script>/p' Folio.nnwtheme/template7.3.html | sed '1d;$d')
 node --check <(sed -n '/<script>/,/<\/script>/p' preview/index.html | sed '1d;$d')
+node --check <(sed -n '/<script>/,/<\/script>/p' site/configurator.html | sed '1d;$d')
+node scripts/build-configurator.mjs >/dev/null
 node scripts/check-scripts.mjs
 node scripts/check-template-7-3.mjs
 node scripts/check-compact-rail.mjs

@@ -2,6 +2,7 @@
 *.nnwtheme.zip
 !Folio.nnwtheme.zip
 .superpowers/
+dist-site/
 node_modules/
 session-handoff.md
 test-results/
