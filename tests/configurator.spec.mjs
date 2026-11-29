@@ -3,6 +3,50 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { crc32, inflateRawSync } from "node:zlib";
+
+function extractZipFiles(zipBuffer) {
+	const view = new DataView(zipBuffer.buffer, zipBuffer.byteOffset, zipBuffer.byteLength);
+	let eocdPos = -1;
+	for (let i = zipBuffer.length - 22; i >= Math.max(0, zipBuffer.length - 65557); i--) {
+		if (view.getUint32(i, true) === 0x06054b50) {
+			eocdPos = i;
+			break;
+		}
+	}
+	if (eocdPos === -1) throw new Error("Missing ZIP EOCD signature");
+	const totalEntries = view.getUint16(eocdPos + 10, true);
+	const cdOffset = view.getUint32(eocdPos + 16, true);
+	const files = new Map();
+	let pos = cdOffset;
+
+	for (let idx = 0; idx < totalEntries; idx++) {
+		expect(view.getUint32(pos, true)).toBe(0x02014b50);
+		const method = view.getUint16(pos + 10, true);
+		const expectedCrc = view.getUint32(pos + 16, true);
+		const compSize = view.getUint32(pos + 20, true);
+		const uncompSize = view.getUint32(pos + 24, true);
+		const nameLen = view.getUint16(pos + 28, true);
+		const extraLen = view.getUint16(pos + 30, true);
+		const commentLen = view.getUint16(pos + 32, true);
+		const localOffset = view.getUint32(pos + 42, true);
+		const name = zipBuffer.subarray(pos + 46, pos + 46 + nameLen).toString("utf8");
+		pos += 46 + nameLen + extraLen + commentLen;
+
+		expect(view.getUint32(localOffset, true)).toBe(0x04034b50);
+		const localNameLen = view.getUint16(localOffset + 26, true);
+		const localExtraLen = view.getUint16(localOffset + 28, true);
+		const dataStart = localOffset + 30 + localNameLen + localExtraLen;
+		const slice = zipBuffer.subarray(dataStart, dataStart + compSize);
+		const raw = method === 0 ? slice : inflateRawSync(slice);
+		expect(raw.length).toBe(uncompSize);
+		expect(crc32(raw) >>> 0).toBe(expectedCrc);
+		if (!name.endsWith("/")) {
+			files.set(name, raw.toString("utf8"));
+		}
+	}
+	return files;
+}
 
 const root = process.cwd();
 const builtHtmlPath = resolve(root, "dist-site/index.html");
@@ -76,17 +120,21 @@ test("@webkit generates a valid Folio.nnwtheme.zip locally with zero network req
 		const zipPath = join(tempDir, "Folio.nnwtheme.zip");
 		await download.saveAs(zipPath);
 
-		// Verify archive integrity with real unzip and check all 4 files
-		execFileSync("unzip", ["-t", zipPath], { stdio: "pipe" });
-		const extractDir = join(tempDir, "out");
-		execFileSync("unzip", ["-q", zipPath, "-d", extractDir], { stdio: "pipe" });
+		// Verify archive structure, CRC-32 checksums, and all 4 files with zero external binary deps
+		const zipFiles = extractZipFiles(readFileSync(zipPath));
+		expect([...zipFiles.keys()].sort()).toEqual([
+			"Folio.nnwtheme/Info.plist",
+			"Folio.nnwtheme/stylesheet.css",
+			"Folio.nnwtheme/template.html",
+			"Folio.nnwtheme/template7.3.html",
+		]);
 
 		for (const identicalFile of ["Info.plist", "template.html", "template7.3.html"]) {
-			expect(readFileSync(join(extractDir, "Folio.nnwtheme", identicalFile), "utf8")).toBe(
+			expect(zipFiles.get(`Folio.nnwtheme/${identicalFile}`)).toBe(
 				readFileSync(resolve(root, "Folio.nnwtheme", identicalFile), "utf8"),
 			);
 		}
-		const generatedCss = readFileSync(join(extractDir, "Folio.nnwtheme/stylesheet.css"), "utf8");
+		const generatedCss = zipFiles.get("Folio.nnwtheme/stylesheet.css");
 		expect(generatedCss).toContain('\t--calm-translate-endpoint: "https://api.deepseek.com";');
 		expect(generatedCss).toContain('\t--calm-translate-key: "sk-secret-\\"test\\"";');
 		expect(generatedCss).toContain('\t--calm-translate-model: "deepseek-chat";');
