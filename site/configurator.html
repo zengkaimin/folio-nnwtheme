@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -890,22 +890,22 @@
 		}
 	</style>
 </head>
-<body data-drop-hint="松开即可读取旧配置（仅在本地解析）">
+<body data-drop-hint="Drop to import existing settings (parsed locally)">
 	<div class="shell">
 		<header class="topbar">
 			<div class="brandBlock">
 				<h1 class="brandTitle">Folio</h1>
 				<span class="versionTag" id="versionTag">v1.0.0</span>
-				<span class="brandSub" data-t="brandSub">NetNewsWire 主题配置器</span>
+				<span class="brandSub" data-t="brandSub">NetNewsWire Theme Configurator</span>
 			</div>
 			<div class="topActions">
 				<button type="button" class="privacyPill" id="privacyToggle" aria-expanded="false" aria-controls="privacyDrawer">
 					<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>
-					<span data-t="privacyPill">100% 本地打包 · 断网可用</span>
+					<span data-t="privacyPill">100% Local · Works Offline</span>
 				</button>
 				<div class="langSwitch" role="group" aria-label="Language">
-					<button type="button" data-page-lang="zh" aria-pressed="true">中文</button>
-					<button type="button" data-page-lang="en" aria-pressed="false">EN</button>
+					<button type="button" data-page-lang="en" aria-pressed="true">EN</button>
+					<button type="button" data-page-lang="zh" aria-pressed="false">中文</button>
 				</div>
 				<a class="iconLink" href="https://github.com/zengkaimin/folio-nnwtheme" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.23 1.84 1.23 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
@@ -916,30 +916,30 @@
 		<section class="privacyDrawer" id="privacyDrawer" hidden>
 			<div class="privacyGrid">
 				<div class="privacyItem">
-					<h3 data-t="priv1Title">零上传 · 零统计</h3>
-					<p data-t="priv1Body">没有后端服务器，没有第三方脚本或分析。打包全过程在你的浏览器内存里完成，打开开发者工具 Network 可确认 0 请求（仅你主动点“拉取模型”时才访问你自己填写的接口）。</p>
+					<h3 data-t="priv1Title">Zero Uploads · Zero Tracking</h3>
+					<p data-t="priv1Body">No backend, no third-party scripts, no analytics. Packaging runs entirely in browser memory—verify 0 requests in DevTools Network (only clicking Fetch Models contacts your own endpoint).</p>
 				</div>
 				<div class="privacyItem">
-					<h3 data-t="priv2Title">主题已内嵌 · 断网可打包</h3>
-					<p data-t="priv2Body">最新 Folio 主题源文件已直接内嵌在本页。你可以在填 API Key 前先断开 Wi-Fi，或直接保存单文件离线 HTML 到本机双击打开使用。</p>
+					<h3 data-t="priv2Title">Embedded Bundle · Offline Ready</h3>
+					<p data-t="priv2Body">The latest Folio theme files are embedded right inside this page. Disconnect Wi-Fi before pasting keys, or save a standalone offline HTML copy to your Mac.</p>
 				</div>
 				<div class="privacyItem">
-					<h3 data-t="priv3Title">密钥默认不落盘</h3>
-					<p data-t="priv3Body">浏览器默认只记住非敏感偏好（界面语言、模型名等），API Key 与 Raindrop Token 默认绝不写入本地缓存。版本升级时，把旧包拖进页面即可一秒继承配置。</p>
+					<h3 data-t="priv3Title">Keys Never Saved by Default</h3>
+					<p data-t="priv3Body">Only non-sensitive preferences are remembered by default. Your API Key and Raindrop Token stay in memory only. On future updates, just drop your old zip or stylesheet.css here.</p>
 				</div>
 			</div>
 			<div class="privacyDrawerFoot">
-				<span data-t="privFoot">代码完全开源，接受逐行审计。</span>
+				<span data-t="privFoot">Open source and fully auditable line by line.</span>
 				<button type="button" class="btn btnGhost" id="saveOfflineTop">
 					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-3.2-3.2M10 12l3.2-3.2M4 15.5h12"/></svg>
-					<span data-t="btnSaveOffline">保存单文件离线版 (.html)</span>
+					<span data-t="btnSaveOffline">Save Offline Single-File (.html)</span>
 				</button>
 			</div>
 		</section>
 
 		<section class="hero">
-			<h2 data-t="heroTitle">不用改代码，10 秒配好你的 Folio 主题包</h2>
-			<p data-t="heroDesc">选好语言与可选的 AI / Raindrop 参数，浏览器本地直接生成可直接导入 Mac、iPhone 与 iPad 的 <code>Folio.nnwtheme.zip</code>。</p>
+			<h2 data-t="heroTitle">Configure your Folio bundle in 10 seconds—no code editor needed</h2>
+			<p data-t="heroDesc">Pick your language and optional AI / Raindrop settings to build a ready-to-install <code>Folio.nnwtheme.zip</code> for Mac, iPhone, and iPad directly in your browser.</p>
 		</section>
 
 		<div class="grid">
@@ -947,11 +947,11 @@
 				<div class="importStrip" id="importStrip">
 					<div class="importStripLeft">
 						<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V4m0 0-3 3m3-3 3 3M4 13.5v1.25A1.25 1.25 0 0 0 5.25 16h9.5A1.25 1.25 0 0 0 16 14.75V13.5"/></svg>
-						<span data-t="importHint">版本升级？拖入旧版 <strong>Folio.nnwtheme.zip</strong> 或 <strong>stylesheet.css</strong>，一秒继承原有配置</span>
+						<span data-t="importHint">Upgrading? Drop your previous <strong>Folio.nnwtheme.zip</strong> or <strong>stylesheet.css</strong> to carry over settings</span>
 					</div>
 					<div class="importActions">
 						<input type="file" id="importFile" class="srOnly" accept=".zip,.css,text/css,application/zip">
-						<button type="button" class="btn btnGhost" id="importBtn" data-t="btnImport">导入旧配置</button>
+						<button type="button" class="btn btnGhost" id="importBtn" data-t="btnImport">Import Old Config</button>
 					</div>
 				</div>
 				<div class="statusBanner" id="importStatus" role="status" aria-live="polite" hidden></div>
@@ -959,39 +959,39 @@
 				<!-- Step 1: Reading & Language -->
 				<section class="card" aria-labelledby="card1Title">
 					<div class="cardHead">
-						<h3 class="cardTitle" id="card1Title" data-t="card1Title">阅读与语言偏好</h3>
-						<span class="stepBadge" data-t="badgeBasic">基础 · 无需密钥</span>
+						<h3 class="cardTitle" id="card1Title" data-t="card1Title">Reading &amp; Language</h3>
+						<span class="stepBadge" data-t="badgeBasic">Core · No Key Needed</span>
 					</div>
-					<p class="cardDesc" data-t="card1Desc">如果只需要 Folio 的 Kami 暖纸排版与阅读导航，这一步选完就能直接下载。</p>
+					<p class="cardDesc" data-t="card1Desc">Want only Folio's Kami parchment surface and reading map? Pick your UI language and download right away.</p>
 
 					<div class="field">
-						<span class="fieldLabel" data-t="labelUiLang">界面语言</span>
-						<div class="segmented" id="uiLangGroup" role="group" aria-label="界面语言">
-							<button type="button" data-ui-lang="" aria-pressed="true" data-t="optUiZh">简体中文（默认）</button>
+						<span class="fieldLabel" data-t="labelUiLang">Interface Language</span>
+						<div class="segmented" id="uiLangGroup" role="group" aria-label="Interface Language">
+							<button type="button" data-ui-lang="auto" aria-pressed="true" data-t="optUiAuto">Follow System</button>
 							<button type="button" data-ui-lang="en" aria-pressed="false">English</button>
-							<button type="button" data-ui-lang="auto" aria-pressed="false" data-t="optUiAuto">跟随系统</button>
+							<button type="button" data-ui-lang="" aria-pressed="false" data-t="optUiZh">简体中文</button>
 						</div>
 					</div>
 
 					<div class="field">
 						<div class="labelRow">
-							<label for="targetInput" data-t="labelTarget">默认翻译目标语言</label>
+							<label for="targetInput" data-t="labelTarget">Default Translation Target</label>
 						</div>
-						<div class="segmented" id="targetGroup" role="group" aria-label="翻译目标语言">
-							<button type="button" data-target="简体中文" aria-pressed="true">简体中文</button>
-							<button type="button" data-target="日本語" aria-pressed="false">日本語</button>
+						<div class="segmented" id="targetGroup" role="group" aria-label="Translation Target">
 							<button type="button" data-target="English" aria-pressed="false">English</button>
+							<button type="button" data-target="简体中文" aria-pressed="false">简体中文</button>
+							<button type="button" data-target="日本語" aria-pressed="false">日本語</button>
 						</div>
-						<input type="text" id="targetInput" autocomplete="off" spellcheck="false" placeholder="简体中文" data-t-placeholder="phTarget">
+						<input type="text" id="targetInput" autocomplete="off" spellcheck="false" placeholder="Auto (follows UI language, or type any language)" data-t-placeholder="phTarget">
 					</div>
 
 					<div class="field">
-						<span class="fieldLabel" data-t="labelDiagram">知识图解默认视角</span>
-						<div class="segmented" id="diagramGroup" role="group" aria-label="知识图解视角">
-							<button type="button" data-diagram="" aria-pressed="true" data-t="diagConcise">结构梳理</button>
-							<button type="button" data-diagram="causal" aria-pressed="false" data-t="diagCausal">因果拆解</button>
-							<button type="button" data-diagram="action" aria-pressed="false" data-t="diagAction">行动清单</button>
-							<button type="button" data-diagram="compare" aria-pressed="false" data-t="diagCompare">对比权衡</button>
+						<span class="fieldLabel" data-t="labelDiagram">Default Knowledge Diagram Lens</span>
+						<div class="segmented" id="diagramGroup" role="group" aria-label="Diagram Lens">
+							<button type="button" data-diagram="" aria-pressed="true" data-t="diagConcise">Structure</button>
+							<button type="button" data-diagram="causal" aria-pressed="false" data-t="diagCausal">Causal</button>
+							<button type="button" data-diagram="action" aria-pressed="false" data-t="diagAction">Action</button>
+							<button type="button" data-diagram="compare" aria-pressed="false" data-t="diagCompare">Compare</button>
 						</div>
 					</div>
 				</section>
@@ -999,19 +999,19 @@
 				<!-- Step 2: AI Translation & Summary -->
 				<section class="card" aria-labelledby="card2Title">
 					<div class="cardHead">
-						<h3 class="cardTitle" id="card2Title" data-t="card2Title">AI 双语翻译与速览</h3>
-						<span class="stepBadge" data-t="badgeOptional">可选</span>
+						<h3 class="cardTitle" id="card2Title" data-t="card2Title">AI Bilingual Translation &amp; Summary</h3>
+						<span class="stepBadge" data-t="badgeOptional">Optional</span>
 					</div>
-					<p class="cardDesc" data-t="card2Desc">点选常用服务商自动填好接口和模型，贴入 API Key 即可；留空则保持纯阅读模式。</p>
+					<p class="cardDesc" data-t="card2Desc">Pick a provider preset to auto-fill endpoint and model, then paste your API Key. Leave blank for pure reading.</p>
 
 					<div class="field">
-						<span class="fieldLabel" data-t="labelProvider">常用服务商预设</span>
-						<div class="chips" id="providerChips" role="group" aria-label="服务商预设">
+						<span class="fieldLabel" data-t="labelProvider">Provider Presets</span>
+						<div class="chips" id="providerChips" role="group" aria-label="Provider Presets">
 							<button type="button" class="chip" data-provider="deepseek" aria-pressed="false">DeepSeek</button>
 							<button type="button" class="chip" data-provider="openai" aria-pressed="false">OpenAI</button>
 							<button type="button" class="chip" data-provider="openrouter" aria-pressed="false">OpenRouter</button>
-							<button type="button" class="chip" data-provider="ollama" aria-pressed="false" data-t="provOllama">Ollama（本机）</button>
-							<button type="button" class="chip" data-provider="custom" aria-pressed="false" data-t="provCustom">自定义</button>
+							<button type="button" class="chip" data-provider="ollama" aria-pressed="false" data-t="provOllama">Ollama (Local)</button>
+							<button type="button" class="chip" data-provider="custom" aria-pressed="false" data-t="provCustom">Custom</button>
 						</div>
 					</div>
 
@@ -1021,23 +1021,23 @@
 						</div>
 						<div class="inputGroup">
 							<input type="password" id="apiKeyInput" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-...">
-							<button type="button" class="btn btnIcon" id="toggleApiKey" aria-label="显示或隐藏 API Key" title="显示/隐藏">
+							<button type="button" class="btn btnIcon" id="toggleApiKey" aria-label="Show or hide API Key" title="Show / Hide">
 								<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5Z"/><circle cx="10" cy="10" r="2.2"/></svg>
 							</button>
 						</div>
-						<p class="fieldHint" data-t="hintKey">仅在本地注入你下载的主题包，不会上传，也默认不存入浏览器缓存。</p>
+						<p class="fieldHint" data-t="hintKey">Injected locally into your downloaded zip only. Never uploaded and not saved by default.</p>
 					</div>
 
 					<div class="fieldRow">
 						<div class="field">
-							<label for="endpointInput" data-t="labelEndpoint">接口地址（Endpoint）</label>
+							<label for="endpointInput" data-t="labelEndpoint">API Endpoint</label>
 							<input type="url" id="endpointInput" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://api.openai.com/v1">
 						</div>
 						<div class="field">
-							<label for="modelInput" data-t="labelModel">模型名称（Model）</label>
+							<label for="modelInput" data-t="labelModel">Model</label>
 							<div class="inputGroup">
 								<input type="text" id="modelInput" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="gpt-4o-mini">
-								<button type="button" class="btn" id="fetchModelsBtn" data-t="btnFetchModels">拉取模型</button>
+								<button type="button" class="btn" id="fetchModelsBtn" data-t="btnFetchModels">Fetch Models</button>
 							</div>
 						</div>
 					</div>
@@ -1048,25 +1048,25 @@
 				<!-- Step 3: Raindrop Highlights -->
 				<section class="card" aria-labelledby="card3Title">
 					<div class="cardHead">
-						<h3 class="cardTitle" id="card3Title" data-t="card3Title">Raindrop.io 高亮与批注</h3>
-						<span class="stepBadge" data-t="badgeOptional">可选</span>
+						<h3 class="cardTitle" id="card3Title" data-t="card3Title">Raindrop.io Highlights &amp; Notes</h3>
+						<span class="stepBadge" data-t="badgeOptional">Optional</span>
 					</div>
-					<p class="cardDesc" data-t="card3Desc">填入 Raindrop Test Token 后，划选文章即可四色高亮、写页边批注并同步到 Raindrop。</p>
+					<p class="cardDesc" data-t="card3Desc">Add your Raindrop Test Token to unlock four-color highlights, margin notes, and Knowledge Diagram Studio.</p>
 
 					<div class="field">
 						<label for="raindropInput" data-t="labelRaindrop">Raindrop Test Token</label>
 						<div class="inputGroup">
-							<input type="password" id="raindropInput" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="留空则不开启高亮功能" data-t-placeholder="phRaindrop">
-							<button type="button" class="btn btnIcon" id="toggleRaindrop" aria-label="显示或隐藏 Token" title="显示/隐藏">
+							<input type="password" id="raindropInput" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Leave blank to disable highlights" data-t-placeholder="phRaindrop">
+							<button type="button" class="btn btnIcon" id="toggleRaindrop" aria-label="Show or hide Token" title="Show / Hide">
 								<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5Z"/><circle cx="10" cy="10" r="2.2"/></svg>
 							</button>
 						</div>
 						<details class="helpDetails">
-							<summary data-t="raindropHelpSummary">如何获取 Test Token？（30 秒）</summary>
+							<summary data-t="raindropHelpSummary">How to get a Test Token (30 sec)</summary>
 							<ol>
-								<li data-t="raindropStep1">打开 <a href="https://app.raindrop.io/settings/integrations" target="_blank" rel="noopener noreferrer">Raindrop 设置 → Integrations</a></li>
-								<li data-t="raindropStep2">点击 <strong>Create new app</strong>，名字任填（如 <code>Folio</code>）并保存</li>
-								<li data-t="raindropStep3">点进刚创建的应用，点击 <strong>Create test token</strong> 并复制粘贴到这里</li>
+								<li data-t="raindropStep1">Open <a href="https://app.raindrop.io/settings/integrations" target="_blank" rel="noopener noreferrer">Raindrop Settings → Integrations</a></li>
+								<li data-t="raindropStep2">Click <strong>Create new app</strong>, give it any name (e.g. <code>Folio</code>), and save</li>
+								<li data-t="raindropStep3">Open the app, click <strong>Create test token</strong>, and paste it above</li>
 							</ol>
 						</details>
 					</div>
@@ -1076,29 +1076,29 @@
 			<aside class="stickySide">
 				<section class="card" aria-labelledby="summaryTitle">
 					<div class="cardHead">
-						<h3 class="cardTitle" id="summaryTitle" data-t="summaryTitle">生成专属主题包</h3>
+						<h3 class="cardTitle" id="summaryTitle" data-t="summaryTitle">Your Custom Bundle</h3>
 					</div>
 
 					<ul class="summaryList" id="summaryList">
-						<li><span class="summaryKey" data-t="sumTheme">主题版本</span><span class="summaryVal" id="sumVersion">Folio v1.0.0</span></li>
-						<li><span class="summaryKey" data-t="sumUi">界面语言</span><span class="summaryVal" id="sumUiVal">简体中文</span></li>
-						<li><span class="summaryKey" data-t="sumAi">AI 翻译</span><span class="summaryVal is-muted" id="sumAiVal">未填写 Key（纯阅读版）</span></li>
-						<li><span class="summaryKey" data-t="sumRaindrop">高亮同步</span><span class="summaryVal is-muted" id="sumRaindropVal">未开启</span></li>
+						<li><span class="summaryKey" data-t="sumTheme">Theme Version</span><span class="summaryVal" id="sumVersion">Folio v1.0.0</span></li>
+						<li><span class="summaryKey" data-t="sumUi">UI Language</span><span class="summaryVal" id="sumUiVal">Follow System</span></li>
+						<li><span class="summaryKey" data-t="sumAi">AI Translation</span><span class="summaryVal is-muted" id="sumAiVal">Not set (Reading only)</span></li>
+						<li><span class="summaryKey" data-t="sumRaindrop">Highlights Sync</span><span class="summaryVal is-muted" id="sumRaindropVal">Disabled</span></li>
 					</ul>
 
 					<div class="statusBanner" id="validationStatus" role="alert" hidden></div>
 
 					<button type="button" class="btn btnPrimary" id="downloadZipBtn">
 						<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5m0 0-3.5-3.5M10 12.5l3.5-3.5M4 16h12"/></svg>
-						<span id="downloadBtnText" data-t="btnDownloadZip">下载 Folio.nnwtheme.zip</span>
+						<span id="downloadBtnText" data-t="btnDownloadZip">Download Folio.nnwtheme.zip</span>
 					</button>
 
 					<div class="secondaryRow">
 						<button type="button" class="btn btnGhost" id="copyCssBtn">
 							<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="1.8"/><path d="M13 7V5a1.8 1.8 0 0 0-1.8-1.8H5.8A1.8 1.8 0 0 0 4 5v7.2A1.8 1.8 0 0 0 5.8 14H7"/></svg>
-							<span id="copyCssText" data-t="btnCopyCss">仅复制 CSS 配置段</span>
+							<span id="copyCssText" data-t="btnCopyCss">Copy CSS Block Only</span>
 						</button>
-						<button type="button" class="btn btnGhost" id="previewCssBtn" aria-expanded="false" aria-controls="cssPreview" data-t="btnPreviewCss">预览</button>
+						<button type="button" class="btn btnGhost" id="previewCssBtn" aria-expanded="false" aria-controls="cssPreview" data-t="btnPreviewCss">Preview</button>
 					</div>
 
 					<pre class="cssPreview" id="cssPreview" hidden></pre>
@@ -1106,41 +1106,44 @@
 					<div class="persistBox">
 						<label class="checkRow">
 							<input type="checkbox" id="rememberSecrets">
-							<span data-t="rememberSecrets">在本机浏览器记住密钥（默认关闭，仅存本机）</span>
+							<span data-t="rememberSecrets">Remember keys in this browser (off by default, local only)</span>
 						</label>
 						<div class="persistFoot">
-							<span id="persistNote" data-t="persistNote">已自动记住非敏感偏好</span>
-							<button type="button" class="textBtn" id="clearStorageBtn" data-t="btnClear">清除本机记忆</button>
+							<span id="persistNote" data-t="persistNote">Non-sensitive preferences remembered locally</span>
+							<button type="button" class="textBtn" id="clearStorageBtn" data-t="btnClear">Clear Local Data</button>
 						</div>
 					</div>
 				</section>
 
 				<section class="card" aria-labelledby="installTitle">
 					<div class="cardHead">
-						<h3 class="cardTitle" id="installTitle" data-t="installTitle">2 步导入 NetNewsWire</h3>
+						<h3 class="cardTitle" id="installTitle" data-t="installTitle">2 Steps to Install in NetNewsWire</h3>
 					</div>
 					<div class="installTabs" role="tablist">
 						<button type="button" role="tab" id="tabMac" aria-selected="true" aria-controls="stepsMac">macOS</button>
 						<button type="button" role="tab" id="tabIos" aria-selected="false" aria-controls="stepsIos">iPhone / iPad</button>
 					</div>
 					<ol class="steps" id="stepsMac" role="tabpanel" aria-labelledby="tabMac">
-						<li data-t="macStep1">双击下载好的 <strong>Folio.nnwtheme.zip</strong> 解压，再双击 <strong>Folio.nnwtheme</strong>，在弹窗中点「安装 / 覆盖」。</li>
-						<li data-t="macStep2">在 NetNewsWire 设置 → 外观 → 文章主题中选中 <strong>Folio</strong>，重新打开任意文章即生效。</li>
+						<li data-t="macStep1">Double-click <strong>Folio.nnwtheme.zip</strong> to unzip, then double-click <strong>Folio.nnwtheme</strong> and confirm Install / Overwrite.</li>
+						<li data-t="macStep2">Open NetNewsWire Settings → Appearance → Article Theme, pick <strong>Folio</strong>, and reopen any article.</li>
 					</ol>
 					<ol class="steps" id="stepsIos" role="tabpanel" aria-labelledby="tabIos" hidden>
-						<li data-t="iosStep1">在 Safari 下载列表确认 <strong>Folio.nnwtheme.zip</strong> 已保存到「文件」。</li>
-						<li data-t="iosStep2">打开 NetNewsWire → 设置 → 文章 → 主题 → 点右上角 <strong>+</strong>，选中刚下载的包导入即可。</li>
+						<li data-t="iosStep1">Confirm <strong>Folio.nnwtheme.zip</strong> is saved in Safari Downloads / Files.</li>
+						<li data-t="iosStep2">Open NetNewsWire → Settings → Articles → Theme → tap <strong>+</strong> and pick the downloaded package.</li>
 					</ol>
 				</section>
 			</aside>
 		</div>
 
 		<footer class="footer">
-			<span data-t="footerNote">纯静态本地生成 · 勿将已填密钥的主题包分享给他人</span>
+			<div>
+				<div data-t="footerNote">Generated locally in your browser · Never share a bundle containing your API key</div>
+				<div style="margin-top: 4px;" data-t="footerContact">Feedback &amp; feature requests: <a href="mailto:zengkaimin1991@gmail.com?subject=Folio%20for%20NetNewsWire%20Feedback">zengkaimin1991@gmail.com</a> · <a href="https://github.com/zengkaimin/folio-nnwtheme/issues/new?template=theme_issue.yml" target="_blank" rel="noopener noreferrer">Open an Issue</a></div>
+			</div>
 			<div class="footerLinks">
-				<button type="button" class="textBtn" id="saveOfflineBottom" data-t="btnSaveOffline">保存单文件离线版 (.html)</button>
-				<a href="https://github.com/zengkaimin/folio-nnwtheme" target="_blank" rel="noopener noreferrer" data-t="linkGithub">GitHub 源码</a>
-				<a href="https://github.com/zengkaimin/folio-nnwtheme/releases/latest" target="_blank" rel="noopener noreferrer" data-t="linkRelease">最新版 Release</a>
+				<button type="button" class="textBtn" id="saveOfflineBottom" data-t="btnSaveOffline">Save Offline Single-File (.html)</button>
+				<a href="https://github.com/zengkaimin/folio-nnwtheme" target="_blank" rel="noopener noreferrer" data-t="linkGithub">GitHub Source</a>
+				<a href="https://github.com/zengkaimin/folio-nnwtheme/releases/latest" target="_blank" rel="noopener noreferrer" data-t="linkRelease">Latest Release</a>
 			</div>
 		</footer>
 	</div>
@@ -1182,10 +1185,10 @@
 				badgeBasic: "基础 · 无需密钥",
 				card1Desc: "如果只需要 Folio 的 Kami 暖纸排版与阅读导航，这一步选完就能直接下载。",
 				labelUiLang: "界面语言",
-				optUiZh: "简体中文（默认）",
+				optUiZh: "简体中文",
 				optUiAuto: "跟随系统",
 				labelTarget: "默认翻译目标语言",
-				phTarget: "简体中文（可自定义任意语言）",
+				phTarget: "自动跟随界面语言（也可自定义任意语言）",
 				labelDiagram: "知识图解默认视角",
 				diagConcise: "结构梳理",
 				diagCausal: "因果拆解",
@@ -1231,6 +1234,7 @@
 				iosStep1: "在 Safari 下载列表确认 <strong>Folio.nnwtheme.zip</strong> 已保存到「文件」。",
 				iosStep2: "打开 NetNewsWire → 设置 → 文章 → 主题 → 点右上角 <strong>+</strong>，选中刚下载的包导入即可。",
 				footerNote: "纯静态本地生成 · 勿将已填密钥的主题包分享给他人",
+				footerContact: '反馈与功能建议：<a href="mailto:zengkaimin1991@gmail.com?subject=Folio%20for%20NetNewsWire%20Feedback">zengkaimin1991@gmail.com</a> · <a href="https://github.com/zengkaimin/folio-nnwtheme/issues/new?template=theme_issue.yml" target="_blank" rel="noopener noreferrer">提交 Issue</a>',
 				linkGithub: "GitHub 源码",
 				linkRelease: "最新版 Release",
 				uiZh: "简体中文",
@@ -1271,10 +1275,10 @@
 				badgeBasic: "Core · No Key Needed",
 				card1Desc: "Want only Folio's Kami parchment surface and reading map? Pick your UI language and download right away.",
 				labelUiLang: "Interface Language",
-				optUiZh: "Simplified Chinese (Default)",
+				optUiZh: "简体中文",
 				optUiAuto: "Follow System",
 				labelTarget: "Default Translation Target",
-				phTarget: "English (or any language)",
+				phTarget: "Auto (follows UI language, or type any language)",
 				labelDiagram: "Default Knowledge Diagram Lens",
 				diagConcise: "Structure",
 				diagCausal: "Causal",
@@ -1320,6 +1324,7 @@
 				iosStep1: "Confirm <strong>Folio.nnwtheme.zip</strong> is saved in Safari Downloads / Files.",
 				iosStep2: "Open NetNewsWire → Settings → Articles → Theme → tap <strong>+</strong> and pick the downloaded package.",
 				footerNote: "Generated locally in your browser · Never share a bundle containing your API key",
+				footerContact: 'Feedback &amp; feature requests: <a href="mailto:zengkaimin1991@gmail.com?subject=Folio%20for%20NetNewsWire%20Feedback">zengkaimin1991@gmail.com</a> · <a href="https://github.com/zengkaimin/folio-nnwtheme/issues/new?template=theme_issue.yml" target="_blank" rel="noopener noreferrer">Open an Issue</a>',
 				linkGithub: "GitHub Source",
 				linkRelease: "Latest Release",
 				uiZh: "Simplified Chinese",
@@ -1355,7 +1360,7 @@
 		}
 
 		var state = {
-			pageLang: (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en",
+			pageLang: "en",
 			provider: "",
 			endpoint: "",
 			apiKey: "",
@@ -1363,7 +1368,7 @@
 			target: "",
 			raindropToken: "",
 			diagramStyle: "",
-			uiLang: "",
+			uiLang: "auto",
 			rememberSecrets: false
 		};
 
@@ -1530,7 +1535,7 @@
 					state.model = prefs.model || "";
 					state.target = prefs.target || "";
 					state.diagramStyle = prefs.diagramStyle || "";
-					state.uiLang = prefs.uiLang || "";
+					if (typeof prefs.uiLang === "string") state.uiLang = prefs.uiLang;
 					state.rememberSecrets = Boolean(prefs.rememberSecrets);
 				}
 				if (state.rememberSecrets) {
@@ -1569,9 +1574,9 @@
 			el.uiLangGroup.querySelectorAll("button").forEach(function (btn) {
 				btn.setAttribute("aria-pressed", String(btn.getAttribute("data-ui-lang") === state.uiLang));
 			});
-			var effectiveTarget = state.target || (state.uiLang === "en" ? "English" : "简体中文");
+			var effectiveTarget = state.target.trim();
 			el.targetGroup.querySelectorAll("button").forEach(function (btn) {
-				btn.setAttribute("aria-pressed", String(btn.getAttribute("data-target") === effectiveTarget));
+				btn.setAttribute("aria-pressed", String(Boolean(effectiveTarget) && btn.getAttribute("data-target") === effectiveTarget));
 			});
 			el.targetInput.value = state.target;
 			el.diagramGroup.querySelectorAll("button").forEach(function (btn) {
@@ -1598,7 +1603,7 @@
 			var uiText = state.uiLang === "en" ? t("uiEn") : state.uiLang === "auto" ? t("uiAuto") : t("uiZh");
 			el.sumUiVal.textContent = uiText;
 
-			var targetLabel = state.target.trim() || (state.uiLang === "en" ? "English" : "简体中文");
+			var targetLabel = state.target.trim() || (state.uiLang === "en" ? "English" : state.uiLang === "auto" ? t("uiAuto") : "简体中文");
 			var provKey = state.provider || inferProvider(state.endpoint);
 			var hasAi = Boolean(state.apiKey.trim() || provKey === "ollama" || state.endpoint.trim());
 			if (hasAi) {
@@ -2111,7 +2116,7 @@
 			state.target = "";
 			state.raindropToken = "";
 			state.diagramStyle = "";
-			state.uiLang = "";
+			state.uiLang = "auto";
 			state.rememberSecrets = false;
 			el.modelList.hidden = true;
 			el.modelList.innerHTML = "";

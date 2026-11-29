@@ -86,12 +86,16 @@ test("@webkit generates a valid Folio.nnwtheme.zip locally with zero network req
 
 	await page.goto(CONFIG_URL);
 
-	// Default Chinese UI -> toggle English -> back to Chinese
+	// Default English UI for global visitors, with feedback email & 1-click Chinese switch
 	await expect(page.locator(".brandTitle")).toHaveText("Folio");
-	await page.locator('[data-page-lang="en"]').click();
+	await expect(page.locator("html")).toHaveAttribute("lang", "en");
 	await expect(page.locator("#downloadBtnText")).toHaveText("Download Folio.nnwtheme.zip");
+	await expect(page.locator('a[href^="mailto:zengkaimin1991@gmail.com"]')).toBeVisible();
 	await page.locator('[data-page-lang="zh"]').click();
 	await expect(page.locator("#downloadBtnText")).toHaveText("下载 Folio.nnwtheme.zip");
+	await expect(page.locator('a[href^="mailto:zengkaimin1991@gmail.com"]')).toBeVisible();
+	await page.locator('[data-page-lang="en"]').click();
+	await expect(page.locator("#downloadBtnText")).toHaveText("Download Folio.nnwtheme.zip");
 
 	// Pick DeepSeek preset, set Japanese target, English UI, causal diagram, API Key & Raindrop Token
 	await page.locator('[data-provider="deepseek"]').click();
