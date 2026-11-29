@@ -979,6 +979,10 @@ body: The body of the article.
 			hlEdit: "编辑",
 			hlSheetAria: "高亮与批注",
 			hlSheetTitle: "高亮与批注（{n}）",
+			hlAddNote: "添加备注…",
+			hlEndCount: "本文 {n} 条高亮",
+			hlEndOpen: "查看高亮清单",
+			hlEndDiagram: "AI 知识图解",
 			hlClose: "关闭",
 			hlDiagramBtn: "AI 图解",
 			hlDiagramAria: "AI 知识图解",
@@ -1177,6 +1181,10 @@ body: The body of the article.
 			hlEdit: "Edit",
 			hlSheetAria: "Highlights & Notes",
 			hlSheetTitle: "Highlights & Notes ({n})",
+			hlAddNote: "Add a note…",
+			hlEndCount: "{n} highlights in this article",
+			hlEndOpen: "View highlights",
+			hlEndDiagram: "AI Diagram",
 			hlClose: "Close",
 			hlDiagramBtn: "AI Diagram",
 			hlDiagramAria: "AI Knowledge Diagram",
@@ -3266,6 +3274,13 @@ body: The body of the article.
 	var sheetDiagram = sheetParts.diagramButton;
 	var sheetExport = sheetParts.exportButton;
 	var sheetClose = sheetParts.closeButton;
+	var sheetActiveHighlight = null;
+	var sheetEditingHighlight = null;
+	var endNotesParts = buildEndNotes();
+	var endNotes = endNotesParts.root;
+	var endNotesCount = endNotesParts.count;
+	var endNotesOpen = endNotesParts.openButton;
+	var endNotesDiagram = endNotesParts.diagramButton;
 	var diagramParts = buildDiagramModal();
 	var diagramBackdrop = diagramParts.backdrop;
 	var diagramModal = diagramParts.modal;
@@ -3437,6 +3452,28 @@ body: The body of the article.
 			diagramButton: dialog.querySelector(".calmHighlightsDiagram"),
 			exportButton: dialog.querySelector(".calmHighlightsExport"),
 			closeButton: dialog.querySelector(".calmHighlightsClose")
+		};
+	}
+
+	function buildEndNotes() {
+		var aside = document.createElement("aside");
+		aside.className = "calmEndNotes";
+		aside.hidden = true;
+		aside.innerHTML = "<span class=\"calmEndNotesCount\"></span>" +
+			"<div class=\"calmEndNotesActions\">" +
+			"<button type=\"button\" class=\"calmEndNotesOpen\"></button>" +
+			"<button type=\"button\" class=\"calmEndNotesDiagram\"></button></div>";
+		var article = body.closest ? body.closest("article") : body.parentNode;
+		if (article && article.parentNode) {
+			article.parentNode.insertBefore(aside, article.nextSibling);
+		} else {
+			document.body.appendChild(aside);
+		}
+		return {
+			root: aside,
+			count: aside.querySelector(".calmEndNotesCount"),
+			openButton: aside.querySelector(".calmEndNotesOpen"),
+			diagramButton: aside.querySelector(".calmEndNotesDiagram")
 		};
 	}
 
@@ -4538,28 +4575,137 @@ body: The body of the article.
 		return lines.join("\n") + "\n";
 	}
 
+	function isDesktopDrawer() {
+		return (document.documentElement.clientWidth || window.innerWidth || 0) >= 900;
+	}
+
 	function renderSheet() {
 		var items = sortedHighlights();
+		var prevScroll = sheetBody.scrollTop;
+		if (sheetActiveHighlight && items.indexOf(sheetActiveHighlight) < 0) {
+			sheetActiveHighlight = null;
+		}
+		if (sheetEditingHighlight && items.indexOf(sheetEditingHighlight) < 0) {
+			sheetEditingHighlight = null;
+		}
 		sheetTitle.textContent = tr("hlSheetTitle", { n: items.length });
 		sheetBody.textContent = "";
+		var focusInput = null;
 		items.forEach(function (item) {
-			var entry = document.createElement("button");
-			entry.type = "button";
-			entry.className = "calmSheetItem";
-			entry.setAttribute("data-color", item.color);
+			var cardEl = document.createElement("article");
+			cardEl.className = "calmSheetItem" + (item === sheetActiveHighlight ? " is-active" : "");
+			cardEl.setAttribute("data-color", item.color);
+			cardEl.calmHighlight = item;
+
+			var quoteBtn = document.createElement("button");
+			quoteBtn.type = "button";
+			quoteBtn.className = "calmSheetQuoteBtn";
 			var quote = document.createElement("p");
 			quote.className = "calmSheetQuote";
 			quote.textContent = item.text;
-			entry.appendChild(quote);
-			if (item.note) {
-				var note = document.createElement("p");
-				note.className = "calmSheetNote";
-				note.textContent = item.note;
-				entry.appendChild(note);
+			quoteBtn.appendChild(quote);
+			cardEl.appendChild(quoteBtn);
+
+			if (item === sheetEditingHighlight) {
+				var noteForm = document.createElement("form");
+				noteForm.className = "calmSheetNoteForm";
+				var input = document.createElement("textarea");
+				input.className = "calmSheetNoteInput";
+				input.rows = 3;
+				input.value = item.note || "";
+				input.placeholder = tr("hlNotePlaceholder");
+				input.setAttribute("aria-label", tr("hlNote"));
+				noteForm.appendChild(input);
+				var actions = document.createElement("div");
+				actions.className = "calmSheetNoteActions";
+				var cancelBtn = document.createElement("button");
+				cancelBtn.type = "button";
+				cancelBtn.className = "calmSheetNoteCancel";
+				cancelBtn.textContent = tr("btnCancel");
+				var saveBtn = document.createElement("button");
+				saveBtn.type = "submit";
+				saveBtn.className = "calmSheetNoteSave";
+				saveBtn.textContent = tr("hlSave");
+				actions.appendChild(cancelBtn);
+				actions.appendChild(saveBtn);
+				noteForm.appendChild(actions);
+				noteForm.addEventListener("submit", function (event) {
+					event.preventDefault();
+					var nextNote = input.value.trim();
+					sheetEditingHighlight = null;
+					if (nextNote !== item.note) {
+						item.note = nextNote;
+						render(item);
+						sync(item);
+					}
+					renderSheet();
+				});
+				cancelBtn.addEventListener("click", function () {
+					sheetEditingHighlight = null;
+					renderSheet();
+				});
+				input.addEventListener("keydown", function (event) {
+					if (event.key === "Escape") {
+						event.preventDefault();
+						event.stopPropagation();
+						sheetEditingHighlight = null;
+						renderSheet();
+					} else if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+						event.preventDefault();
+						var nextNote = input.value.trim();
+						sheetEditingHighlight = null;
+						if (nextNote !== item.note) {
+							item.note = nextNote;
+							render(item);
+							sync(item);
+						}
+						renderSheet();
+					}
+				});
+				cardEl.appendChild(noteForm);
+				focusInput = input;
+			} else {
+				var noteTrigger = document.createElement("button");
+				noteTrigger.type = "button";
+				noteTrigger.className = "calmSheetNoteTrigger" + (item.note ? "" : " is-empty");
+				noteTrigger.textContent = item.note || tr("hlAddNote");
+				cardEl.appendChild(noteTrigger);
 			}
-			entry.calmHighlight = item;
-			sheetBody.appendChild(entry);
+
+			var foot = document.createElement("div");
+			foot.className = "calmSheetFooter";
+			var swatchRow = document.createElement("div");
+			swatchRow.className = "calmSheetSwatches";
+			COLORS.forEach(function (color) {
+				var dot = document.createElement("button");
+				dot.type = "button";
+				dot.className = "calmSheetSwatch";
+				dot.setAttribute("data-color", color.name);
+				dot.setAttribute("aria-pressed", String(item.color === color.name));
+				var label = tr(color.key);
+				dot.setAttribute("aria-label", label);
+				dot.title = label;
+				swatchRow.appendChild(dot);
+			});
+			foot.appendChild(swatchRow);
+
+			var delBtn = document.createElement("button");
+			delBtn.type = "button";
+			delBtn.className = "calmSheetDelete";
+			delBtn.setAttribute("aria-label", tr("hlDelete"));
+			delBtn.title = tr("hlDelete");
+			delBtn.innerHTML = "<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4.5 6h11M8 6V4.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V6M6.5 6l.6 9.5a1 1 0 0 0 1 .9h3.8a1 1 0 0 0 1-.9L13.5 6\"/></svg>";
+			foot.appendChild(delBtn);
+
+			cardEl.appendChild(foot);
+			sheetBody.appendChild(cardEl);
 		});
+		sheetBody.scrollTop = prevScroll;
+		if (focusInput) {
+			focusInput.focus();
+			var len = focusInput.value.length;
+			try { focusInput.setSelectionRange(len, len); } catch (e) {}
+		}
 	}
 
 	function syncHighlightList() {
@@ -4569,6 +4715,14 @@ body: The body of the article.
 			listButton.hidden = count < 1;
 			listButton.setAttribute("aria-label", tr("highlightsAria", { n: count }));
 			listButton.title = tr("highlightsTitle", { n: count });
+		}
+		if (endNotes) {
+			endNotes.hidden = count < 1;
+			if (count >= 1) {
+				endNotesCount.textContent = tr("hlEndCount", { n: count });
+				endNotesOpen.textContent = tr("hlEndOpen");
+				endNotesDiagram.textContent = tr("hlEndDiagram");
+			}
 		}
 		if (!sheet.hidden) {
 			if (!count) {
@@ -4619,23 +4773,24 @@ body: The body of the article.
 			hideBar();
 		}
 		renderSheet();
-		sheetBackdrop.hidden = false;
+		sheetBackdrop.hidden = isDesktopDrawer();
 		sheet.hidden = false;
 		document.documentElement.classList.add("calmHighlightsOpen");
 		if (listButton) {
 			listButton.setAttribute("aria-expanded", "true");
 		}
-		sheet.focus();
+		try { sheet.focus({ preventScroll: true }); } catch (e) { sheet.focus(); }
 	}
 
 	function closeSheet(returnFocus) {
+		sheetEditingHighlight = null;
 		sheet.hidden = true;
 		sheetBackdrop.hidden = true;
 		document.documentElement.classList.remove("calmHighlightsOpen");
 		if (listButton) {
 			listButton.setAttribute("aria-expanded", "false");
 			if (returnFocus && !listButton.hidden) {
-				listButton.focus();
+				try { listButton.focus({ preventScroll: true }); } catch (e) { listButton.focus(); }
 			}
 		}
 	}
@@ -5424,6 +5579,9 @@ body: The body of the article.
 			active.note = note;
 			render(active);
 			sync(active);
+			if (!sheet.hidden) {
+				renderSheet();
+			}
 		}
 		closeNote();
 	}
@@ -5444,6 +5602,9 @@ body: The body of the article.
 				}
 				render(active);
 				sync(active);
+				if (!sheet.hidden) {
+					renderSheet();
+				}
 			}
 			press();
 			place();
@@ -5640,7 +5801,12 @@ body: The body of the article.
 			}
 			if (!sheet.hidden) {
 				event.preventDefault();
-				closeSheet(true);
+				if (sheetEditingHighlight) {
+					sheetEditingHighlight = null;
+					renderSheet();
+				} else {
+					closeSheet(true);
+				}
 				return;
 			}
 			if (!card.hidden) {
@@ -5780,6 +5946,9 @@ body: The body of the article.
 	window.addEventListener("resize", function () {
 		if (!bar.hidden) {
 			place();
+		}
+		if (!sheet.hidden) {
+			sheetBackdrop.hidden = isDesktopDrawer();
 		}
 		if (!diagramModal.hidden) {
 			layoutDiagramModal();
@@ -6078,11 +6247,65 @@ body: The body of the article.
 		window.setTimeout(layoutDiagramModal, 60);
 	});
 
+	if (endNotesOpen) {
+		endNotesOpen.addEventListener("click", function () {
+			openSheet();
+		});
+	}
+
+	if (endNotesDiagram) {
+		endNotesDiagram.addEventListener("click", function () {
+			openDiagram(false, "highlights");
+		});
+	}
+
 	sheetBody.addEventListener("click", function (event) {
-		var item = event.target.closest ? event.target.closest(".calmSheetItem") : null;
-		if (item && item.calmHighlight) {
-			closeSheet(false);
-			reveal(item.calmHighlight);
+		var target = event.target;
+		var itemEl = target && target.closest ? target.closest(".calmSheetItem") : null;
+		if (!itemEl || !itemEl.calmHighlight) {
+			return;
+		}
+		var highlight = itemEl.calmHighlight;
+		var swatch = target.closest(".calmSheetSwatch");
+		if (swatch) {
+			var nextColor = swatch.getAttribute("data-color");
+			if (nextColor && nextColor !== highlight.color) {
+				highlight.color = nextColor;
+				render(highlight);
+				sync(highlight);
+				renderSheet();
+			}
+			return;
+		}
+		if (target.closest(".calmSheetDelete")) {
+			if (sheetEditingHighlight === highlight) {
+				sheetEditingHighlight = null;
+			}
+			if (sheetActiveHighlight === highlight) {
+				sheetActiveHighlight = null;
+			}
+			remove(highlight);
+			return;
+		}
+		if (target.closest(".calmSheetNoteTrigger")) {
+			sheetActiveHighlight = highlight;
+			sheetEditingHighlight = highlight;
+			renderSheet();
+			return;
+		}
+		if (target.closest(".calmSheetNoteForm")) {
+			return;
+		}
+		if (target.closest(".calmSheetQuoteBtn") || target === itemEl) {
+			sheetActiveHighlight = highlight;
+			if (!isDesktopDrawer()) {
+				closeSheet(false);
+			} else {
+				Array.prototype.forEach.call(sheetBody.querySelectorAll(".calmSheetItem"), function (node) {
+					node.classList.toggle("is-active", node === itemEl);
+				});
+			}
+			reveal(highlight);
 		}
 	});
 
@@ -6685,7 +6908,7 @@ body: The body of the article.
 	// end with one faint line naming the new version and a link that installs
 	// it. Folio asks GitHub at most once a week, only from long articles, and
 	// sends nothing about what you read.
-	var BUILD = 1;
+	var BUILD = 2;
 	var SOURCE = "https://raw.githubusercontent.com/zengkaimin/folio-nnwtheme/main/updates.json";
 	var DAY = 24 * 60 * 60 * 1000;
 	var CHECK_EVERY = 7 * DAY;

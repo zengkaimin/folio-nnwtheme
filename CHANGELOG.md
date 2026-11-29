@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.0 - 2026-11-29
+
+- **Right-side Highlights Drawer (desktop) & Bottom Sheet (mobile)**: on wide
+  windows (`>= 900px`), opening Highlights & Notes now slides in a non-modal
+  right-side drawer while smoothly shifting the article column left—zero text
+  covered, so you can jump between highlights side by side without closing the
+  drawer. Narrow windows and phones use a native-feeling bottom sheet that
+  closes automatically after jumping.
+- **Inline card editing**: every highlight card in the drawer now supports
+  one-click 4-color recoloring, inline note editing (`⌘/Ctrl + Enter` to save,
+  `Esc` to cancel without closing the drawer), and delete with 5-second undo
+  positioned cleanly beside the drawer.
+- **Quiet end-of-article notes entry**: when an article has highlights, a
+  subtle hairline summary bar appears below the body with quick actions to open
+  the highlights drawer or launch Knowledge Diagram Studio.
+- **Privacy-first Web Configurator**: published a zero-dependency, offline-ready
+  configurator at `https://zengkaimin.github.io/folio-nnwtheme/` (English by
+  default with 1-click Chinese switch) so Mac, iPhone, and iPad users can
+  generate a configured `Folio.nnwtheme.zip` locally without editing CSS files.
+- Theme version 2.
+
 ## 1.0.0 - 2026-11-27
 
 First release as **Folio** (`Folio.nnwtheme`, bundle ID

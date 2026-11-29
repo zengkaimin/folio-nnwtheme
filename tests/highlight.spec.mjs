@@ -794,10 +794,16 @@ test("@webkit opens highlights overview sheet, exports Markdown, and supports de
 	await expect(page.locator("#calmHighlightList")).toBeVisible();
 	await expect(page.locator("#calmHighlightCount")).toHaveText("3");
 
-	// Shift+E opens the highlights overview sheet and copies clean Markdown.
+	// Quiet end-of-article entry appears once highlights exist.
+	const endNotes = page.locator(".calmEndNotes");
+	await expect(endNotes).toBeVisible();
+	await expect(endNotes.locator(".calmEndNotesCount")).toHaveText("本文 3 条高亮");
+
+	// Shift+E opens the non-modal right-side highlights drawer on desktop and copies clean Markdown.
 	await page.keyboard.press("Shift+E");
 	const sheet = page.locator(".calmHighlightsSheet");
 	await expect(sheet).toBeVisible();
+	await expect(page.locator(".calmHighlightsBackdrop")).toBeHidden();
 	await expect(sheet.locator(".calmHighlightsTitle")).toHaveText("高亮与批注（3）");
 	await expect(sheet.locator(".calmSheetItem")).toHaveCount(3);
 	await sheet.getByRole("button", { name: "复制 Markdown" }).click();
@@ -807,8 +813,40 @@ test("@webkit opens highlights overview sheet, exports Markdown, and supports de
 	expect(md).toContain("> stay with the article");
 	await expect(page.locator("#calmHighlightStatus")).toHaveText("已复制 3 条高亮（Markdown）。");
 
-	await sheet.locator(".calmSheetItem").first().click();
+	// Clicking a highlight quote jumps & flashes without closing the desktop drawer.
+	const firstCard = sheet.locator(".calmSheetItem").first();
+	await firstCard.locator(".calmSheetQuoteBtn").click();
+	await expect(sheet).toBeVisible();
+	await expect(firstCard).toHaveClass(/is-active/);
+
+	// Inline recolor, inline note editing, and inline delete + undo right inside the drawer.
+	await firstCard.locator('.calmSheetSwatch[data-color="blue"]').click();
+	await expect(firstCard).toHaveAttribute("data-color", "blue");
+	await expect(page.locator('#first .calmHighlight[data-color="blue"]', { hasText: "gives the words" })).toHaveCount(1);
+
+	await firstCard.locator(".calmSheetNoteTrigger").click();
+	await firstCard.locator(".calmSheetNoteInput").fill("抽屉内精修批注");
+	await firstCard.locator(".calmSheetNoteSave").click();
+	await expect(firstCard.locator(".calmSheetNoteTrigger")).toHaveText("抽屉内精修批注");
+	await expect.poll(() => saved(store).find((item) => item.text === "gives the words")?.note).toBe("抽屉内精修批注");
+
+	await sheet.locator(".calmSheetItem").nth(1).locator(".calmSheetDelete").click();
+	await expect(sheet.locator(".calmSheetItem")).toHaveCount(2);
+	await expect(page.locator("#calmHighlightStatus")).toHaveText("已删除高亮 · 点此撤销");
+	await page.locator("#calmHighlightStatus").click();
+	await expect(sheet.locator(".calmSheetItem")).toHaveCount(3);
+
+	// Escape closes the desktop drawer cleanly.
+	await page.keyboard.press("Escape");
 	await expect(sheet).toBeHidden();
+
+	// Clicking the end-of-article entry reopens the drawer; narrow view closes on jump.
+	await endNotes.locator(".calmEndNotesOpen").click();
+	await expect(sheet).toBeVisible();
+	await page.setViewportSize({ width: 390, height: 844 });
+	await sheet.locator(".calmSheetQuoteBtn").first().click();
+	await expect(sheet).toBeHidden();
+	await page.setViewportSize({ width: 1180, height: 800 });
 
 	// Number shortcuts 1-4 highlight selected text, N opens note, Backspace deletes.
 	await select(page, "chinese", "中文高亮");
