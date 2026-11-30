@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
+test.use({ locale: "zh-CN" });
+
 const stylesheet = readFileSync("Folio.nnwtheme/stylesheet.css", "utf8");
 const CONFIG_BLOCK = /\/\* ==== Folio 双语翻译配置：开始 ==== \*\/[\s\S]*?\/\* ==== Folio 双语翻译配置：结束 ==== \*\//;
 const template = readFileSync("Folio.nnwtheme/template.html", "utf8");
@@ -888,4 +890,15 @@ test("@webkit switches UI between Chinese and English and offers one-tap Chinese
 	await jpPage.getByRole("button", { name: "Apply" }).click();
 	await expect(jpPage.locator("#calmTranslateStart")).toBeVisible();
 	await jpPage.close();
+
+	// Unconfigured fresh install on an English system defaults to English UI and links to the Web Configurator.
+	const enCtx = await page.context().browser().newContext({ locale: "en-US", viewport: { width: 1180, height: 800 } });
+	const enPage = await enCtx.newPage();
+	await enPage.route(ARTICLE_URL, (route) => route.fulfill({ contentType: "text/html; charset=utf-8", body: page_html() }));
+	await enPage.goto(ARTICLE_URL);
+	await expect(enPage.locator("#calmTranslateSettings")).toHaveAttribute("aria-label", "Settings");
+	await enPage.locator("#calmTranslateSettings").click();
+	await expect(enPage.locator(".calmTranslatePanelTitle")).toHaveText("Settings");
+	await expect(enPage.locator(".calmTranslateWebLink a")).toHaveAttribute("href", "https://zengkaimin.github.io/folio-nnwtheme/");
+	await enCtx.close();
 });

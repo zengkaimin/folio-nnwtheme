@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
+test.use({ locale: "zh-CN" });
+
 const stylesheet = readFileSync("Folio.nnwtheme/stylesheet.css", "utf8");
 const template = readFileSync("Folio.nnwtheme/template.html", "utf8");
 const ARTICLE_URL = "https://reader.calm.test/article";

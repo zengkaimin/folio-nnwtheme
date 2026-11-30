@@ -2,7 +2,7 @@
 /*
  * 在双引号里填写，保存后重新打开文章即可生效，换文章、重启都不会丢。
  * 留空则用默认值：接口 https://api.openai.com/v1，模型 gpt-4o-mini，目标语言 简体中文（支持 简体中文 / 日本語 / English 或任意语言）。
- * 界面语言：--calm-ui-lang 可填 zh（简体中文，默认）、en（English）或 auto（跟随系统语言）。
+ * 界面语言：--calm-ui-lang 留空默认跟随系统语言，也可填 zh（简体中文）或 en（English）。
  * 高亮同步：--calm-raindrop-token 填 Raindrop 的 Test token（Raindrop 设置 → Integrations → 新建应用），留空则不开启。
  * 图解风格：--calm-diagram-style 可填 concise（结构，默认）、causal（因果拆解）、action（行动清单）、compare（对比权衡），也可直接写一句自定义要求。
  * 也可以在文章右上角的翻译设置里填好后点“复制配置”，用复制的内容替换从“开始”到“结束”的整段。
@@ -1981,6 +1981,25 @@ html.calmHighlightsOpen #calmTranslateStatus {
 .calmTranslateNote {
 	padding-top: 0.75rem;
 	border-top: 1px solid var(--reader-rule);
+}
+
+.calmTranslateWebLink {
+	margin: -0.25rem 0 0;
+	font-size: 0.74rem;
+	line-height: 1.45;
+}
+
+.calmTranslateWebLink a {
+	color: var(--kami-brand);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+@media (hover: hover) {
+	.calmTranslateWebLink a:hover {
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
 }
 
 .calmTranslateConfig {

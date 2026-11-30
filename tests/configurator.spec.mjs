@@ -97,15 +97,20 @@ test("@webkit generates a valid Folio.nnwtheme.zip locally with zero network req
 	await page.locator('[data-page-lang="en"]').click();
 	await expect(page.locator("#downloadBtnText")).toHaveText("Download Folio.nnwtheme.zip");
 
-	// Pick DeepSeek preset, set Japanese target, English UI, causal diagram, API Key & Raindrop Token
+	// Pick DeepSeek preset (without key yet -> honest status), then add key, Japanese target, English UI, causal diagram & Raindrop Token
 	await page.locator('[data-provider="deepseek"]').click();
 	await expect(page.locator("#endpointInput")).toHaveValue("https://api.deepseek.com");
 	await expect(page.locator("#modelInput")).toHaveValue("deepseek-chat");
+	await expect(page.locator("#sumAiVal")).toHaveText("DeepSeek · API key not set");
+
+	await page.locator("#tabIos").click();
+	await expect(page.locator("#stepsIos")).toContainText("tap Folio.nnwtheme.zip once");
 
 	await page.locator('[data-ui-lang="en"]').click();
 	await page.locator('[data-target="日本語"]').click();
 	await page.locator('[data-diagram="causal"]').click();
 	await page.locator("#apiKeyInput").fill('sk-secret-"test"');
+	await expect(page.locator("#sumAiVal")).toHaveText("DeepSeek · deepseek-chat → 日本語");
 	await page.locator("#raindropInput").fill("rd-token-999");
 
 	// Zero network requests before explicitly clicking Fetch Models or Download

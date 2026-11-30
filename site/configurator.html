@@ -967,9 +967,9 @@
 					<div class="field">
 						<span class="fieldLabel" data-t="labelUiLang">Interface Language</span>
 						<div class="segmented" id="uiLangGroup" role="group" aria-label="Interface Language">
-							<button type="button" data-ui-lang="auto" aria-pressed="true" data-t="optUiAuto">Follow System</button>
+							<button type="button" data-ui-lang="" aria-pressed="true" data-t="optUiAuto">Follow System</button>
 							<button type="button" data-ui-lang="en" aria-pressed="false">English</button>
-							<button type="button" data-ui-lang="" aria-pressed="false" data-t="optUiZh">简体中文</button>
+							<button type="button" data-ui-lang="zh" aria-pressed="false" data-t="optUiZh">简体中文</button>
 						</div>
 					</div>
 
@@ -1117,19 +1117,20 @@
 
 				<section class="card" aria-labelledby="installTitle">
 					<div class="cardHead">
-						<h3 class="cardTitle" id="installTitle" data-t="installTitle">2 Steps to Install in NetNewsWire</h3>
+						<h3 class="cardTitle" id="installTitle" data-t="installTitle">How to Install in NetNewsWire</h3>
 					</div>
 					<div class="installTabs" role="tablist">
 						<button type="button" role="tab" id="tabMac" aria-selected="true" aria-controls="stepsMac">macOS</button>
 						<button type="button" role="tab" id="tabIos" aria-selected="false" aria-controls="stepsIos">iPhone / iPad</button>
 					</div>
 					<ol class="steps" id="stepsMac" role="tabpanel" aria-labelledby="tabMac">
-						<li data-t="macStep1">Double-click <strong>Folio.nnwtheme.zip</strong> to unzip, then double-click <strong>Folio.nnwtheme</strong> and confirm Install / Overwrite.</li>
-						<li data-t="macStep2">Open NetNewsWire Settings → Appearance → Article Theme, pick <strong>Folio</strong>, and reopen any article.</li>
+						<li data-t="macStep1">Locate the download (Safari usually unzips it into <strong>Folio.nnwtheme</strong> automatically; if you see <strong>Folio.nnwtheme.zip</strong>, double-click it first).</li>
+						<li data-t="macStep2">Double-click <strong>Folio.nnwtheme</strong> and confirm Install / Overwrite, then pick <strong>Folio</strong> in NetNewsWire Settings → Appearance → Article Theme.</li>
 					</ol>
 					<ol class="steps" id="stepsIos" role="tabpanel" aria-labelledby="tabIos" hidden>
-						<li data-t="iosStep1">Confirm <strong>Folio.nnwtheme.zip</strong> is saved in Safari Downloads / Files.</li>
-						<li data-t="iosStep2">Open NetNewsWire → Settings → Articles → Theme → tap <strong>+</strong> and pick the downloaded package.</li>
+						<li data-t="iosStep1">Open the <strong>Files</strong> app → Downloads and tap <strong>Folio.nnwtheme.zip</strong> once to unzip it into <strong>Folio.nnwtheme</strong>.</li>
+						<li data-t="iosStep2">Open NetNewsWire → Settings → Articles → Theme → tap <strong>+</strong> and select the unzipped <strong>Folio.nnwtheme</strong>.</li>
+						<li data-t="iosStep3">Select <strong>Folio</strong> in the theme list and reopen any article.</li>
 					</ol>
 				</section>
 			</aside>
@@ -1228,11 +1229,12 @@
 				persistNote: "已自动记住非敏感偏好",
 				persistNoteWithKey: "已在本机浏览器记住偏好与密钥",
 				btnClear: "清除本机记忆",
-				installTitle: "2 步导入 NetNewsWire",
-				macStep1: "双击下载好的 <strong>Folio.nnwtheme.zip</strong> 解压，再双击 <strong>Folio.nnwtheme</strong>，在弹窗中点「安装 / 覆盖」。",
-				macStep2: "在 NetNewsWire 设置 → 外观 → 文章主题中选中 <strong>Folio</strong>，重新打开任意文章即生效。",
-				iosStep1: "在 Safari 下载列表确认 <strong>Folio.nnwtheme.zip</strong> 已保存到「文件」。",
-				iosStep2: "打开 NetNewsWire → 设置 → 文章 → 主题 → 点右上角 <strong>+</strong>，选中刚下载的包导入即可。",
+				installTitle: "如何导入 NetNewsWire",
+				macStep1: "找到刚下载的文件（Safari 通常会自动解压成 <strong>Folio.nnwtheme</strong>；如看到 <strong>Folio.nnwtheme.zip</strong> 请先双击解压）。",
+				macStep2: "双击 <strong>Folio.nnwtheme</strong> 在弹窗中点「安装 / 覆盖」，随后在 NetNewsWire 设置 → 外观 → 文章主题中选中 <strong>Folio</strong>。",
+				iosStep1: "打开系统「<strong>文件</strong>」App → 下载项，<strong>轻点一下 Folio.nnwtheme.zip</strong> 解压出 <strong>Folio.nnwtheme</strong>。",
+				iosStep2: "打开 NetNewsWire → 设置 → 文章 → 主题 → 点右上角 <strong>+</strong>，选中刚解压出来的 <strong>Folio.nnwtheme</strong>。",
+				iosStep3: "在主题列表里选中 <strong>Folio</strong>，重新打开任意文章即生效。",
 				footerNote: "纯静态本地生成 · 勿将已填密钥的主题包分享给他人",
 				footerContact: '反馈与功能建议：<a href="mailto:zengkaimin1991@gmail.com?subject=Folio%20for%20NetNewsWire%20Feedback">zengkaimin1991@gmail.com</a> · <a href="https://github.com/zengkaimin/folio-nnwtheme/issues/new?template=theme_issue.yml" target="_blank" rel="noopener noreferrer">提交 Issue</a>',
 				linkGithub: "GitHub 源码",
@@ -1240,7 +1242,8 @@
 				uiZh: "简体中文",
 				uiEn: "English",
 				uiAuto: "跟随系统",
-				aiOff: "未填写（纯阅读版）",
+				aiOff: "未开启（纯阅读版）",
+				aiNeedKey: "{provider} · 未填 API Key",
 				raindropOn: "已配置 Raindrop",
 				raindropOff: "未开启",
 				errEndpoint: "接口地址必须以 http:// 或 https:// 开头。",
@@ -1318,11 +1321,12 @@
 				persistNote: "Non-sensitive preferences remembered locally",
 				persistNoteWithKey: "Preferences & keys stored locally in this browser",
 				btnClear: "Clear Local Data",
-				installTitle: "2 Steps to Install in NetNewsWire",
-				macStep1: "Double-click <strong>Folio.nnwtheme.zip</strong> to unzip, then double-click <strong>Folio.nnwtheme</strong> and confirm Install / Overwrite.",
-				macStep2: "Open NetNewsWire Settings → Appearance → Article Theme, pick <strong>Folio</strong>, and reopen any article.",
-				iosStep1: "Confirm <strong>Folio.nnwtheme.zip</strong> is saved in Safari Downloads / Files.",
-				iosStep2: "Open NetNewsWire → Settings → Articles → Theme → tap <strong>+</strong> and pick the downloaded package.",
+				installTitle: "How to Install in NetNewsWire",
+				macStep1: "Locate the download (Safari usually unzips it into <strong>Folio.nnwtheme</strong> automatically; if you see <strong>Folio.nnwtheme.zip</strong>, double-click it first).",
+				macStep2: "Double-click <strong>Folio.nnwtheme</strong> and confirm Install / Overwrite, then pick <strong>Folio</strong> in NetNewsWire Settings → Appearance → Article Theme.",
+				iosStep1: "Open the <strong>Files</strong> app → Downloads and <strong>tap Folio.nnwtheme.zip once</strong> to unzip it into <strong>Folio.nnwtheme</strong>.",
+				iosStep2: "Open NetNewsWire → Settings → Articles → Theme → tap <strong>+</strong> and select the unzipped <strong>Folio.nnwtheme</strong>.",
+				iosStep3: "Select <strong>Folio</strong> in the theme list and reopen any article.",
 				footerNote: "Generated locally in your browser · Never share a bundle containing your API key",
 				footerContact: 'Feedback &amp; feature requests: <a href="mailto:zengkaimin1991@gmail.com?subject=Folio%20for%20NetNewsWire%20Feedback">zengkaimin1991@gmail.com</a> · <a href="https://github.com/zengkaimin/folio-nnwtheme/issues/new?template=theme_issue.yml" target="_blank" rel="noopener noreferrer">Open an Issue</a>',
 				linkGithub: "GitHub Source",
@@ -1331,6 +1335,7 @@
 				uiEn: "English",
 				uiAuto: "Follow System",
 				aiOff: "Not set (Reading only)",
+				aiNeedKey: "{provider} · API key not set",
 				raindropOn: "Raindrop connected",
 				raindropOff: "Disabled",
 				errEndpoint: "Endpoint must start with http:// or https://.",
@@ -1368,7 +1373,7 @@
 			target: "",
 			raindropToken: "",
 			diagramStyle: "",
-			uiLang: "auto",
+			uiLang: "",
 			rememberSecrets: false
 		};
 
@@ -1444,7 +1449,7 @@
 				"/*",
 				" * 在双引号里填写，保存后重新打开文章即可生效，换文章、重启都不会丢。",
 				" * 留空则用默认值：接口 https://api.openai.com/v1，模型 gpt-4o-mini，目标语言 简体中文（支持 简体中文 / 日本語 / English 或任意语言）。",
-				" * 界面语言：--calm-ui-lang 可填 zh（简体中文，默认）、en（English）或 auto（跟随系统语言）。",
+				" * 界面语言：--calm-ui-lang 留空默认跟随系统语言，也可填 zh（简体中文）或 en（English）。",
 				" * 高亮同步：--calm-raindrop-token 填 Raindrop 的 Test token（Raindrop 设置 → Integrations → 新建应用），留空则不开启。",
 				" * 图解风格：--calm-diagram-style 可填 concise（结构，默认）、causal（因果拆解）、action（行动清单）、compare（对比权衡），也可直接写一句自定义要求。",
 				" * 也可以在文章右上角的翻译设置里填好后点“复制配置”，用复制的内容替换从“开始”到“结束”的整段。",
@@ -1571,8 +1576,9 @@
 		}
 
 		function syncControlsFromState() {
+			var normUi = state.uiLang === "auto" ? "" : state.uiLang;
 			el.uiLangGroup.querySelectorAll("button").forEach(function (btn) {
-				btn.setAttribute("aria-pressed", String(btn.getAttribute("data-ui-lang") === state.uiLang));
+				btn.setAttribute("aria-pressed", String(btn.getAttribute("data-ui-lang") === normUi));
 			});
 			var effectiveTarget = state.target.trim();
 			el.targetGroup.querySelectorAll("button").forEach(function (btn) {
@@ -1600,17 +1606,19 @@
 				el.sumVersion.textContent = "Folio v" + bundle.version + (bundle.build ? " (Build " + bundle.build + ")" : "");
 			}
 
-			var uiText = state.uiLang === "en" ? t("uiEn") : state.uiLang === "auto" ? t("uiAuto") : t("uiZh");
+			var uiText = state.uiLang === "en" ? t("uiEn") : state.uiLang === "zh" ? t("uiZh") : t("uiAuto");
 			el.sumUiVal.textContent = uiText;
 
-			var targetLabel = state.target.trim() || (state.uiLang === "en" ? "English" : state.uiLang === "auto" ? t("uiAuto") : "简体中文");
+			var targetLabel = state.target.trim() || (state.uiLang === "en" ? "English" : state.uiLang === "zh" ? "简体中文" : t("uiAuto"));
 			var provKey = state.provider || inferProvider(state.endpoint);
-			var hasAi = Boolean(state.apiKey.trim() || provKey === "ollama" || state.endpoint.trim());
-			if (hasAi) {
-				var provName = (PROVIDERS[provKey] && PROVIDERS[provKey].label) || "OpenAI";
-				var modelName = state.model.trim() || (PROVIDERS[provKey] && PROVIDERS[provKey].model) || "gpt-4o-mini";
+			var provName = (PROVIDERS[provKey] && PROVIDERS[provKey].label) || "OpenAI";
+			var modelName = state.model.trim() || (PROVIDERS[provKey] && PROVIDERS[provKey].model) || "gpt-4o-mini";
+			if (state.apiKey.trim() || provKey === "ollama") {
 				el.sumAiVal.textContent = provName + " · " + modelName + " → " + targetLabel;
 				el.sumAiVal.classList.remove("is-muted");
+			} else if (state.endpoint.trim() || provKey) {
+				el.sumAiVal.textContent = t("aiNeedKey", { provider: provName });
+				el.sumAiVal.classList.add("is-muted");
 			} else {
 				el.sumAiVal.textContent = t("aiOff");
 				el.sumAiVal.classList.add("is-muted");
@@ -2116,7 +2124,7 @@
 			state.target = "";
 			state.raindropToken = "";
 			state.diagramStyle = "";
-			state.uiLang = "auto";
+			state.uiLang = "";
 			state.rememberSecrets = false;
 			el.modelList.hidden = true;
 			el.modelList.innerHTML = "";

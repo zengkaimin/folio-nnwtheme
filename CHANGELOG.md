@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.1 - 2026-11-30
+
+- **Automatic system-language UI by default**: fresh unconfigured installs
+  (`--calm-ui-lang: ""`) now follow your macOS / iOS system language (`en` on
+  English systems, `zh` on Chinese systems) while still letting you lock to
+  either language in Settings or the Web Configurator.
+- **Direct link to the Web Configurator inside Settings**: users who install
+  the default bundle from NetNewsWire Theme Marketplace now see a direct link
+  to `https://zengkaimin.github.io/folio-nnwtheme/` inside the in-article
+  Settings panel.
+- **Clearer macOS & iOS install guidance**: updated the Web Configurator and
+  bilingual README with explicit iOS Files unzip instructions (tap
+  `Folio.nnwtheme.zip` before picking `Folio.nnwtheme` in NetNewsWire),
+  Safari auto-unzip notes on Mac, honest "API key not set" summary states, and
+  a clear two-path quick start for global and Chinese readers.
+- Theme version 3.
+
 ## 1.1.0 - 2026-11-29
 
 - **Right-side Highlights Drawer (desktop) & Bottom Sheet (mobile)**: on wide

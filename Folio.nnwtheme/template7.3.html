@@ -105,10 +105,11 @@ Keep the new media tags out of this comment: NetNewsWire matches them anywhere.
 						</div>
 						<input id="calmTranslateTarget" type="text" autocomplete="off" spellcheck="false" placeholder="简体中文">
 					</div>
-					<label class="calmTranslateField"><span data-i18n="fieldUiLang">界面语言</span><select id="calmUiLang"><option value="" data-i18n="uiLangZh">简体中文（默认）</option><option value="en">English</option><option value="auto" data-i18n="uiLangAuto">跟随系统 / Auto</option></select></label>
+					<label class="calmTranslateField"><span data-i18n="fieldUiLang">界面语言</span><select id="calmUiLang"><option value="" data-i18n="uiLangAuto">跟随系统 / Auto</option><option value="zh" data-i18n="uiLangZh">简体中文</option><option value="en">English</option></select></label>
 					<label class="calmTranslateField"><span data-i18n="fieldRaindrop">Raindrop Token（高亮同步）</span><input id="calmRaindropToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="留空则不开启高亮"></label>
 					<label class="calmTranslateField"><span data-i18n="fieldDiagramStyle">图解默认风格</span><select id="calmDiagramStyle"><option value="" data-i18n="styleConciseOpt">结构梳理（默认）</option><option value="causal" data-i18n="styleCausalOpt">因果拆解</option><option value="action" data-i18n="styleActionOpt">行动清单</option><option value="compare" data-i18n="styleCompareOpt">对比权衡</option></select></label>
 					<p class="calmTranslateNote" id="calmTranslateNote">这里的修改只在本次浏览有效。要长期保存，点“复制配置”，粘贴到主题 stylesheet.css 开头，替换原来的配置段。</p>
+					<p class="calmTranslateWebLink"><a href="https://zengkaimin.github.io/folio-nnwtheme/" target="_blank" rel="noopener noreferrer" data-i18n="configuratorLink">或用在线配置器 10 秒生成带配置的安装包 ↗</a></p>
 					<textarea class="calmTranslateConfig" id="calmTranslateConfig" rows="8" readonly spellcheck="false" aria-label="翻译配置" hidden></textarea>
 					<div class="calmTranslateActions">
 						<button type="button" class="calmTranslateCopy" id="calmTranslateCopy" data-i18n="btnCopyConfig">复制配置</button>
@@ -900,8 +901,9 @@ Keep the new media tags out of this comment: NetNewsWire matches them anywhere.
 			targetPresetsLabel: "常用目标语言",
 			targetPlaceholder: "简体中文",
 			fieldUiLang: "界面语言",
-			uiLangZh: "简体中文（默认）",
-			uiLangAuto: "跟随系统 / Auto",
+			uiLangZh: "简体中文",
+			uiLangAuto: "跟随系统（默认）",
+			configuratorLink: "或用在线配置器 10 秒生成带配置的安装包 ↗",
 			fieldRaindrop: "Raindrop Token（高亮同步）",
 			raindropPlaceholder: "留空则不开启高亮",
 			fieldDiagramStyle: "图解默认风格",
@@ -1102,8 +1104,9 @@ Keep the new media tags out of this comment: NetNewsWire matches them anywhere.
 			targetPresetsLabel: "Quick target languages",
 			targetPlaceholder: "English",
 			fieldUiLang: "Interface Language",
-			uiLangZh: "简体中文 (Default)",
-			uiLangAuto: "Auto (System)",
+			uiLangZh: "简体中文",
+			uiLangAuto: "Auto (System default)",
+			configuratorLink: "Or use the Web Configurator to build a pre-configured zip ↗",
 			fieldRaindrop: "Raindrop Token (Highlights)",
 			raindropPlaceholder: "Leave empty to disable highlights",
 			fieldDiagramStyle: "Default Diagram Style",
@@ -1369,11 +1372,8 @@ Keep the new media tags out of this comment: NetNewsWire matches them anywhere.
 		if (value === "zh" || /^zh[-_]/.test(value)) {
 			return "zh";
 		}
-		if (value === "auto") {
-			var nav = typeof navigator !== "undefined" && navigator.language ? navigator.language : "";
-			return /^zh\b/i.test(nav) ? "zh" : "en";
-		}
-		return "zh";
+		var nav = typeof navigator !== "undefined" && navigator.language ? navigator.language : "";
+		return /^zh\b/i.test(nav) ? "zh" : "en";
 	}
 
 	function t(key, vars, langOverride) {
@@ -1446,7 +1446,7 @@ Keep the new media tags out of this comment: NetNewsWire matches them anywhere.
 			"/*",
 			" * 在双引号里填写，保存后重新打开文章即可生效，换文章、重启都不会丢。",
 			" * 留空则用默认值：接口 https://api.openai.com/v1，模型 gpt-4o-mini，目标语言 简体中文（支持 简体中文 / 日本語 / English 或任意语言）。",
-			" * 界面语言：--calm-ui-lang 可填 zh（简体中文，默认）、en（English）或 auto（跟随系统语言）。",
+			" * 界面语言：--calm-ui-lang 留空默认跟随系统语言，也可填 zh（简体中文）或 en（English）。",
 			" * 高亮同步：--calm-raindrop-token 填 Raindrop 的 Test token（Raindrop 设置 → Integrations → 新建应用），留空则不开启。",
 			" * 图解风格：--calm-diagram-style 可填 concise（结构，默认）、causal（因果拆解）、action（行动清单）、compare（对比权衡），也可直接写一句自定义要求。",
 			" * 也可以在文章右上角的翻译设置里填好后点“复制配置”，用复制的内容替换从“开始”到“结束”的整段。",
@@ -6914,7 +6914,7 @@ Keep the new media tags out of this comment: NetNewsWire matches them anywhere.
 	// end with one faint line naming the new version and a link that installs
 	// it. Folio asks GitHub at most once a week, only from long articles, and
 	// sends nothing about what you read.
-	var BUILD = 2;
+	var BUILD = 3;
 	var SOURCE = "https://raw.githubusercontent.com/zengkaimin/folio-nnwtheme/main/updates.json";
 	var DAY = 24 * 60 * 60 * 1000;
 	var CHECK_EVERY = 7 * DAY;
