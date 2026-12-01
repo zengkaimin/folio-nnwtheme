@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { crc32, inflateRawSync } from "node:zlib";
@@ -62,10 +62,21 @@ function ensureBuiltHtml() {
 
 const builtHtml = ensureBuiltHtml();
 
-test("@webkit generates a valid Folio.nnwtheme.zip locally with zero network requests, keeps secrets out of localStorage by default, and re-imports old zips", async ({
+test("@webkit installs via 1-tap link, generates valid local zip + post-download modal + working Mac apply command, keeps secrets out of localStorage by default, and re-imports old zips", async ({
 	page,
 }) => {
 	const unexpectedRequests = [];
+	await page.addInitScript(() => {
+		window.__copiedText = "";
+		Object.defineProperty(navigator, "clipboard", {
+			configurable: true,
+			value: {
+				writeText: async (text) => {
+					window.__copiedText = String(text);
+				},
+			},
+		});
+	});
 	await page.route("**/*", async (route) => {
 		const url = route.request().url();
 		if (url === CONFIG_URL) {
@@ -86,26 +97,40 @@ test("@webkit generates a valid Folio.nnwtheme.zip locally with zero network req
 
 	await page.goto(CONFIG_URL);
 
-	// Default English UI for global visitors, with feedback email & 1-click Chinese switch
+	// Default English UI, 1-tap netnewswire:// direct install link, feedback email & 1-click Chinese switch
 	await expect(page.locator(".brandTitle")).toHaveText("Folio");
 	await expect(page.locator("html")).toHaveAttribute("lang", "en");
+	await expect(page.locator("#directInstallLink")).toHaveAttribute(
+		"href",
+		"netnewswire://theme/add?url=https%3A%2F%2Fgithub.com%2Fzengkaimin%2Ffolio-nnwtheme%2Freleases%2Flatest%2Fdownload%2FFolio.nnwtheme.zip",
+	);
+	await expect(page.locator("#moreOptions")).not.toHaveAttribute("open", "");
 	await expect(page.locator("#downloadBtnText")).toHaveText("Download Folio.nnwtheme.zip");
 	await expect(page.locator('a[href^="mailto:zengkaimin1991@gmail.com"]')).toBeVisible();
+
 	await page.locator('[data-page-lang="zh"]').click();
 	await expect(page.locator("#downloadBtnText")).toHaveText("下载 Folio.nnwtheme.zip");
-	await expect(page.locator('a[href^="mailto:zengkaimin1991@gmail.com"]')).toBeVisible();
+	await expect(page.locator("#directInstallLink")).toContainText("一键安装到 NetNewsWire");
 	await page.locator('[data-page-lang="en"]').click();
 	await expect(page.locator("#downloadBtnText")).toHaveText("Download Folio.nnwtheme.zip");
 
-	// Pick DeepSeek preset (without key yet -> honest status), then add key, Japanese target, English UI, causal diagram & Raindrop Token
+	// Preview install steps modal before downloading, switch to iOS steps, and dismiss via Escape
+	await page.locator("#openStepsBtn").click();
+	await expect(page.locator("#installModal")).toBeVisible();
+	await expect(page.locator("#installModalTitle")).toHaveText("How to import Folio.nnwtheme.zip");
+	await page.locator("#switchModalPlatform").click();
+	await expect(page.locator("#installModalSteps")).toContainText("tap Folio.nnwtheme.zip once");
+	await page.keyboard.press("Escape");
+	await expect(page.locator("#installModal")).toBeHidden();
+
+	// Pick DeepSeek preset (without key yet -> honest status), expand optional settings, then add key + Raindrop Token
 	await page.locator('[data-provider="deepseek"]').click();
 	await expect(page.locator("#endpointInput")).toHaveValue("https://api.deepseek.com");
 	await expect(page.locator("#modelInput")).toHaveValue("deepseek-chat");
 	await expect(page.locator("#sumAiVal")).toHaveText("DeepSeek · API key not set");
 
-	await page.locator("#tabIos").click();
-	await expect(page.locator("#stepsIos")).toContainText("tap Folio.nnwtheme.zip once");
-
+	await page.locator("#moreOptions > summary").click();
+	await expect(page.locator("#moreOptions")).toHaveAttribute("open", "");
 	await page.locator('[data-ui-lang="en"]').click();
 	await page.locator('[data-target="日本語"]').click();
 	await page.locator('[data-diagram="causal"]').click();
@@ -116,13 +141,23 @@ test("@webkit generates a valid Folio.nnwtheme.zip locally with zero network req
 	// Zero network requests before explicitly clicking Fetch Models or Download
 	expect(unexpectedRequests).toEqual([]);
 
-	// Trigger ZIP download locally
+	// Trigger ZIP download locally & confirm focused post-download modal appears
 	const [download] = await Promise.all([
 		page.waitForEvent("download"),
 		page.locator("#downloadZipBtn").click(),
 	]);
 	expect(download.suggestedFilename()).toBe("Folio.nnwtheme.zip");
 	expect(unexpectedRequests).toEqual([]);
+	await expect(page.locator("#installModal")).toBeVisible();
+	await expect(page.locator("#installModalTitle")).toHaveText("Downloaded! Quick finish");
+	await page.locator("#installModalDone").click();
+	await expect(page.locator("#installModal")).toBeHidden();
+
+	// Copy 1-line Mac apply command and verify it runs cleanly in place without touching the user's real HOME
+	await page.locator("#copyMacCmdBtn").click();
+	const macCmd = await page.evaluate(() => window.__copiedText);
+	expect(macCmd).toContain("/usr/bin/perl");
+	expect(macCmd).not.toContain("exit 1");
 
 	const tempDir = mkdtempSync(join(tmpdir(), "folio-cfg-test-"));
 	try {
@@ -152,7 +187,33 @@ test("@webkit generates a valid Folio.nnwtheme.zip locally with zero network req
 		expect(generatedCss).toContain('\t--calm-diagram-style: "causal";');
 		expect(generatedCss).toContain('\t--calm-ui-lang: "en";');
 
-		// Offline single-file HTML export must strip secrets cleanly
+		// Execute the copied Mac apply command against a sandboxed fake HOME (when /usr/bin/perl is present)
+		if (existsSync("/usr/bin/perl")) {
+			const fakeHome = join(tempDir, "fake-home");
+			mkdirSync(fakeHome, { recursive: true });
+			const missingOut = execFileSync("bash", ["-c", macCmd], {
+				env: { ...process.env, HOME: fakeHome },
+				encoding: "utf8",
+			});
+			expect(missingOut).toContain("Folio is not installed yet");
+
+			const fakeThemeDir = join(
+				fakeHome,
+				"Library/Containers/com.ranchero.NetNewsWire-Evergreen/Data/Library/Application Support/NetNewsWire/Themes/Folio.nnwtheme",
+			);
+			mkdirSync(fakeThemeDir, { recursive: true });
+			const fakeCssPath = join(fakeThemeDir, "stylesheet.css");
+			copyFileSync(resolve(root, "Folio.nnwtheme/stylesheet.css"), fakeCssPath);
+
+			const appliedOut = execFileSync("bash", ["-c", macCmd], {
+				env: { ...process.env, HOME: fakeHome },
+				encoding: "utf8",
+			});
+			expect(appliedOut).toContain("Folio settings applied");
+			expect(readFileSync(fakeCssPath, "utf8")).toBe(generatedCss);
+		}
+
+		// Offline single-file HTML export must strip secrets cleanly and hide modal
 		await page.locator("#privacyToggle").click();
 		const [offlineDownload] = await Promise.all([
 			page.waitForEvent("download"),
@@ -170,6 +231,7 @@ test("@webkit generates a valid Folio.nnwtheme.zip locally with zero network req
 		await page.reload();
 		await expect(page.locator("#endpointInput")).toHaveValue("https://api.deepseek.com");
 		await expect(page.locator("#modelInput")).toHaveValue("deepseek-chat");
+		await page.locator("#moreOptions > summary").click();
 		await expect(page.locator("#targetInput")).toHaveValue("日本語");
 		await expect(page.locator("#apiKeyInput")).toHaveValue("");
 		await expect(page.locator("#raindropInput")).toHaveValue("");
@@ -191,5 +253,32 @@ test("@webkit generates a valid Folio.nnwtheme.zip locally with zero network req
 		expect(unexpectedRequests).toEqual([]);
 	} finally {
 		rmSync(tempDir, { recursive: true, force: true });
+	}
+});
+
+test("@webkit hides the Mac-only terminal shortcut cleanly on iPhone Safari", async ({ browser }) => {
+	const ctx = await browser.newContext({
+		viewport: { width: 390, height: 844 },
+		userAgent:
+			"Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+	});
+	try {
+		const page = await ctx.newPage();
+		await page.route("**/*", async (route) => {
+			if (route.request().url() === CONFIG_URL) {
+				await route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: builtHtml });
+				return;
+			}
+			await route.abort();
+		});
+		await page.goto(CONFIG_URL);
+		await expect(page.locator("#directInstallLink")).toBeVisible();
+		await expect(page.locator("#downloadZipBtn")).toBeVisible();
+		await expect(page.locator("#copyMacCmdBtn")).toBeHidden();
+		await expect(page.locator("#macCmdHint")).toBeHidden();
+		await page.locator("#openStepsBtn").click();
+		await expect(page.locator("#installModalSteps")).toContainText("tap Folio.nnwtheme.zip once");
+	} finally {
+		await ctx.close();
 	}
 });
