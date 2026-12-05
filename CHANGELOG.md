@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.2 - 2026-12-04
+
+- **Locked horizontal viewport on iPhone & iPad**: eliminated mobile horizontal
+  page panning and wobble across articles and the Install Hub (`overflow-x:
+  clip`, `overscroll-behavior-x: none`, `touch-action: pan-y pinch-zoom` on
+  compact viewports), while automatically wrapping bare feed `<table>` elements
+  in `.nnw-overflow`, constraining embedded `<svg>`, `<canvas>`, `<embed>`, and
+  `<math>` blocks to the reading column, and breaking long URLs and inline
+  `<code>` strings cleanly. Wide tables and code blocks continue scrolling
+  smoothly inside their own containers.
+- **Refined minimalist `1.5px` stroke iconography**: unified every icon across
+  Folio's in-article toolbar, highlights bar, notes drawer, Knowledge Diagram
+  Studio, code copy button, lightbox, and Web Install Hub onto a lighter,
+  optically balanced geometric stroke system, including live `eye` / `eye-off`
+  toggles on password fields and distinct icons for 1-tap app launch vs ZIP
+  download.
+- Theme version 4.
+
 ## 1.1.1 - 2026-11-30
 
 - **Automatic system-language UI by default**: fresh unconfigured installs

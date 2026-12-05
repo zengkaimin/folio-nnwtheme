@@ -751,11 +751,13 @@ test.describe("on iPad with Apple Pencil", () => {
 		expect(prompts[0]).toContain("narrow phone screen");
 
 		// Controls stay on one compact strip (~38px); workspace stacks cleanly vertically on phones.
-		const controlsBox = await modal.locator(".calmDiagramControls").boundingBox();
-		const visualBox = await modal.locator(".calmDiagramVisual").boundingBox();
-		const asideBox = await modal.locator(".calmDiagramAside").boundingBox();
-		const workspaceBox = await modal.locator(".calmDiagramWorkspace").boundingBox();
-		const citeBox = await modal.locator(".calmCite").first().boundingBox();
+		const { controlsBox, visualBox, asideBox, workspaceBox, citeBox } = await modal.evaluate((el) => ({
+			controlsBox: el.querySelector(".calmDiagramControls").getBoundingClientRect().toJSON(),
+			visualBox: el.querySelector(".calmDiagramVisual").getBoundingClientRect().toJSON(),
+			asideBox: el.querySelector(".calmDiagramAside").getBoundingClientRect().toJSON(),
+			workspaceBox: el.querySelector(".calmDiagramWorkspace").getBoundingClientRect().toJSON(),
+			citeBox: el.querySelector(".calmCite").getBoundingClientRect().toJSON(),
+		}));
 		expect(controlsBox.height).toBeLessThan(56);
 		expect(asideBox.y).toBeGreaterThanOrEqual(visualBox.y + visualBox.height - 2);
 		expect(workspaceBox.height).toBeGreaterThan(420);

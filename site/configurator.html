@@ -75,9 +75,18 @@
 
 		*, *::before, *::after { box-sizing: border-box; }
 
+		html {
+			overflow-x: hidden;
+			overflow-x: clip;
+			overscroll-behavior-x: none;
+		}
+
 		html, body {
 			margin: 0;
 			padding: 0;
+			max-width: 100%;
+			overflow-x: clip;
+			overscroll-behavior-x: none;
 			background: var(--paper);
 			color: var(--ink);
 			font-family: var(--sans);
@@ -182,11 +191,11 @@
 			transition: background 140ms var(--ease), border-color 140ms var(--ease);
 		}
 		.privacyPill svg {
-			width: 14px;
-			height: 14px;
+			width: 14.5px;
+			height: 14.5px;
 			stroke: var(--brand);
 			fill: none;
-			stroke-width: 1.8;
+			stroke-width: 1.5;
 			stroke-linecap: round;
 			stroke-linejoin: round;
 			flex-shrink: 0;
@@ -233,7 +242,15 @@
 			color: var(--muted);
 			transition: background 140ms var(--ease), color 140ms var(--ease);
 		}
-		.iconLink svg { width: 16px; height: 16px; fill: currentColor; }
+		.iconLink svg {
+			width: 15.5px;
+			height: 15.5px;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 1.5;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
 		@media (hover: hover) {
 			.iconLink:hover { background: var(--sand); color: var(--ink); text-decoration: none; }
 		}
@@ -573,11 +590,11 @@
 		}
 		details.moreCard > summary::-webkit-details-marker { display: none; }
 		details.moreCard > summary svg {
-			width: 16px;
-			height: 16px;
+			width: 15px;
+			height: 15px;
 			stroke: var(--muted);
 			fill: none;
-			stroke-width: 1.8;
+			stroke-width: 1.5;
 			stroke-linecap: round;
 			stroke-linejoin: round;
 			transition: transform 160ms var(--ease);
@@ -657,11 +674,11 @@
 		}
 		.btn:disabled { opacity: 0.55; cursor: not-allowed; }
 		.btn svg {
-			width: 15px;
-			height: 15px;
+			width: 15.5px;
+			height: 15.5px;
 			stroke: currentColor;
 			fill: none;
-			stroke-width: 1.8;
+			stroke-width: 1.5;
 			stroke-linecap: round;
 			stroke-linejoin: round;
 			flex-shrink: 0;
@@ -823,11 +840,27 @@
 			color: var(--muted);
 		}
 		details.helpDetails summary {
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
 			cursor: pointer;
 			color: var(--brand);
 			font-weight: 500;
+			list-style: none;
 			user-select: none;
 		}
+		details.helpDetails summary::-webkit-details-marker { display: none; }
+		details.helpDetails summary svg {
+			width: 13px;
+			height: 13px;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 1.5;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+			transition: transform 150ms var(--ease);
+		}
+		details.helpDetails[open] summary svg { transform: rotate(90deg); }
 		details.helpDetails ol {
 			margin: 8px 0 0;
 			padding-left: 18px;
@@ -981,11 +1014,11 @@
 		<header class="topbar">
 			<div class="brandBlock">
 				<h1 class="brandTitle">Folio</h1>
-				<span class="versionTag" id="versionTag">v1.1.1</span>
+				<span class="versionTag" id="versionTag">v1.1.2</span>
 			</div>
 			<div class="topActions">
 				<button type="button" class="privacyPill" id="privacyToggle" aria-expanded="false" aria-controls="privacyDrawer">
-					<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>
+					<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="7.5" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>
 					<span data-t="privacyPill">100% Local · Offline Ready</span>
 				</button>
 				<div class="langSwitch" role="group" aria-label="Language">
@@ -993,7 +1026,7 @@
 					<button type="button" data-page-lang="zh" aria-pressed="false">中文</button>
 				</div>
 				<a class="iconLink" href="https://github.com/zengkaimin/folio-nnwtheme" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.23 1.84 1.23 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
 				</a>
 			</div>
 		</header>
@@ -1016,7 +1049,7 @@
 			<div class="privacyDrawerFoot">
 				<span data-t="privFoot">Open source and fully auditable line by line.</span>
 				<button type="button" class="btn btnGhost" id="saveOfflineTop">
-					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-3.2-3.2M10 12l3.2-3.2M4 15.5h12"/></svg>
+					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v8.75m0 0-3.25-3.25M10 12.25l3.25-3.25"/><path d="M3.75 13.75v1a1.75 1.75 0 0 0 1.75 1.75h9a1.75 1.75 0 0 0 1.75-1.75v-1"/></svg>
 					<span data-t="btnSaveOffline">Save Offline Single-File (.html)</span>
 				</button>
 			</div>
@@ -1036,7 +1069,7 @@
 			</div>
 			<div class="quickInstallActions">
 				<a class="btn btnPrimary" id="directInstallLink" href="netnewswire://theme/add?url=https%3A%2F%2Fgithub.com%2Fzengkaimin%2Ffolio-nnwtheme%2Freleases%2Flatest%2Fdownload%2FFolio.nnwtheme.zip">
-					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5m0 0-3.5-3.5M10 12.5l3.5-3.5M4 16h12"/></svg>
+					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 3.75h4.75v4.75M16 4l-6.25 6.25"/><path d="M16.25 11.25v3.25a1.75 1.75 0 0 1-1.75 1.75H5.5a1.75 1.75 0 0 1-1.75-1.75V5.5A1.75 1.75 0 0 1 5.5 3.75h3.25"/></svg>
 					<span data-t="btnDirectInstall">Install in NetNewsWire</span>
 				</a>
 				<span class="quickHint" data-t="quickHint">Mac · iPhone · iPad (choose Folio in Settings)</span>
@@ -1070,8 +1103,8 @@
 						<label for="apiKeyInput" data-t="labelKey">API Key</label>
 						<div class="inputGroup">
 							<input type="password" id="apiKeyInput" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-...">
-							<button type="button" class="btn btnIcon" id="toggleApiKey" aria-label="Show or hide API Key" title="Show / Hide">
-								<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5Z"/><circle cx="10" cy="10" r="2.2"/></svg>
+							<button type="button" class="btn btnIcon" id="toggleApiKey" aria-label="Show or hide API Key" title="Show / Hide" aria-pressed="false">
+								<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.25 10c1.35-3.35 4.4-5.5 7.75-5.5s6.4 2.15 7.75 5.5c-1.35 3.35-4.4 5.5-7.75 5.5S3.6 13.35 2.25 10Z"/><circle cx="10" cy="10" r="2.25"/></svg>
 							</button>
 						</div>
 						<p class="fieldHint" data-t="hintKey">Injected locally in your browser only. Never uploaded and not saved by default.</p>
@@ -1106,12 +1139,12 @@
 						<label for="raindropInput" data-t="labelRaindrop">Raindrop Test Token</label>
 						<div class="inputGroup">
 							<input type="password" id="raindropInput" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Leave blank to disable highlights" data-t-placeholder="phRaindrop">
-							<button type="button" class="btn btnIcon" id="toggleRaindrop" aria-label="Show or hide Token" title="Show / Hide">
-								<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5Z"/><circle cx="10" cy="10" r="2.2"/></svg>
+							<button type="button" class="btn btnIcon" id="toggleRaindrop" aria-label="Show or hide Token" title="Show / Hide" aria-pressed="false">
+								<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.25 10c1.35-3.35 4.4-5.5 7.75-5.5s6.4 2.15 7.75 5.5c-1.35 3.35-4.4 5.5-7.75 5.5S3.6 13.35 2.25 10Z"/><circle cx="10" cy="10" r="2.25"/></svg>
 							</button>
 						</div>
 						<details class="helpDetails">
-							<summary data-t="raindropHelpSummary">How to get a Test Token (30 sec)</summary>
+							<summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.75 5.75 4.5 4.25-4.5 4.25"/></svg><span data-t="raindropHelpSummary">How to get a Test Token (30 sec)</span></summary>
 							<ol>
 								<li data-t="raindropStep1">Open <a href="https://app.raindrop.io/settings/integrations" target="_blank" rel="noopener noreferrer">Raindrop Settings → Integrations</a></li>
 								<li data-t="raindropStep2">Click <strong>Create new app</strong>, give it any name (e.g. <code>Folio</code>), and save</li>
@@ -1125,7 +1158,7 @@
 				<details class="moreCard" id="moreOptions">
 					<summary>
 						<span data-t="moreSummary">Language, Diagram Lens &amp; Import Old Config</span>
-						<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 7.5 10 12l4.5-4.5"/></svg>
+						<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
 					</summary>
 					<div class="moreBody">
 						<div class="importRow">
@@ -1175,7 +1208,7 @@
 					</div>
 
 					<ul class="summaryList" id="summaryList">
-						<li><span class="summaryKey" data-t="sumTheme">Theme</span><span class="summaryVal" id="sumVersion">Folio v1.1.1</span></li>
+						<li><span class="summaryKey" data-t="sumTheme">Theme</span><span class="summaryVal" id="sumVersion">Folio v1.1.2</span></li>
 						<li><span class="summaryKey" data-t="sumUi">UI Language</span><span class="summaryVal" id="sumUiVal">Follow System</span></li>
 						<li><span class="summaryKey" data-t="sumAi">AI Translation</span><span class="summaryVal is-muted" id="sumAiVal">Not set (Reading only)</span></li>
 						<li><span class="summaryKey" data-t="sumRaindrop">Highlights</span><span class="summaryVal is-muted" id="sumRaindropVal">Disabled</span></li>
@@ -1184,20 +1217,20 @@
 					<div class="statusBanner" id="validationStatus" role="alert" hidden></div>
 
 					<button type="button" class="btn btnPrimary btnFull" id="downloadZipBtn">
-						<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5m0 0-3.5-3.5M10 12.5l3.5-3.5M4 16h12"/></svg>
+						<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v8.75m0 0-3.25-3.25M10 12.25l3.25-3.25"/><path d="M3.75 13.75v1a1.75 1.75 0 0 0 1.75 1.75h9a1.75 1.75 0 0 0 1.75-1.75v-1"/></svg>
 						<span id="downloadBtnText" data-t="btnDownloadZip">Download Folio.nnwtheme.zip</span>
 					</button>
 
 					<!-- Express Mac 1-line command: applies directly to already-installed Folio without redownloading -->
 					<button type="button" class="btn btnSubtleBrand" id="copyMacCmdBtn">
-						<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 6.5 8 10l-3.5 3.5M10 13.5h5.5"/></svg>
+						<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.75" y="3.75" width="14.5" height="12.5" rx="2.25"/><path d="m6.25 8 2.5 2.25-2.5 2.25M10.25 12.5h3.25"/></svg>
 						<span id="copyMacCmdText" data-t="btnCopyMacCmd">Mac: Copy 1-Line Apply Command</span>
 					</button>
 					<p class="fieldHint" id="macCmdHint" style="margin-top:6px;" data-t="macCmdHint">Already installed Folio on Mac? Paste in Terminal to apply settings directly—no unzipping needed.</p>
 
 					<div class="secondaryRow">
 						<button type="button" class="btn btnGhost" id="copyCssBtn">
-							<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="1.8"/><path d="M13 7V5a1.8 1.8 0 0 0-1.8-1.8H5.8A1.8 1.8 0 0 0 4 5v7.2A1.8 1.8 0 0 0 5.8 14H7"/></svg>
+							<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7.25" y="7.25" width="8.75" height="8.75" rx="1.75"/><path d="M4.75 12.75A1.75 1.75 0 0 1 3.75 11V5.5A1.75 1.75 0 0 1 5.5 3.75H11c.75 0 1.4.47 1.65 1.15"/></svg>
 							<span id="copyCssText" data-t="btnCopyCss">Copy CSS Block</span>
 						</button>
 						<button type="button" class="btn btnGhost" id="previewCssBtn" aria-expanded="false" aria-controls="cssPreview" data-t="btnPreviewCss">Preview</button>
@@ -1238,7 +1271,7 @@
 			<div class="modalHead">
 				<h3 id="installModalTitle" data-t="modalTitle">Downloaded! Next steps</h3>
 				<button type="button" class="btn btnIcon" id="installModalClose" aria-label="Close">
-					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5 14.5 14.5M14.5 5.5 5.5 14.5"/></svg>
+					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6 14 14M14 6 6 14"/></svg>
 				</button>
 			</div>
 			<p class="modalLead" id="installModalLead"></p>
@@ -2115,7 +2148,14 @@
 					inp.removeAttribute("checked");
 				} else {
 					inp.removeAttribute("value");
+					if (inp.id === "apiKeyInput" || inp.id === "raindropInput") {
+						inp.setAttribute("type", "password");
+					}
 				}
+			});
+			clone.querySelectorAll("#toggleApiKey, #toggleRaindrop").forEach(function (btn) {
+				btn.setAttribute("aria-pressed", "false");
+				btn.innerHTML = ICON_EYE;
 			});
 			var statusNodes = clone.querySelectorAll(".statusBanner, .modelList, #cssPreview, #privacyDrawer, #installModal");
 			statusNodes.forEach(function (node) {
@@ -2288,11 +2328,15 @@
 			renderSummary();
 		});
 
+		var ICON_EYE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.25 10c1.35-3.35 4.4-5.5 7.75-5.5s6.4 2.15 7.75 5.5c-1.35 3.35-4.4 5.5-7.75 5.5S3.6 13.35 2.25 10Z"/><circle cx="10" cy="10" r="2.25"/></svg>';
+		var ICON_EYE_OFF = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.85 4.6A8.1 8.1 0 0 1 10 4.5c3.35 0 6.4 2.15 7.75 5.5a8.8 8.8 0 0 1-1.62 2.52"/><path d="M5.62 5.65A8.85 8.85 0 0 0 2.25 10c1.35 3.35 4.4 5.5 7.75 5.5 1.62 0 3.15-.5 4.42-1.38"/><path d="M11.6 11.6a2.25 2.25 0 0 1-3.2-3.2"/><path d="M3.25 3.25 16.75 16.75"/></svg>';
+
 		function wirePasswordToggle(btn, input) {
 			btn.addEventListener("click", function () {
 				var reveal = input.type === "password";
 				input.type = reveal ? "text" : "password";
 				btn.setAttribute("aria-pressed", String(reveal));
+				btn.innerHTML = reveal ? ICON_EYE_OFF : ICON_EYE;
 			});
 		}
 		wirePasswordToggle(el.toggleApiKey, el.apiKeyInput);

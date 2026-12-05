@@ -135,6 +135,13 @@ test("@webkit installs via 1-tap link, generates valid local zip + post-download
 	await page.locator('[data-target="日本語"]').click();
 	await page.locator('[data-diagram="causal"]').click();
 	await page.locator("#apiKeyInput").fill('sk-secret-"test"');
+	await expect(page.locator("#toggleApiKey svg circle")).toHaveCount(1);
+	await page.locator("#toggleApiKey").click();
+	await expect(page.locator("#apiKeyInput")).toHaveAttribute("type", "text");
+	await expect(page.locator("#toggleApiKey svg circle")).toHaveCount(0);
+	await page.locator("#toggleApiKey").click();
+	await expect(page.locator("#apiKeyInput")).toHaveAttribute("type", "password");
+	await expect(page.locator("#toggleApiKey svg circle")).toHaveCount(1);
 	await expect(page.locator("#sumAiVal")).toHaveText("DeepSeek · deepseek-chat → 日本語");
 	await page.locator("#raindropInput").fill("rd-token-999");
 
@@ -276,6 +283,13 @@ test("@webkit hides the Mac-only terminal shortcut cleanly on iPhone Safari", as
 		await expect(page.locator("#downloadZipBtn")).toBeVisible();
 		await expect(page.locator("#copyMacCmdBtn")).toBeHidden();
 		await expect(page.locator("#macCmdHint")).toBeHidden();
+		const widths = await page.evaluate(() => ({
+			vw: document.documentElement.clientWidth,
+			docW: document.documentElement.scrollWidth,
+			bodyW: document.body.scrollWidth,
+		}));
+		expect(widths.docW).toBe(widths.vw);
+		expect(widths.bodyW).toBe(widths.vw);
 		await page.locator("#openStepsBtn").click();
 		await expect(page.locator("#installModalSteps")).toContainText("tap Folio.nnwtheme.zip once");
 	} finally {

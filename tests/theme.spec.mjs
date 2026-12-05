@@ -474,3 +474,53 @@ test("@webkit adds a one-click copy button to code blocks and opens a zoomable i
 	await expect(lightbox).toBeHidden();
 	await expect(page.locator("html")).not.toHaveClass(/calmLightboxOpen/);
 });
+
+test("@webkit prevents mobile horizontal page panning while keeping wide tables and code blocks scrollable inside their own boxes", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await loadFixture(page, {
+		paragraphCount: 16,
+		html: `
+			<p>Inline code <code>~/Library/Containers/com.ranchero.NetNewsWire-Evergreen/Data/Library/Application_Support/NetNewsWire/Themes/Folio.nnwtheme/stylesheet.css</code> and long URL <a href="#">https://github.com/Ranchero-Software/NetNewsWire/blob/main/Shared/ArticleRendering/stylesheet.css#L100-L250</a>.</p>
+			<table id="raw-feed-table">
+				<thead><tr><th>Provider</th><th>Default Endpoint URL</th><th>Recommended Model</th><th>Streaming</th><th>Notes</th></tr></thead>
+				<tbody><tr><td>OpenRouter</td><td>https://openrouter.ai/api/v1/chat/completions</td><td>anthropic/claude-sonnet-4</td><td>Yes (SSE)</td><td>Supports CORS</td></tr></tbody>
+			</table>
+			<pre id="wide-code"><code>const veryLongLineOfCode = "https://github.com/zengkaimin/folio-nnwtheme/releases/latest/download/Folio.nnwtheme.zip?cachebust=1234567890";</code></pre>
+			<svg id="wide-svg" width="680" height="120" viewBox="0 0 680 120"><rect width="680" height="120" fill="#d8d5c8"/></svg>
+			<div style="width: 1200px; position: relative;">Rogue wide feed block</div>
+		`,
+	});
+
+	const state = await page.evaluate(() => {
+		window.scrollTo({ left: 220, top: 180, behavior: "instant" });
+		const rawTable = document.getElementById("raw-feed-table");
+		const tableWrap = rawTable.parentElement;
+		const wideCode = document.getElementById("wide-code");
+		const wideSvg = document.getElementById("wide-svg").getBoundingClientRect();
+		const copySvg = document.querySelector(".calmCodeCopy svg").getBoundingClientRect();
+		return {
+			viewport: document.documentElement.clientWidth,
+			docScrollWidth: document.documentElement.scrollWidth,
+			bodyScrollWidth: document.body.scrollWidth,
+			scrollX: window.scrollX,
+			scrollY: Math.round(window.scrollY),
+			tableWrapperClass: tableWrap.className,
+			tableScrollsInternally: tableWrap.scrollWidth > tableWrap.clientWidth,
+			codeScrollsInternally: wideCode.scrollWidth > wideCode.clientWidth,
+			svgFitsColumn: wideSvg.right <= document.documentElement.clientWidth,
+			copyIconIntact: Math.round(copySvg.width) >= 14 && Math.round(copySvg.width) <= 17,
+		};
+	});
+
+	expect(state.docScrollWidth).toBe(state.viewport);
+	expect(state.bodyScrollWidth).toBe(state.viewport);
+	expect(state.scrollX).toBe(0);
+	expect(state.scrollY).toBe(180);
+	expect(state.tableWrapperClass).toBe("nnw-overflow");
+	expect(state.tableScrollsInternally).toBe(true);
+	expect(state.codeScrollsInternally).toBe(true);
+	expect(state.svgFitsColumn).toBe(true);
+	expect(state.copyIconIntact).toBe(true);
+});

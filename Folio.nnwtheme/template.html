@@ -49,28 +49,28 @@ body: The body of the article.
 			<div class="calmTranslateControls">
 				<button type="button" class="calmTranslateToggle" id="calmTranslateStart" aria-label="双语对照" title="双语对照">
 					<span class="calmTranslateGlyph" aria-hidden="true">
-						<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.25 5.5h6.75M6.6 3.5v2M8.75 5.5c-.6 2.55-2.1 4.6-4.75 5.85M5.1 7.45c.85 1.35 2.05 2.5 3.65 3.4"/><path d="M10.8 16.5 13.75 9.25 16.7 16.5M11.8 14.1h3.9"/></svg>
+						<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.25h6.5M6.25 3.25v2M8.1 5.25c-.55 2.45-1.95 4.4-4.35 5.55M4.9 7.15c.8 1.2 1.9 2.25 3.35 3.05"/><path d="m11.1 16.25 2.65-6.5 2.65 6.5M12 14h3.5"/></svg>
 					</span>
 					<span class="calmTranslateLabel" id="calmTranslateLabel" aria-hidden="true">双语对照</span>
 				</button>
 				<button type="button" class="calmTranslateMode" id="calmTranslateOnly" aria-label="仅看译文" title="仅看译文" aria-pressed="false" hidden>
 					<span class="calmTranslateModeGlyph" aria-hidden="true">
-						<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.75 3.75H5.25a1.5 1.5 0 0 0-1.5 1.5v1.5M13.25 3.75h1.5a1.5 1.5 0 0 1 1.5 1.5v1.5M6.75 16.25H5.25a1.5 1.5 0 0 1-1.5-1.5v-1.5M13.25 16.25h1.5a1.5 1.5 0 0 0 1.5-1.5v-1.5"/><path d="M7 8.4h6M7 11.6h4"/></svg>
+						<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.75" y="3.25" width="12.5" height="13.5" rx="2.2"/><path d="M6.75 7.75h6.5M6.75 11.25h4.25"/></svg>
 					</span>
 				</button>
 				<button type="button" class="calmTranslateMode" id="calmSummaryToggle" aria-label="生成速览" title="生成速览" aria-expanded="false" hidden>
 					<span class="calmTranslateModeGlyph" aria-hidden="true">
-						<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.25 3.25 7.1 5.4l2.15.85-2.15.85-.85 2.15-.85-2.15L3.25 6.25l2.15-.85z"/><path d="M11.25 6.25h5.5M4.25 12h12.5M4.25 15.5h8.75"/></svg>
+						<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5c.2 1.55.95 2.3 2.5 2.5-1.55.2-2.3.95-2.5 2.5-.2-1.55-.95-2.3-2.5-2.5 1.55-.2 2.3-.95 2.5-2.5Z"/><path d="M11.25 6h5M4.25 11.25h12M4.25 14.75h8"/></svg>
 					</span>
 				</button>
 				<button type="button" class="calmTranslateIcon" id="calmHighlightLoad" aria-label="载入 Raindrop 高亮" title="载入 Raindrop 高亮" hidden>
-					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.4 3.1 4.5 4.5-6.2 6.2-4.5-4.5z"/><path d="m6.2 9.3-1.6 3.8 2.3 2.3 3.8-1.6"/><path d="M3 17.25h7.5"/></svg>
+					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m13.25 3.75 3 3-6.75 6.75-3.5.5.5-3.5Z"/><path d="M4 16.5h12"/></svg>
 				</button>
 				<button type="button" class="calmTranslateIcon calmHighlightCount" id="calmHighlightList" aria-label="查看高亮清单" title="查看高亮清单" aria-expanded="false" hidden>
 					<span class="calmHighlightBadge" id="calmHighlightCount" aria-hidden="true">0</span>
 				</button>
 				<button type="button" class="calmTranslateIcon" id="calmTranslateSettings" aria-label="翻译设置" title="翻译设置" aria-expanded="false" aria-controls="calmTranslatePanel">
-					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 6.5h7M15.5 6.5h1M3.5 13.5h1M9.5 13.5h7"/><circle cx="13" cy="6.5" r="2"/><circle cx="7" cy="13.5" r="2"/></svg>
+					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h5M13.5 7h3M3.5 13h3M11.5 13h5"/><circle cx="11" cy="7" r="1.75"/><circle cx="9" cy="13" r="1.75"/></svg>
 				</button>
 			</div>
 			<div class="calmTranslateTray">
@@ -86,7 +86,7 @@ body: The body of the article.
 						<div class="calmTranslateCombo">
 							<input id="calmTranslateModel" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="calmTranslateModels" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="gpt-4o-mini">
 							<button type="button" class="calmTranslateIcon" id="calmTranslateRefresh" aria-label="获取模型列表" title="获取模型列表">
-								<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3"/><path d="M16.2 3.8v3.4h-3.4"/></svg>
+								<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.75 10a5.75 5.75 0 1 1-1.68-4.07"/><path d="M15.75 3.75v2.75H13"/></svg>
 							</button>
 							<ul class="calmTranslateModels" id="calmTranslateModels" role="listbox" aria-label="可用模型" hidden></ul>
 						</div>
@@ -125,7 +125,7 @@ body: The body of the article.
 
 <footer class="calmFooter" id="calmFooter" hidden>
 	<button type="button" class="calmFooterSettings" id="calmTranslateSettingsFooter" aria-expanded="false" aria-controls="calmTranslatePanel">
-		<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 6.5h7M15.5 6.5h1M3.5 13.5h1M9.5 13.5h7"/><circle cx="13" cy="6.5" r="2"/><circle cx="7" cy="13.5" r="2"/></svg>
+		<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h5M13.5 7h3M3.5 13h3M11.5 13h5"/><circle cx="11" cy="7" r="1.75"/><circle cx="9" cy="13" r="1.75"/></svg>
 		<span data-i18n="footerSettings">翻译与高亮设置</span>
 	</button>
 </footer>
@@ -852,6 +852,26 @@ body: The body of the article.
 		}
 	}
 
+	// NetNewsWire only wraps some tables in .nnw-overflow. Wrap any remaining
+	// top-level feed tables so wide columns scroll inside their own box instead
+	// of pushing the article page sideways on iPhone or iPad.
+	function wrapBareTables() {
+		if (!body) {
+			return;
+		}
+		Array.prototype.forEach.call(body.querySelectorAll("table"), function (table) {
+			var parent = table.parentElement;
+			if (!parent || (parent.closest && parent.closest(".nnw-overflow, table, [class*='newsfoot']"))) {
+				return;
+			}
+			var wrap = document.createElement("div");
+			wrap.className = "nnw-overflow";
+			parent.insertBefore(wrap, table);
+			wrap.appendChild(table);
+		});
+	}
+
+	wrapBareTables();
 	hideBlankBlocks();
 	normalizeMetadata();
 	hideEmptyExternalLink();
@@ -3378,9 +3398,9 @@ body: The body of the article.
 		});
 		tools.insertAdjacentHTML("beforeend",
 			"<button type=\"button\" class=\"calmHighlightAction\" data-action=\"note\" aria-label=\"批注\" title=\"批注\" aria-expanded=\"false\">" +
-			"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3.75 5.25h7.5M3.75 9h5M3.75 12.75h3.5\"/><path d=\"m14.1 7.4 2.5 2.5-5.4 5.4-3.1.6.6-3.1z\"/></svg></button>" +
+			"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10.5 4.25H5.75A1.5 1.5 0 0 0 4.25 5.75v8.5a1.5 1.5 0 0 0 1.5 1.5h8.5a1.5 1.5 0 0 0 1.5-1.5V9.5\"/><path d=\"m13.75 3.75 2.5 2.5-5.75 5.75-2.75.25.25-2.75Z\"/></svg></button>" +
 			"<button type=\"button\" class=\"calmHighlightAction\" data-action=\"delete\" aria-label=\"删除高亮\" title=\"删除高亮\">" +
-			"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3.75 5.75h12.5M8 5.75v-1.5h4v1.5\"/><path d=\"m5.5 5.75.65 9.6a1.25 1.25 0 0 0 1.25 1.15h5.2a1.25 1.25 0 0 0 1.25-1.15l.65-9.6M8.5 9v4.25M11.5 9v4.25\"/></svg></button>");
+			"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4.5 5.75h11M8 5.75V4.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.25M6.25 5.75l.55 9a1.25 1.25 0 0 0 1.25 1.15h3.9a1.25 1.25 0 0 0 1.25-1.15l.55-9\"/></svg></button>");
 		var note = document.createElement("form");
 		note.className = "calmHighlightNote";
 		note.hidden = true;
@@ -3437,7 +3457,7 @@ body: The body of the article.
 		dialog.innerHTML = "<div class=\"calmHighlightsHeader\">" +
 			"<div class=\"calmHighlightsTitle\"></div>" +
 			"<button type=\"button\" class=\"calmHighlightsClose\" aria-label=\"关闭\" title=\"关闭\">" +
-			"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5.5 5.5 14.5 14.5M14.5 5.5 5.5 14.5\"/></svg></button></div>" +
+			"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M6 6 14 14M14 6 6 14\"/></svg></button></div>" +
 			"<div class=\"calmHighlightsActions\">" +
 			"<button type=\"button\" class=\"calmHighlightsDiagram\" aria-label=\"AI 知识图解\" title=\"用 AI 把高亮整理为思维导图或合适图解\">AI 图解</button>" +
 			"<button type=\"button\" class=\"calmHighlightsExport\">复制 Markdown</button></div>" +
@@ -3546,7 +3566,7 @@ body: The body of the article.
 			"<div class=\"calmDiagramHeadActions\">" +
 			"<button type=\"button\" class=\"calmDiagramSave\" data-action=\"copy-note\" title=\"把主线、图解与深挖记录复制为 Obsidian Markdown\" disabled>复制笔记</button>" +
 			"<button type=\"button\" class=\"calmDiagramClose\" aria-label=\"关闭图解\" title=\"关闭图解\">" +
-			"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5.5 5.5 14.5 14.5M14.5 5.5 5.5 14.5\"/></svg></button></div></div>" +
+			"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M6 6 14 14M14 6 6 14\"/></svg></button></div></div>" +
 			"<div class=\"calmDiagramBody\">" +
 			"<div class=\"calmDiagramState\" hidden><span class=\"calmDiagramStateText\"></span>" +
 			"<button type=\"button\" class=\"calmDiagramStop\" data-action=\"stop\" hidden>停止</button></div>" +
@@ -3560,11 +3580,11 @@ body: The body of the article.
 			"<span class=\"calmDiagramHint\">点节点深挖 · 点空白放大</span>" +
 			"<span class=\"calmDiagramTools\">" +
 			"<button type=\"button\" data-action=\"zoom\" aria-label=\"放大查看\" title=\"放大查看\" disabled>" +
-			"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M11.75 3.75h4.5v4.5M8.25 16.25h-4.5v-4.5M16.25 3.75l-5 5M3.75 16.25l5-5\"/></svg></button>" +
+			"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M12.25 4.25h3.5v3.5M7.75 15.75h-3.5v-3.5M15.75 4.25l-4.5 4.5M4.25 15.75l4.5-4.5\"/></svg></button>" +
 			"<button type=\"button\" data-action=\"copy\" aria-label=\"复制 Mermaid 源码\" title=\"复制 Mermaid 源码\" disabled>" +
-			"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"m7 6-4 4 4 4M13 6l4 4-4 4\"/></svg></button>" +
+			"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M7.25 6.5 3.75 10l3.5 3.5M12.75 6.5l3.5 3.5-3.5 3.5\"/></svg></button>" +
 			"<button type=\"button\" data-action=\"regen\" aria-label=\"重新生成\" title=\"重新生成\">" +
-			"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M16 10a6 6 0 1 1-1.8-4.3\"/><path d=\"M16.2 3.8v3.4h-3.4\"/></svg></button>" +
+			"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M15.75 10a5.75 5.75 0 1 1-1.68-4.07\"/><path d=\"M15.75 3.75v2.75H13\"/></svg></button>" +
 			"</span></div></div>" +
 			"<div class=\"calmDiagramAside\">" +
 			"<div class=\"calmDiagramNotes\">" +
@@ -3911,7 +3931,7 @@ body: The body of the article.
 				var text = document.createElement("span");
 				text.textContent = spark;
 				btn.appendChild(text);
-				btn.insertAdjacentHTML("beforeend", "<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"m8 5.5 4.5 4.5L8 14.5\"/></svg>");
+				btn.insertAdjacentHTML("beforeend", "<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"m8.25 6 4 4-4 4\"/></svg>");
 				btn.addEventListener("click", function () {
 					runInquiry({
 						kind: "extend",
@@ -4694,7 +4714,7 @@ body: The body of the article.
 			delBtn.className = "calmSheetDelete";
 			delBtn.setAttribute("aria-label", tr("hlDelete"));
 			delBtn.title = tr("hlDelete");
-			delBtn.innerHTML = "<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4.5 6h11M8 6V4.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V6M6.5 6l.6 9.5a1 1 0 0 0 1 .9h3.8a1 1 0 0 0 1-.9L13.5 6\"/></svg>";
+			delBtn.innerHTML = "<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4.5 5.75h11M8 5.75V4.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.25M6.25 5.75l.55 9a1.25 1.25 0 0 0 1.25 1.15h3.9a1.25 1.25 0 0 0 1.25-1.15l.55-9\"/></svg>";
 			foot.appendChild(delBtn);
 
 			cardEl.appendChild(foot);
@@ -6539,8 +6559,8 @@ body: The body of the article.
 		return;
 	}
 
-	var COPY_ICON = "<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><rect x=\"7\" y=\"7\" width=\"9.5\" height=\"9.5\" rx=\"2\"/><path d=\"M4.5 13h-.75A1.75 1.75 0 0 1 2 11.25v-7.5C2 2.78 2.78 2 3.75 2h7.5C12.22 2 13 2.78 13 3.75v.75\"/></svg>";
-	var CHECK_ICON = "<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"m4.5 10.5 3.6 3.6 7.4-8\"/></svg>";
+	var COPY_ICON = "<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><rect x=\"7.25\" y=\"7.25\" width=\"8.75\" height=\"8.75\" rx=\"1.75\"/><path d=\"M4.75 12.75A1.75 1.75 0 0 1 3.75 11V5.5A1.75 1.75 0 0 1 5.5 3.75H11c.75 0 1.4.47 1.65 1.15\"/></svg>";
+	var CHECK_ICON = "<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"m4.75 10.5 3.25 3.25 7.25-7.5\"/></svg>";
 	var codeCopyButtons = [];
 	var MEDIA_FALLBACK = {
 		codeCopy: "复制代码",
@@ -6651,9 +6671,9 @@ body: The body of the article.
 		"<div class=\"calmLightboxFooter\">" +
 		"<div class=\"calmLightboxNavGroup\" hidden>" +
 		"<button type=\"button\" class=\"calmLightboxNav\" data-action=\"prev\" aria-label=\"上一张\" title=\"上一张\">" +
-		"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M12.5 4.5 7 10l5.5 5.5\"/></svg></button>" +
+		"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M12 5.25 7.25 10 12 14.75\"/></svg></button>" +
 		"<button type=\"button\" class=\"calmLightboxNav\" data-action=\"next\" aria-label=\"下一张\" title=\"下一张\">" +
-		"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M7.5 4.5 13 10l-5.5 5.5\"/></svg></button></div>" +
+		"<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M8 5.25 12.75 10 8 14.75\"/></svg></button></div>" +
 		"<p class=\"calmLightboxCaption\" hidden></p></div>";
 	document.body.appendChild(lightbox);
 
@@ -6908,7 +6928,7 @@ body: The body of the article.
 	// end with one faint line naming the new version and a link that installs
 	// it. Folio asks GitHub at most once a week, only from long articles, and
 	// sends nothing about what you read.
-	var BUILD = 3;
+	var BUILD = 4;
 	var SOURCE = "https://raw.githubusercontent.com/zengkaimin/folio-nnwtheme/main/updates.json";
 	var DAY = 24 * 60 * 60 * 1000;
 	var CHECK_EVERY = 7 * DAY;
