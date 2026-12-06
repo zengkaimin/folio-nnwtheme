@@ -26,7 +26,7 @@ Open the **[Folio Install & Setup Hub](https://zengkaimin.github.io/folio-nnwthe
    - **Mac / iPhone / iPad (no Terminal)**: Click **Download `Folio.nnwtheme.zip`** (packaged 100% locally in browser memory, zero uploads, keys never saved by default) and follow the 2-step on-screen prompt.
 3. Choose **Folio** in NetNewsWire (*Settings → Appearance → Article Theme* on Mac; *Settings → Articles → Theme* on iPhone & iPad).
 
-> Folio uses its own bundle identifier (`com.zengkaimin.netnewswire.folio`), so it installs cleanly alongside other themes (including upstream Calm). Upgrading later? Drop your old `Folio.nnwtheme.zip` or `stylesheet.css` anywhere on the setup page to carry over your settings.
+> Folio uses its own bundle identifier (`com.zengkaimin.netnewswire.folio`), so it installs cleanly alongside other themes (including upstream Calm). **Upgrading later without losing keys?** On Mac click **Mac: Lossless Upgrade (Keep Keys)**; on iPhone/iPad/Mac click **Copy Config** inside Folio Settings and tap **Paste Config** (or drop your old zip) on the setup page.
 
 <details>
 <summary>Manual install &amp; CSS editing (without the Install Hub)</summary>
@@ -111,7 +111,7 @@ NetNewsWire isolates every article view, so permanent settings live at the top o
 2. **开启 AI 翻译、速览或 Raindrop 高亮**：在同页下方贴入 API Key 与可选的 Raindrop Test Token：
    - **Mac 最省事**：先点上方一键直装，再点 **Mac：复制 1 行命令直接写入配置**，粘贴到「终端」回车即写入，无需重新下载或解压。
    - **Mac / iPhone / iPad 图形化导入**：点击 **下载 `Folio.nnwtheme.zip`**（浏览器内存本地打包，密钥默认不落盘），按下载后自动弹出的 2 步卡片完成导入即可。
-3. 最后在 NetNewsWire 设置中选中 **Folio**（Mac：*设置 → 外观 → 文章主题*；iPhone / iPad：*设置 → 文章 → 主题*）。以后升级只需把旧包拖进页面任意位置即可 1 秒继承配置。
+3. 最后在 NetNewsWire 设置中选中 **Folio**（Mac：*设置 → 外观 → 文章主题*；iPhone / iPad：*设置 → 文章 → 主题*）。以后升级保留旧配置：Mac 直接点顶部 **Mac：保配置无损升级命令** 一行无损更新；iPhone / iPad 在旧版文章设置里点 **复制配置**，打开配置中心点 **粘贴旧配置**（或拖入旧包）即可 1 秒带入全部密钥并下载新版。
 
 - **桌面端常用快捷键**：`Shift + T` 翻译 · `Shift + O` 仅看译文 · `Shift + S` 速览 · `Shift + H` 载入高亮 · `Shift + E` 开关右侧笔记抽屉 · `Shift + M` 知识图解；划选文字后按 `1–4` 四色高亮、`N` 批注、`Backspace` 删除。
 

@@ -902,3 +902,85 @@ test("@webkit switches UI between Chinese and English and offers one-tap Chinese
 	await expect(enPage.locator(".calmTranslateWebLink a")).toHaveAttribute("href", "https://zengkaimin.github.io/folio-nnwtheme/");
 	await enCtx.close();
 });
+
+test("@webkit routes configured readers to safe clipboard upgrade on update notice instead of overwriting stylesheet.css", async ({
+	page,
+}) => {
+	const longBody = Array.from(
+		{ length: 28 },
+		() => "<p>A calm reading surface gives the words enough room to establish their own rhythm without adding noise.</p>",
+	).join("");
+	const updatePayload = JSON.stringify({
+		version: "9.9.9",
+		build: 99,
+		released: new Date().toISOString(),
+	});
+
+	const longTemplate = template.replace("[[body]]", longBody);
+	const configuredCss = stylesheet
+		.replace('--calm-translate-endpoint: "";', '--calm-translate-endpoint: "https://api.deepseek.com";')
+		.replace('--calm-translate-key: "";', '--calm-translate-key: "sk-keep-me";')
+		.replace('--calm-translate-model: "";', '--calm-translate-model: "deepseek-chat";')
+		.replace('--calm-raindrop-token: "";', '--calm-raindrop-token: "rd-keep-me";');
+
+	// 1. Unconfigured install keeps direct netnewswire:// 1-tap update link
+	await page.route("**/*", async (route) => {
+		const url = route.request().url();
+		if (url === ARTICLE_URL) {
+			await route.fulfill({ contentType: "text/html; charset=utf-8", body: page_html(longTemplate) });
+			return;
+		}
+		if (url.endsWith("/updates.json")) {
+			await route.fulfill({ contentType: "application/json", body: updatePayload });
+			return;
+		}
+		await route.abort();
+	});
+	await page.goto(ARTICLE_URL);
+	await expect(page.locator("#calmUpdate")).toBeVisible();
+	await expect(page.locator("#calmUpdate a")).toHaveAttribute("href", /^netnewswire:\/\/theme\/add\?url=/);
+	await expect(page.locator("#calmUpdate a")).not.toHaveAttribute("data-safe-upgrade", "true");
+
+	// 2. Configured install swaps update link to Setup Hub #upgrade and copies current config on click
+	const configuredCtx = await page.context().browser().newContext({ locale: "zh-CN", viewport: { width: 1180, height: 800 } });
+	const configuredPage = await configuredCtx.newPage();
+	await configuredPage.addInitScript(() => {
+		window.__copied = "";
+		Object.defineProperty(navigator, "clipboard", {
+			configurable: true,
+			value: {
+				writeText: async (text) => {
+					window.__copied = String(text);
+				},
+			},
+		});
+	});
+	await configuredPage.route("**/*", async (route) => {
+		const url = route.request().url();
+		if (url === ARTICLE_URL) {
+			await route.fulfill({
+				contentType: "text/html; charset=utf-8",
+				body: page_html(longTemplate, configuredCss),
+			});
+			return;
+		}
+		if (url.endsWith("/updates.json")) {
+			await route.fulfill({ contentType: "application/json", body: updatePayload });
+			return;
+		}
+		await route.abort();
+	});
+	await configuredPage.goto(ARTICLE_URL);
+	await expect(configuredPage.locator("#calmUpdate")).toBeVisible();
+	const safeLink = configuredPage.locator("#calmUpdate a");
+	await expect(safeLink).toHaveAttribute("href", "https://zengkaimin.github.io/folio-nnwtheme/#upgrade");
+	await expect(safeLink).toHaveAttribute("data-safe-upgrade", "true");
+	await expect(safeLink).toHaveText("复制配置并保留升级 ↗");
+	await safeLink.evaluate((el) => el.addEventListener("click", (e) => e.preventDefault()));
+	await safeLink.click();
+	const copiedBlock = await configuredPage.evaluate(() => window.__copied);
+	expect(copiedBlock).toContain("/* ==== Folio 双语翻译配置：开始 ==== */");
+	expect(copiedBlock).toContain('--calm-translate-key: "sk-keep-me";');
+	expect(copiedBlock).toContain('--calm-raindrop-token: "rd-keep-me";');
+	await configuredCtx.close();
+});

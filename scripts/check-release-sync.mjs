@@ -9,7 +9,7 @@ const specification = readFileSync(
 	"utf8",
 );
 const releaseNotes = readFileSync(
-	"docs/releases/2026-12-04-folio-1.1.2.md",
+	"docs/releases/2026-12-06-folio-1.1.3.md",
 	"utf8",
 );
 const workflow = readFileSync(".github/workflows/validate.yml", "utf8");
@@ -21,9 +21,9 @@ assert.match(
 	/<key>ThemeIdentifier<\/key>\s*<string>com\.zengkaimin\.netnewswire\.folio<\/string>/,
 	"theme identifier should belong to Folio",
 );
-assert.match(info, /<key>Version<\/key>\s*<integer>4<\/integer>/, "theme version should be 4");
-assert.match(changelog, /^## 1\.1\.2 - 2026-12-04$/m, "changelog should include Folio 1.1.2");
-assert.match(releaseNotes, /^# Folio 1\.1\.2$/m, "release notes should identify Folio 1.1.2");
+assert.match(info, /<key>Version<\/key>\s*<integer>5<\/integer>/, "theme version should be 5");
+assert.match(changelog, /^## 1\.1\.3 - 2026-12-06$/m, "changelog should include Folio 1.1.3");
+assert.match(releaseNotes, /^# Folio 1\.1\.3$/m, "release notes should identify Folio 1.1.3");
 assert.match(
 	specification,
 	/All four checkpoints were implemented, accepted, and synchronized/,

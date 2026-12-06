@@ -353,13 +353,82 @@
 		.quickInstallActions {
 			display: flex;
 			flex-direction: column;
-			align-items: flex-end;
-			gap: 6px;
+			align-items: stretch;
+			gap: 7px;
 			flex-shrink: 0;
+			min-width: 248px;
+		}
+		.quickInstallActions .btnSubtleBrand {
+			margin-top: 0;
+			min-height: 36px;
+			font-size: 12.5px;
 		}
 		.quickHint {
 			font-size: 11.5px;
 			color: var(--muted);
+			text-align: center;
+		}
+
+		/* Upgrade / carry-over strip */
+		.upgradeStrip {
+			background: var(--card);
+			border: 1px solid var(--rule);
+			border-radius: var(--radius-lg);
+			padding: 12px 16px;
+			box-shadow: var(--shadow-card);
+			transition: border-color 160ms var(--ease), background 160ms var(--ease);
+		}
+		.upgradeStrip.is-focused {
+			border-color: color-mix(in srgb, var(--brand) 38%, var(--rule));
+			background: color-mix(in srgb, var(--brand-tint) 45%, var(--card));
+		}
+		.upgradeStripRow {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+		.upgradeStripText {
+			font-size: 13px;
+			color: var(--ink-soft);
+			line-height: 1.45;
+		}
+		.upgradeStripText strong {
+			color: var(--ink);
+			font-weight: 600;
+		}
+		.upgradeStripActions {
+			display: flex;
+			align-items: center;
+			gap: 7px;
+			flex-wrap: wrap;
+		}
+		.upgradeStripActions .btn {
+			min-height: 32px;
+			padding: 0 11px;
+			font-size: 12.5px;
+		}
+		.pasteFallbackBox {
+			margin-top: 10px;
+		}
+		.pasteFallbackBox textarea {
+			width: 100%;
+			min-height: 76px;
+			padding: 9px 11px;
+			border-radius: var(--radius-sm);
+			border: 1px solid var(--rule-strong);
+			background: var(--paper);
+			color: var(--ink);
+			font-family: var(--mono);
+			font-size: 12px;
+			line-height: 1.45;
+			resize: vertical;
+			outline: none;
+		}
+		.pasteFallbackBox textarea:focus {
+			border-color: var(--brand);
+			box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 14%, transparent);
 		}
 
 		/* Section divider */
@@ -1014,7 +1083,7 @@
 		<header class="topbar">
 			<div class="brandBlock">
 				<h1 class="brandTitle">Folio</h1>
-				<span class="versionTag" id="versionTag">v1.1.2</span>
+				<span class="versionTag" id="versionTag">v1.1.3</span>
 			</div>
 			<div class="topActions">
 				<button type="button" class="privacyPill" id="privacyToggle" aria-expanded="false" aria-controls="privacyDrawer">
@@ -1072,6 +1141,10 @@
 					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 3.75h4.75v4.75M16 4l-6.25 6.25"/><path d="M16.25 11.25v3.25a1.75 1.75 0 0 1-1.75 1.75H5.5a1.75 1.75 0 0 1-1.75-1.75V5.5A1.75 1.75 0 0 1 5.5 3.75h3.25"/></svg>
 					<span data-t="btnDirectInstall">Install in NetNewsWire</span>
 				</a>
+				<button type="button" class="btn btnSubtleBrand" id="copyMacUpgradeBtn">
+					<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.75 10a5.75 5.75 0 1 1-1.68-4.07"/><path d="M15.75 3.75v2.75H13"/></svg>
+					<span id="copyMacUpgradeText" data-t="btnMacUpgrade">Mac: Lossless Upgrade (Keep Keys)</span>
+				</button>
 				<span class="quickHint" data-t="quickHint">Mac · iPhone · iPad (choose Folio in Settings)</span>
 			</div>
 		</section>
@@ -1081,6 +1154,26 @@
 		<!-- Mode 2: Focused 2-item Personalization Workbench -->
 		<div class="grid">
 			<main class="stack">
+				<!-- Universal carry-over bar for upgrading without losing existing keys -->
+				<section class="upgradeStrip" id="upgradeStrip" aria-label="Carry over existing configuration">
+					<div class="upgradeStripRow">
+						<span class="upgradeStripText" id="upgradeStripText" data-t="upgradeStripText"><strong>Already configured Folio?</strong> Carry over your existing keys before downloading.</span>
+						<div class="upgradeStripActions">
+							<button type="button" class="btn btnGhost" id="pasteConfigBtn">
+								<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="4.5" width="11" height="12.25" rx="1.8"/><path d="M7.75 4.5v-.75a1.5 1.5 0 0 1 1.5-1.5h1.5a1.5 1.5 0 0 1 1.5 1.5v.75M7.5 9.25h5M7.5 12.25h3.5"/></svg>
+								<span data-t="btnPasteConfig">Paste Config</span>
+							</button>
+							<button type="button" class="btn btnGhost" id="importTopBtn">
+								<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 12.75V4m0 0-3.25 3.25M10 4l3.25 3.25"/><path d="M3.75 13.75v1a1.75 1.75 0 0 0 1.75 1.75h9a1.75 1.75 0 0 0 1.75-1.75v-1"/></svg>
+								<span data-t="btnImportTop">Import Old File</span>
+							</button>
+						</div>
+					</div>
+					<div class="pasteFallbackBox" id="pasteFallbackBox" hidden>
+						<textarea id="pasteFallbackInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the config block copied from Folio Settings here (parsed locally)…" data-t-placeholder="phPasteFallback"></textarea>
+					</div>
+					<div class="statusBanner" id="upgradeStatus" role="status" aria-live="polite" hidden></div>
+				</section>
 				<!-- Essential 1: AI Translation & Summary -->
 				<section class="card" aria-labelledby="cardAiTitle">
 					<div class="cardHead">
@@ -1208,7 +1301,7 @@
 					</div>
 
 					<ul class="summaryList" id="summaryList">
-						<li><span class="summaryKey" data-t="sumTheme">Theme</span><span class="summaryVal" id="sumVersion">Folio v1.1.2</span></li>
+						<li><span class="summaryKey" data-t="sumTheme">Theme</span><span class="summaryVal" id="sumVersion">Folio v1.1.3</span></li>
 						<li><span class="summaryKey" data-t="sumUi">UI Language</span><span class="summaryVal" id="sumUiVal">Follow System</span></li>
 						<li><span class="summaryKey" data-t="sumAi">AI Translation</span><span class="summaryVal is-muted" id="sumAiVal">Not set (Reading only)</span></li>
 						<li><span class="summaryKey" data-t="sumRaindrop">Highlights</span><span class="summaryVal is-muted" id="sumRaindropVal">Disabled</span></li>
@@ -1317,7 +1410,17 @@
 				quickTitle: "先装上默认版用起来",
 				quickDesc: "点击直接拉起 NetNewsWire 自动安装，免下载、免解压。界面语言自动跟随你的 Mac / iPhone 系统语言。",
 				btnDirectInstall: "一键安装到 NetNewsWire",
-				quickHint: "支持 Mac · iPhone · iPad（安装后在设置里选中 Folio）",
+				btnMacUpgrade: "Mac：保配置无损升级命令",
+				btnCopiedMacUpgrade: "已复制升级命令 ✓（粘贴到终端回车）",
+				quickHint: "支持 Mac · iPhone · iPad（直装仅适合新装或纯阅读版）",
+				upgradeStripText: "<strong>已安装过旧版？</strong>点此 1 秒带入原有配置（支持直接 ⌘V 粘贴或拖入旧包）",
+				upgradeStripFocused: "<strong>正在保配置升级：</strong>点「粘贴旧配置」即可还原全部密钥，再下载新版覆盖",
+				btnPasteConfig: "粘贴旧配置",
+				btnImportTop: "导入旧包",
+				phPasteFallback: "请将从旧版 Folio 设置中复制的配置段粘贴到这里（仅在本地解析）…",
+				pasteOk: "已从剪贴板本地恢复 {n} 项旧配置（零上传），直接下载新版即可覆盖升级。",
+				pasteEmpty: "剪贴板里未检测到 Folio / Calm 配置项（可先在旧版文章设置中点「复制配置」）。",
+				pasteFallbackHint: "浏览器限制了直接读取剪贴板，请在上方输入框中手动粘贴（⌘V / 长按粘贴）。",
 				sectionPersonalize: "想开启 AI 翻译或 Raindrop 高亮？下面 10 秒配好",
 				card2Title: "1. AI 双语翻译与速览",
 				badgeOptional: "可选",
@@ -1424,7 +1527,17 @@
 				quickTitle: "Install Default Edition Directly",
 				quickDesc: "Opens NetNewsWire immediately—no zip download or unzipping. UI language automatically matches your Mac, iPhone, or iPad.",
 				btnDirectInstall: "Install in NetNewsWire",
-				quickHint: "Mac · iPhone · iPad (then pick Folio in Settings)",
+				btnMacUpgrade: "Mac: Lossless Upgrade (Keep Keys)",
+				btnCopiedMacUpgrade: "Upgrade Command Copied ✓ (paste in Terminal)",
+				quickHint: "Mac · iPhone · iPad (new installs & reading edition)",
+				upgradeStripText: "<strong>Already configured Folio?</strong> Carry over existing keys (paste with ⌘V or drop old zip).",
+				upgradeStripFocused: "<strong>Upgrading with keys kept:</strong> Tap Paste Config to restore your copied settings, then download.",
+				btnPasteConfig: "Paste Config",
+				btnImportTop: "Import Old File",
+				phPasteFallback: "Paste the config block copied from Folio Settings here (parsed locally)…",
+				pasteOk: "Restored {n} settings locally from clipboard (zero uploads). Download below to upgrade.",
+				pasteEmpty: "No Folio/Calm config found in clipboard. Click Copy Config inside Folio Settings first.",
+				pasteFallbackHint: "Browser blocked automatic clipboard read — paste your config block into the box above.",
 				sectionPersonalize: "Want AI translation or Raindrop highlights? Personalize below",
 				card2Title: "1. AI Translation & Summary",
 				badgeOptional: "Optional",
@@ -1556,6 +1669,15 @@
 			privacyToggle: document.getElementById("privacyToggle"),
 			privacyDrawer: document.getElementById("privacyDrawer"),
 			moreOptions: document.getElementById("moreOptions"),
+			upgradeStrip: document.getElementById("upgradeStrip"),
+			upgradeStripText: document.getElementById("upgradeStripText"),
+			pasteConfigBtn: document.getElementById("pasteConfigBtn"),
+			importTopBtn: document.getElementById("importTopBtn"),
+			pasteFallbackBox: document.getElementById("pasteFallbackBox"),
+			pasteFallbackInput: document.getElementById("pasteFallbackInput"),
+			upgradeStatus: document.getElementById("upgradeStatus"),
+			copyMacUpgradeBtn: document.getElementById("copyMacUpgradeBtn"),
+			copyMacUpgradeText: document.getElementById("copyMacUpgradeText"),
 			importFile: document.getElementById("importFile"),
 			importBtn: document.getElementById("importBtn"),
 			importStatus: document.getElementById("importStatus"),
@@ -1601,6 +1723,7 @@
 		if (isIosDevice) {
 			el.copyMacCmdBtn.hidden = true;
 			el.macCmdHint.hidden = true;
+			el.copyMacUpgradeBtn.hidden = true;
 		}
 
 		function t(key, vars) {
@@ -1672,6 +1795,40 @@
 				'else',
 				'echo "Folio is not installed yet — click Install in NetNewsWire first, then re-run."',
 				'fi'
+			].join("\n");
+		}
+
+		// Builds a safe, transparent macOS Terminal command that backs up the user's
+		// existing Folio.nnwtheme/stylesheet.css config block in memory, downloads and
+		// extracts the latest official Folio release, merges the backed-up config block
+		// into the new stylesheet.css, and updates the installed theme folder in place.
+		// Runs inside a subshell so an error never closes the user's Terminal window.
+		function buildMacUpgradeCommand() {
+			var sandboxDir = "$HOME/Library/Containers/com.ranchero.NetNewsWire-Evergreen/Data/Library/Application Support/NetNewsWire/Themes/Folio.nnwtheme";
+			var directDir = "$HOME/Library/Application Support/NetNewsWire/Themes/Folio.nnwtheme";
+			var releaseUrl = "https://github.com/zengkaimin/folio-nnwtheme/releases/latest/download/Folio.nnwtheme.zip";
+			return [
+				'(',
+				'  set -eu',
+				'  THEME_DIR="' + sandboxDir + '"',
+				'  [ -d "$THEME_DIR" ] || THEME_DIR="' + directDir + '"',
+				'  if [ ! -f "$THEME_DIR/stylesheet.css" ]; then',
+				'    echo "Folio is not installed yet — click Install in NetNewsWire first."',
+				'    exit 1',
+				'  fi',
+				'  TMP="$(mktemp -d)"',
+				'  trap \'rm -rf "$TMP"\' EXIT',
+				'  cp "$THEME_DIR/stylesheet.css" "$TMP/old.css"',
+				'  curl -fsSL "' + releaseUrl + '" -o "$TMP/Folio.nnwtheme.zip"',
+				'  /usr/bin/ditto -x -k "$TMP/Folio.nnwtheme.zip" "$TMP/extracted"',
+				'  if [ ! -f "$TMP/extracted/Folio.nnwtheme/stylesheet.css" ]; then',
+				'    echo "Downloaded archive is invalid — existing Folio untouched."',
+				'    exit 1',
+				'  fi',
+				'  /usr/bin/perl -0777 -e \'open my $of, "<:raw", $ARGV[0] or die $!; my $old = do { local $/; <$of> }; close $of; open my $nf, "<:raw", $ARGV[1] or die $!; my $new = do { local $/; <$nf> }; close $nf; my $re = qr/\\/\\* ==== (?:Folio|Calm) [^\\n]*：开始 ==== \\*\\/[\\s\\S]*?\\/\\* ==== (?:Folio|Calm) [^\\n]*：结束 ==== \\*\\//; if ($old =~ $re) { my $cfg = $&; if ($new =~ $re) { $new =~ s/$re/$cfg/; } else { $new = "$cfg\\n\\n$new"; } } open my $out, ">:raw", $ARGV[1] or die $!; print $out $new; close $out;\' "$TMP/old.css" "$TMP/extracted/Folio.nnwtheme/stylesheet.css"',
+				'  cp "$TMP/extracted/Folio.nnwtheme/"* "$THEME_DIR/"',
+				'  echo "✓ Folio upgraded to latest with your existing settings preserved! Reopen any article in NetNewsWire."',
+				')'
 			].join("\n");
 		}
 
@@ -1809,7 +1966,14 @@
 			if (!el.installModal.hidden) {
 				renderInstallModal();
 			}
+			syncUpgradeMode();
 			renderSummary();
+		}
+
+		function syncUpgradeMode() {
+			var focused = location.hash === "#upgrade";
+			el.upgradeStrip.classList.toggle("is-focused", focused);
+			el.upgradeStripText.innerHTML = focused ? t("upgradeStripFocused") : t("upgradeStripText");
 		}
 
 		function syncControlsFromState() {
@@ -2054,9 +2218,31 @@
 			return { values: found, count: count };
 		}
 
+		function applyImportedCss(cssText, sourceLabel, isClipboard) {
+			var parsed = parseConfigFromCss(cssText);
+			if (!parsed.count) {
+				var warnMsg = isClipboard ? t("pasteEmpty") : t("importEmpty", { name: sourceLabel });
+				showStatus(el.upgradeStatus, "warn", warnMsg);
+				if (!isClipboard) showStatus(el.importStatus, "warn", warnMsg);
+				return false;
+			}
+			["endpoint", "apiKey", "model", "target", "raindropToken", "diagramStyle", "uiLang"].forEach(function (k) {
+				if (parsed.values[k] !== undefined) state[k] = parsed.values[k];
+			});
+			if (state.uiLang === "auto") state.uiLang = "";
+			state.provider = inferProvider(state.endpoint);
+			saveStorage();
+			syncControlsFromState();
+			var okMsg = isClipboard ? t("pasteOk", { n: parsed.count }) : t("importOk", { name: sourceLabel, n: parsed.count });
+			showStatus(el.upgradeStatus, "ok", okMsg);
+			if (!isClipboard) showStatus(el.importStatus, "ok", okMsg);
+			el.pasteFallbackBox.hidden = true;
+			el.pasteFallbackInput.value = "";
+			return true;
+		}
+
 		async function importFile(file) {
 			if (!file) return;
-			el.moreOptions.open = true;
 			try {
 				var cssText = "";
 				if (/\.zip$/i.test(file.name) || file.type === "application/zip") {
@@ -2064,22 +2250,29 @@
 				} else {
 					cssText = await file.text();
 				}
-				var parsed = parseConfigFromCss(cssText);
-				if (!parsed.count) {
-					showStatus(el.importStatus, "warn", t("importEmpty", { name: file.name }));
-					return;
-				}
-				["endpoint", "apiKey", "model", "target", "raindropToken", "diagramStyle", "uiLang"].forEach(function (k) {
-					if (parsed.values[k] !== undefined) state[k] = parsed.values[k];
-				});
-				if (state.uiLang === "auto") state.uiLang = "";
-				state.provider = inferProvider(state.endpoint);
-				saveStorage();
-				syncControlsFromState();
-				showStatus(el.importStatus, "ok", t("importOk", { name: file.name, n: parsed.count }));
+				applyImportedCss(cssText, file.name, false);
 			} catch (err) {
-				showStatus(el.importStatus, "err", t("importErr", { name: file.name }));
+				var errMsg = t("importErr", { name: file.name });
+				showStatus(el.upgradeStatus, "err", errMsg);
+				showStatus(el.importStatus, "err", errMsg);
 			}
+		}
+
+		async function importFromClipboard() {
+			if (navigator.clipboard && typeof navigator.clipboard.readText === "function") {
+				try {
+					var text = await navigator.clipboard.readText();
+					if (text && text.trim()) {
+						applyImportedCss(text, "clipboard", true);
+						return;
+					}
+					showStatus(el.upgradeStatus, "warn", t("pasteEmpty"));
+					return;
+				} catch (e) {}
+			}
+			el.pasteFallbackBox.hidden = false;
+			el.pasteFallbackInput.focus();
+			showStatus(el.upgradeStatus, "info", t("pasteFallbackHint"));
 		}
 
 		function buildConfiguredStylesheet() {
@@ -2157,13 +2350,15 @@
 				btn.setAttribute("aria-pressed", "false");
 				btn.innerHTML = ICON_EYE;
 			});
-			var statusNodes = clone.querySelectorAll(".statusBanner, .modelList, #cssPreview, #privacyDrawer, #installModal");
+			var statusNodes = clone.querySelectorAll(".statusBanner, .modelList, #cssPreview, #privacyDrawer, #installModal, #pasteFallbackBox");
 			statusNodes.forEach(function (node) {
 				node.setAttribute("hidden", "");
 				if (node.classList.contains("statusBanner") || node.classList.contains("modelList") || node.id === "cssPreview") {
 					node.textContent = "";
 				}
 			});
+			var fbTa = clone.querySelector("#pasteFallbackInput");
+			if (fbTa) fbTa.textContent = "";
 			var html = "<!doctype html>\n" + clone.outerHTML;
 			var ver = (bundle && bundle.version) ? "-v" + bundle.version : "";
 			triggerDownload(new Blob([html], { type: "text/html;charset=utf-8" }), "folio-configurator" + ver + ".html");
@@ -2345,6 +2540,35 @@
 		el.fetchModelsBtn.addEventListener("click", fetchModels);
 		el.downloadZipBtn.addEventListener("click", downloadConfiguredZip);
 
+		el.copyMacUpgradeBtn.addEventListener("click", async function () {
+			await copyText(buildMacUpgradeCommand());
+			el.copyMacUpgradeText.textContent = t("btnCopiedMacUpgrade");
+			setTimeout(function () {
+				el.copyMacUpgradeText.textContent = t("btnMacUpgrade");
+			}, 2800);
+		});
+
+		el.pasteConfigBtn.addEventListener("click", importFromClipboard);
+		el.importTopBtn.addEventListener("click", function () { el.importFile.click(); });
+		el.pasteFallbackInput.addEventListener("input", function () {
+			var raw = el.pasteFallbackInput.value;
+			if (/--calm-(?:translate|raindrop|diagram|ui)-/.test(raw)) {
+				applyImportedCss(raw, "clipboard", true);
+			}
+		});
+		window.addEventListener("paste", function (ev) {
+			var active = document.activeElement;
+			if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.isContentEditable)) {
+				return;
+			}
+			var text = ev.clipboardData && ev.clipboardData.getData("text");
+			if (text && /--calm-(?:translate|raindrop|diagram|ui)-/.test(text)) {
+				ev.preventDefault();
+				applyImportedCss(text, "clipboard", true);
+			}
+		});
+		window.addEventListener("hashchange", syncUpgradeMode);
+
 		el.copyMacCmdBtn.addEventListener("click", async function () {
 			var err = validateState();
 			if (err) {
@@ -2396,7 +2620,10 @@
 			state.rememberSecrets = false;
 			el.modelList.hidden = true;
 			el.modelList.innerHTML = "";
+			el.pasteFallbackBox.hidden = true;
+			el.pasteFallbackInput.value = "";
 			showStatus(el.modelStatus, "", "");
+			showStatus(el.upgradeStatus, "info", t("clearedOk"));
 			syncControlsFromState();
 			el.moreOptions.open = true;
 			showStatus(el.importStatus, "info", t("clearedOk"));

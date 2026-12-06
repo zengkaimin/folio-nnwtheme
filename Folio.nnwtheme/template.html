@@ -3025,6 +3025,24 @@ body: The body of the article.
 		});
 	});
 
+	var webLink = panel.querySelector(".calmTranslateWebLink a");
+	if (webLink) {
+		webLink.addEventListener("click", function () {
+			var settings = {};
+			var hasAny = false;
+			Object.keys(fields).forEach(function (key) {
+				var value = fields[key].value.trim();
+				settings[key] = value;
+				hasAny = hasAny || Boolean(value);
+			});
+			if (!hasAny) {
+				return;
+			}
+			webLink.href = "https://zengkaimin.github.io/folio-nnwtheme/#upgrade";
+			copyText(configBlock(settings)).catch(function () {});
+		});
+	}
+
 	if (targetPresets) {
 		targetPresets.addEventListener("click", function (event) {
 			var btn = event.target.closest ? event.target.closest("[data-target]") : null;
@@ -3180,11 +3198,13 @@ body: The body of the article.
 	var initialStats = extractArticlePlain();
 	canSummarize = initialStats.words >= 180 || initialStats.cjk >= 280;
 
-	// The highlight, diagram, and code-copy scripts read settings and share helpers here.
+	// The highlight, diagram, update, and code-copy scripts read settings and share helpers here.
 	section.calmSettings = currentSettings;
 	section.calmUiLang = function () { return activeUiLang; };
 	section.calmT = t;
 	section.calmCopy = copyText;
+	section.calmHasThemeConfig = function () { return Boolean(themeSettings); };
+	section.calmConfigBlock = function () { return configBlock(currentSettings()); };
 	section.calmArticleContext = extractArticleContext;
 	section.calmJumpToParagraph = jumpToParagraph;
 	section.calmAppendCited = appendCitedText;
@@ -6926,16 +6946,19 @@ body: The body of the article.
 (function () {
 	// Update line. In the two weeks after a Folio release, a long article can
 	// end with one faint line naming the new version and a link that installs
-	// it. Folio asks GitHub at most once a week, only from long articles, and
-	// sends nothing about what you read.
-	var BUILD = 4;
+	// it. If this copy already carries custom stylesheet.css keys, route the
+	// reader to the Setup Hub with their config copied to the clipboard so a
+	// raw overwrite never wipes their API key or Raindrop token.
+	var BUILD = 5;
 	var SOURCE = "https://raw.githubusercontent.com/zengkaimin/folio-nnwtheme/main/updates.json";
+	var CONFIGURATOR_UPGRADE = "https://zengkaimin.github.io/folio-nnwtheme/#upgrade";
 	var DAY = 24 * 60 * 60 * 1000;
 	var CHECK_EVERY = 7 * DAY;
 	var WINDOW = 14 * DAY;
 	var KEY = "folio.updates";
 	var line = document.getElementById("calmUpdate");
 	var body = document.getElementById("bodyContainer");
+	var translateSection = document.getElementById("calmTranslate");
 	if (!line || !body) return;
 
 	var words = (body.textContent || "").split(/\s+/).filter(Boolean).length;
@@ -6945,7 +6968,34 @@ body: The body of the article.
 		if (!entry || !(entry.build > BUILD)) return;
 		var released = Date.parse(entry.released);
 		if (!(Date.now() - released < WINDOW)) return;
-		line.querySelector(".calmUpdateText").textContent = "Folio " + entry.version + " is out.";
+		var isZh = Boolean(translateSection && typeof translateSection.calmUiLang === "function" && translateSection.calmUiLang() === "zh");
+		var hasConfig = Boolean(translateSection && typeof translateSection.calmHasThemeConfig === "function" && translateSection.calmHasThemeConfig());
+		var textEl = line.querySelector(".calmUpdateText");
+		var linkEl = line.querySelector("a");
+		if (textEl) {
+			textEl.textContent = isZh
+				? ("Folio " + entry.version + " 已发布。")
+				: ("Folio " + entry.version + " is out.");
+		}
+		if (linkEl) {
+			if (hasConfig) {
+				linkEl.href = CONFIGURATOR_UPGRADE;
+				linkEl.target = "_blank";
+				linkEl.rel = "noopener noreferrer";
+				linkEl.textContent = isZh ? "复制配置并保留升级 ↗" : "Copy config & upgrade ↗";
+				linkEl.setAttribute("data-safe-upgrade", "true");
+				if (!linkEl.__calmBound) {
+					linkEl.__calmBound = true;
+					linkEl.addEventListener("click", function () {
+						if (translateSection && typeof translateSection.calmConfigBlock === "function" && typeof translateSection.calmCopy === "function") {
+							translateSection.calmCopy(translateSection.calmConfigBlock()).catch(function () {});
+						}
+					});
+				}
+			} else {
+				linkEl.textContent = isZh ? "一键更新" : "Update";
+			}
+		}
 		line.hidden = false;
 	}
 

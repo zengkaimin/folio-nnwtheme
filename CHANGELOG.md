@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.3 - 2026-12-06
+
+- **Safe, config-preserving upgrades (Mac, iPad & iPhone)**:
+  - **In-article overwrite protection**: when Folio detects custom keys or
+    preferences in `stylesheet.css`, the end-of-article update notice no longer
+    triggers a raw `netnewswire://` overwrite that would wipe your keys; instead
+    it copies your current config block to the clipboard and opens the Setup Hub
+    (`#upgrade`) with zero secrets in the URL.
+  - **1-click Paste Config restore**: the Setup Hub now highlights a quiet
+    upgrade strip with **Paste Config** (plus global `⌘V` paste and a graceful
+    manual paste box if Safari blocks clipboard reads) so iPhone, iPad, and Mac
+    readers can carry over all 7 settings in one tap without hunting for an old
+    `.zip` file.
+  - **Mac 1-line lossless upgrade command**: new **Mac: Lossless Upgrade (Keep
+    Keys)** button copies a safe subshell command that backs up your installed
+    `Folio.nnwtheme/stylesheet.css` config block locally, pulls the latest
+    release, merges your existing keys back in, and updates Folio in place.
+- Theme version 5.
+
 ## 1.1.2 - 2026-12-04
 
 - **Locked horizontal viewport on iPhone & iPad**: eliminated mobile horizontal

@@ -68,11 +68,16 @@ test("@webkit installs via 1-tap link, generates valid local zip + post-download
 	const unexpectedRequests = [];
 	await page.addInitScript(() => {
 		window.__copiedText = "";
+		window.__clipReadFail = false;
 		Object.defineProperty(navigator, "clipboard", {
 			configurable: true,
 			value: {
 				writeText: async (text) => {
 					window.__copiedText = String(text);
+				},
+				readText: async () => {
+					if (window.__clipReadFail) throw new Error("NotAllowedError");
+					return window.__copiedText;
 				},
 			},
 		});
@@ -252,6 +257,68 @@ test("@webkit installs via 1-tap link, generates valid local zip + post-download
 		await expect(page.locator("#raindropInput")).toHaveValue("rd-token-999");
 		await expect(page.locator("#targetInput")).toHaveValue("日本語");
 
+		// Copy CSS block (now containing all 7 fields), clear, then restore via 1-click Paste Config + fallback paste box
+		await page.locator("#copyCssBtn").click();
+		const copiedCssBlock = await page.evaluate(() => window.__copiedText);
+		await page.locator("#clearStorageBtn").click();
+		await expect(page.locator("#endpointInput")).toHaveValue("");
+		await expect(page.locator("#apiKeyInput")).toHaveValue("");
+
+		// #upgrade hash highlights the upgrade strip cleanly
+		await page.evaluate(() => { location.hash = "#upgrade"; });
+		await expect(page.locator("#upgradeStrip")).toHaveClass(/is-focused/);
+
+		// 1-click clipboard restore recovers all 7 fields with zero uploads
+		await page.locator("#pasteConfigBtn").click();
+		await expect(page.locator("#endpointInput")).toHaveValue("https://api.deepseek.com");
+		await expect(page.locator("#apiKeyInput")).toHaveValue('sk-secret-"test"');
+		await expect(page.locator("#raindropInput")).toHaveValue("rd-token-999");
+		await expect(page.locator("#targetInput")).toHaveValue("日本語");
+
+		// Graceful fallback textarea when browser blocks navigator.clipboard.readText()
+		await page.locator("#clearStorageBtn").click();
+		await page.evaluate(() => { window.__clipReadFail = true; });
+		await page.locator("#pasteConfigBtn").click();
+		await expect(page.locator("#pasteFallbackBox")).toBeVisible();
+		await page.locator("#pasteFallbackInput").fill(copiedCssBlock);
+		await expect(page.locator("#pasteFallbackBox")).toBeHidden();
+		await expect(page.locator("#apiKeyInput")).toHaveValue('sk-secret-"test"');
+		await expect(page.locator("#raindropInput")).toHaveValue("rd-token-999");
+
+		// Copy Mac lossless upgrade command and execute it end-to-end against a sandboxed fake HOME (when macOS ditto + perl exist)
+		await page.locator("#copyMacUpgradeBtn").click();
+		const macUpgradeCmd = await page.evaluate(() => window.__copiedText);
+		expect(macUpgradeCmd).toContain("/usr/bin/perl");
+		expect(macUpgradeCmd).toContain("/usr/bin/ditto");
+		if (existsSync("/usr/bin/perl") && existsSync("/usr/bin/ditto")) {
+			const upgradeHome = join(tempDir, "upgrade-home");
+			const upgradeThemeDir = join(
+				upgradeHome,
+				"Library/Containers/com.ranchero.NetNewsWire-Evergreen/Data/Library/Application Support/NetNewsWire/Themes/Folio.nnwtheme",
+			);
+			mkdirSync(upgradeThemeDir, { recursive: true });
+			// Seed an old configured stylesheet.css (with user's keys) and verify lossless upgrade preserves them byte-for-byte
+			copyFileSync(resolve(root, "Folio.nnwtheme/stylesheet.css"), join(upgradeThemeDir, "stylesheet.css"));
+			execFileSync("bash", ["-c", macCmd], {
+				env: { ...process.env, HOME: upgradeHome },
+				encoding: "utf8",
+			});
+			const localZipUrl = "file://" + resolve(root, "Folio.nnwtheme.zip");
+			const offlineUpgradeCmd = macUpgradeCmd.replace(
+				"https://github.com/zengkaimin/folio-nnwtheme/releases/latest/download/Folio.nnwtheme.zip",
+				localZipUrl,
+			);
+			const upgradeOut = execFileSync("bash", ["-c", offlineUpgradeCmd], {
+				env: { ...process.env, HOME: upgradeHome },
+				encoding: "utf8",
+			});
+			expect(upgradeOut).toContain("existing settings preserved");
+			expect(readFileSync(join(upgradeThemeDir, "stylesheet.css"), "utf8")).toBe(generatedCss);
+			expect(readFileSync(join(upgradeThemeDir, "Info.plist"), "utf8")).toBe(
+				readFileSync(resolve(root, "Folio.nnwtheme/Info.plist"), "utf8"),
+			);
+		}
+
 		// Explicit opt-in Fetch Models contacts only the user's endpoint
 		await page.locator("#fetchModelsBtn").click();
 		await expect(page.locator(".modelChip", { hasText: "deepseek-reasoner" })).toBeVisible();
@@ -282,7 +349,9 @@ test("@webkit hides the Mac-only terminal shortcut cleanly on iPhone Safari", as
 		await expect(page.locator("#directInstallLink")).toBeVisible();
 		await expect(page.locator("#downloadZipBtn")).toBeVisible();
 		await expect(page.locator("#copyMacCmdBtn")).toBeHidden();
+		await expect(page.locator("#copyMacUpgradeBtn")).toBeHidden();
 		await expect(page.locator("#macCmdHint")).toBeHidden();
+		await expect(page.locator("#pasteConfigBtn")).toBeVisible();
 		const widths = await page.evaluate(() => ({
 			vw: document.documentElement.clientWidth,
 			docW: document.documentElement.scrollWidth,
